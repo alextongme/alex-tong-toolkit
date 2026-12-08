@@ -879,8 +879,11 @@ async function crawlPage(url, base, site = base) {
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
   const imgsNoAlt = imgs.filter((t) => attr(t, "alt") === null).length;
 
-  const hrefs = [...html.matchAll(/<a\b[^>]*href\s*=\s*("([^"]*)"|'([^']*)')/gi)]
-    .map((m) => (m[2] ?? m[3] ?? "").trim())
+  // Unquoted values are valid HTML and some hosted store templates write their
+  // product grids that way (`href=/shop/p/item`); missing them reported every
+  // product page as an orphan.
+  const hrefs = [...html.matchAll(/<a\b[^>]*href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)]
+    .map((m) => (m[1] ?? m[2] ?? m[3] ?? "").trim())
     .filter((h) => h && !h.startsWith("#") && !h.startsWith("mailto:") && !h.startsWith("tel:"));
   const internal = hrefs.filter((h) => h.startsWith("/") || h.startsWith(base) || h.startsWith(site));
   // Kept, not just counted: the inbound-link graph is built from these, and it
