@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.6.0** · two Claude Code skills · no account required · MIT
+**Version 1.6.1** · two Claude Code skills · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -184,6 +184,9 @@ Two things that catch people, and neither error message says so:
 
 ## Versions
 
+- **1.6.1**: the link graph reads unquoted `href` values. Some hosted
+  store templates write their product grids as `href=/shop/p/item`, and the
+  crawl skipped them, so every product page read as an orphan.
 - **1.6.0**: a month of client runs, folded back in. Three crawl corrections:
   a sitemap URL whose canonical names another page is an alias and no longer
   reads as an orphan, nor its target as linked-but-not-in-sitemap (a builder
