@@ -5,7 +5,7 @@
     "url": "https://alextong.me"
   },
   "metadata": {
-    "description": "Claude Code skills from Alex Tong's YouTube videos. One plugin per video."
+    "description": "Claude Code skills and tools by Alex Tong."
   },
   "plugins": [
     {
@@ -19,6 +19,20 @@
         "context",
         "audit",
         "rules"
+      ]
+    },
+    {
+      "name": "seo-audit",
+      "source": "./seo-audit",
+      "description": "Audits a site's search and AI-assistant visibility with no credentials on the first turn, freezes a dated baseline you can diff later, and reports which AI crawlers can actually read the site.",
+      "version": "1.6.1",
+      "category": "audits",
+      "keywords": [
+        "seo",
+        "audit",
+        "ai-search",
+        "crawlers",
+        "search-console"
       ]
     },
     {

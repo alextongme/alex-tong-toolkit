@@ -269,7 +269,7 @@ the ask is reasonable. Just never bill it as a visibility win.
 
 | # | Item | Status |
 |---|---|---|
-| 71 | Named author, not "admin" or the brand alone — `summary.authorEntities` lists every author the pages declare, with its schema type and page count. A `Person` whose name is a company, an agency account or a placeholder (an agency account named as the author of 249 posts, 2026-09-24) is the finding; whether the name is a real person is the reader's call | `auto` (declared author) + `manual` (is it a real person) |
+| 71 | Named author, not "admin" or the brand alone — `summary.authorEntities` lists every author the pages declare, with its schema type and page count. A `Person` whose name is a company, an agency account or a placeholder (an agency account named as the author of hundreds of posts, 2026-09-24) is the finding; whether the name is a real person is the reader's call | `auto` (declared author) + `manual` (is it a real person) |
 | 72 | Author credentials stated, and an author page exists | `manual` |
 | 73 | Published date and last-updated date both present — per page as `datePublished` / `dateModified` from the page's own JSON-LD or `article:published_time`; `summary.publishedByYear` ages a section without a second crawl. `unknown` means the page declares no date, which is itself the finding | `auto` |
 | 74 | First-hand evidence on the page: a number, a screenshot, an outcome | `manual` |

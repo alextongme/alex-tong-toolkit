@@ -22,7 +22,7 @@ This repo is **public**. Anything that reaches git history is effectively perman
 ## What this repo is
 
 - **The source of truth, and a plugin marketplace.** (Decided 2026-09-15; it was a mirror of `skool-artifacts` before that.) Every skill, script, and `VERSION` is edited here. `.claude-plugin/marketplace.json` at the root lists each plugin; each plugin folder carries `.claude-plugin/plugin.json`. Users install with `/plugin marketplace add alextongme/alex-tong-toolkit` and get updates with `/plugin update`. `~/Documents/webdev/alex-tong/skool-artifacts` is retired for skills; do not sync from it.
-- **Only video-shipped packages are installable.** A package is listed (marketplace entry, root README row) the day its video is live. Until then it lives on a branch here, unmerged — or, when Alex says so, on `main` unlisted with its installer locked behind `--preview` (`session-topics`, 2026-09-22). Releasing it means deleting the lock and listing it.
+- **Alex decides when a package is listed** (since 2026-12-10, when no more videos were planned: *"there are no more videos coming for the meantime"*; `seo-audit` was listed that day without one). Listing means a marketplace entry plus a root README row. *(Was: only video-shipped packages are installable, listed the day the video went live.)* Until then it lives on a branch here, unmerged — or, when Alex says so, on `main` unlisted with its installer locked behind `--preview` (`session-topics`, 2026-09-22). Releasing it means deleting the lock and listing it.
 - **This repo owns the install commands, the changelog and Q&A** (since 2026-12-09, when Alex retired The AI Kitchen: *"just route people to my toolkit on github"*, *"no need to gate it anymore"*). The root README and each package's README or INSTALL.md carry the install and update commands; each package's Versions list is its changelog; questions and bugs go in GitHub Issues. Do not add a separate changelog file, discussions, or issue templates. `alextong.me/kitchen` is now a 307 to this repo, so old links in video descriptions land here. *(Superseded: from 2026-09-22 to 2026-12-09 the Kitchen's Classroom held the install commands and no README or `page.md` could carry them.)*
 - **alextong.me renders each listed package's `page.md` as its page** at `alextong.me/toolkit/<package>` (2026-09-22). The site fetches `.claude-plugin/marketplace.json` and each `page.md` from `main` on GitHub and refreshes within an hour, so a merge here updates the site with no site commit. **Listing a package in the marketplace publishes its page.** The site's loader is `src/lib/toolkit.ts` in the `alextong.me` repo.
 
@@ -67,7 +67,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 
 ## Adding the next video's package
 
-1. Confirm the video is public.
+1. Confirm Alex wants it listed, and that its video is public if it has one.
 2. Create the folder with `skills/`, `page.md`, `README.md`, `VERSION`, and `.claude-plugin/plugin.json`; add its entry to `.claude-plugin/marketplace.json`. The marketplace entry is what puts its page on alextong.me, so `page.md` has to be ready first.
 3. Add its row to the root README and, if the install differs from the marketplace commands, one sentence pointing at its folder.
 4. Release as above.

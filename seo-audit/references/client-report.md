@@ -51,7 +51,7 @@ Eight sections, in this order. Cut a section rather than pad it.
    owner approves, signs or forwards (a roadmap, an addendum, a change list, a
    draft for their web team) names a competitor: a document that leaves the
    owner's hands with a rival's name in it is a document the rival can read
-   (the operator's call, 2026-10-20).
+   (the operator's call).
 6. **What I recommend.** The roadmap, **in the order you would do it**, with hours
    and price per item, then a "nice to have" list and a "don't do" list with the
    reason for each. End with "if you only do one, do this".

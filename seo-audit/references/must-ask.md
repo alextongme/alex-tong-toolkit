@@ -47,7 +47,7 @@ registry record upstream, so the fix is the registry, not the directory. For a
 physical business, add Bing Places to the list: it feeds the assistants that
 search through Bing. For a business with several offices or agent teams, ask
 which Business Profile is theirs and which card Google shows for the brand
-name, because on 2026-10-14 those were two different profiles.
+name, because those can be two different profiles.
 
 ### 2. Is there anyone else with your name or brand, and where do they outrank you?
 
@@ -101,7 +101,7 @@ city for a local business. Propose it and let them correct it.
 
 **Ask what they will count.** Business Profile interactions and search clicks
 can move the opposite way from the number the owner cares about, their
-enquiries (seen 2026-10-14: interactions up, enquiries down). The reliable
+enquiries (interactions up, enquiries down is a real pattern). The reliable
 count is the owner's own: a *how did you find this form* question on the
 intake form, with a pre-filled link for each place the form is posted, so the
 re-measure reads enquiries by source instead of guessing from clicks.
