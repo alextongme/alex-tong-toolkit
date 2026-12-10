@@ -15,7 +15,8 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> writes a resume prompt of 600 words at most, never printed
   -> saves it to ~/.claude/fresh/<date-time>.md
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
-/clear, then paste that line, then Enter
+  -> copies that line to your clipboard
+/clear, then paste, then Enter
   -> the new session reads the file and starts on the next step, without the history
 ```
 
@@ -59,6 +60,7 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 ## What it touches
 
 - **Writes** one file per run in `~/.claude/fresh/`, named by date and time, with `chmod 600`. Each run gets its own name, so two sessions never overwrite each other's prompt.
+- **Copies** the one continue line to your clipboard, replacing what was there, with whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have. If none is there, the line is only printed.
 - **Reads** your conversation and the git state of the folder you're in.
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
@@ -68,7 +70,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 ## It's working if
 
 - The session's work is committed before the prompt is written: `git log` shows the commit, and the prompt names it under Where you are.
-- The receipt prints one line naming a file in `~/.claude/fresh/`, and that file holds 600 words at most, in the sections above.
+- The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds 600 words at most, in the sections above.
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 
