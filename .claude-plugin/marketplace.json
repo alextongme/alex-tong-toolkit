@@ -53,7 +53,7 @@
       "name": "fresh",
       "source": "./fresh",
       "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs and prints one line to continue from it; you type /clear and paste that line. Never pushes.",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "category": "session-tools",
       "keywords": [
         "fresh",
