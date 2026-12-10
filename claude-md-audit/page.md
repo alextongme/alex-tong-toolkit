@@ -101,4 +101,4 @@ It improves how reliably Claude follows your conventions. The one controlled stu
 
 - **It says "T2 skipped."** That's expected when it can't read your user or workspace `CLAUDE.md`. The hierarchy-duplication check needs them, and it drops that point rather than guessing.
 - **It scored my file lower than I expected.** It scores conservatively on purpose. A heading that says `## Systems` with no actual codename mappings earns nothing, because over-scoring rewards padding, and padding is what makes these files worse over time.
-- **A score you disagree with.** Post the file and the finding in The AI Kitchen and I'll look at it.
+- **A score you disagree with.** [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues) with the file and the finding, and I will look at it.

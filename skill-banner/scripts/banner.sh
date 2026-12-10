@@ -8,7 +8,7 @@
 # It prints one JSON line carrying a systemMessage, which Claude Code shows on screen.
 # It never blocks: every exit is 0. It writes no files and makes no network calls.
 #
-# From The AI Kitchen by Alex Tong — https://alextong.me/kitchen
+# From Alex Tong's Toolkit — https://github.com/alextongme/alex-tong-toolkit
 #
 # Requires: bash, grep, sed. No jq.
 

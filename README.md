@@ -24,13 +24,20 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 
 ## Install
 
-The install and update commands for every tool are in [The AI Kitchen](https://alextong.me/kitchen)'s Classroom, next to the changelog. The first lesson in the Claude Code course, "Start here: install the toolkit", has the commands. The AI Kitchen is my free community.
+Inside Claude Code, add the marketplace once, then install each tool you want by name:
+
+```
+/plugin marketplace add alextongme/alex-tong-toolkit
+/plugin install claude-md-audit@alex-tong-toolkit
+```
+
+Adding the marketplace installs nothing on its own. Swap in `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `/plugin update <tool>@alex-tong-toolkit`.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
 ## Updates, changelog, questions
 
-This repo is the source of truth for the code. [The AI Kitchen](https://alextong.me/kitchen) is where I post the one-line changelog for each version, answer questions, and review your CLAUDE.md if you post it.
+This repo is the source of truth for the code, and its commit history is the full changelog; most tools' readmes also end with a short Versions list. Questions, bugs, or a finding you disagree with: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 If one of these saved you time, a star tells me which ones to make more of.
 

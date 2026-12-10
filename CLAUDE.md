@@ -21,9 +21,9 @@ This repo is **public**. Anything that reaches git history is effectively perman
 
 ## What this repo is
 
-- **The source of truth, and a plugin marketplace.** (Decided 2026-09-15; it was a mirror of `skool-artifacts` before that.) Every skill, script, and `VERSION` is edited here. `.claude-plugin/marketplace.json` at the root lists each plugin; each plugin folder carries `.claude-plugin/plugin.json`. Users install with `/plugin marketplace add alextongme/alex-tong-toolkit` and get updates with `/plugin update`. The Skool Classroom pages are pointers to this repo, not copies. `~/Documents/webdev/alex-tong/skool-artifacts` is retired for skills; do not sync from it.
+- **The source of truth, and a plugin marketplace.** (Decided 2026-09-15; it was a mirror of `skool-artifacts` before that.) Every skill, script, and `VERSION` is edited here. `.claude-plugin/marketplace.json` at the root lists each plugin; each plugin folder carries `.claude-plugin/plugin.json`. Users install with `/plugin marketplace add alextongme/alex-tong-toolkit` and get updates with `/plugin update`. `~/Documents/webdev/alex-tong/skool-artifacts` is retired for skills; do not sync from it.
 - **Only video-shipped packages are installable.** A package is listed (marketplace entry, root README row) the day its video is live. Until then it lives on a branch here, unmerged — or, when Alex says so, on `main` unlisted with its installer locked behind `--preview` (`session-topics`, 2026-09-22). Releasing it means deleting the lock and listing it.
-- **The Kitchen owns the install commands, the changelog and Q&A.** (Install moved there 2026-09-22.) Do not add a changelog, discussions, or issue templates here, and do not put the marketplace-add or plugin-install commands in any README or `page.md`. The READMEs point at [alextong.me/kitchen](https://alextong.me/kitchen) for all three. The gate is soft on purpose: the manifest and the code stay public, so anyone who can read them can install. The target audience can't, and the code stays checkable.
+- **This repo owns the install commands, the changelog and Q&A** (since 2026-12-09, when Alex retired The AI Kitchen: *"just route people to my toolkit on github"*, *"no need to gate it anymore"*). The root README and each package's README or INSTALL.md carry the install and update commands; each package's Versions list is its changelog; questions and bugs go in GitHub Issues. Do not add a separate changelog file, discussions, or issue templates. `alextong.me/kitchen` is now a 307 to this repo, so old links in video descriptions land here. *(Superseded: from 2026-09-22 to 2026-12-09 the Kitchen's Classroom held the install commands and no README or `page.md` could carry them.)*
 - **alextong.me renders each listed package's `page.md` as its page** at `alextong.me/toolkit/<package>` (2026-09-22). The site fetches `.claude-plugin/marketplace.json` and each `page.md` from `main` on GitHub and refreshes within an hour, so a merge here updates the site with no site commit. **Listing a package in the marketplace publishes its page.** The site's loader is `src/lib/toolkit.ts` in the `alextong.me` repo.
 
 ## Layout
@@ -33,11 +33,11 @@ This repo is **public**. Anything that reaches git history is effectively perman
 <package>/                 one folder per published video
   .claude-plugin/plugin.json  plugin manifest; version must match VERSION and the marketplace entry
   page.md                  the package's page on alextong.me/toolkit/<package>; the full explanation lives here, see "page.md contract" below
-  README.md                the GitHub stub: one-line description, version line, link to the page, "install lives in the Kitchen", Versions list. (Scripts still use INSTALL.md.)
+  README.md                the GitHub stub: one-line description, version line, link to the page, the install and update commands, Versions list. (Scripts still use INSTALL.md.)
   VERSION                  semver; the human-readable copy of the version in plugin.json
   skills/<name>/SKILL.md   the skill, when the package is a skill
   *.sh                     the script, when it is a script. Ship it as a plugin anyway, so it installs and updates like the rest (see "Tools that need a settings key")
-README.md                  the pitch: what is in it, one line per entry, install, the video, the Kitchen link
+README.md                  the pitch: what is in it, one line per entry, install, the video, where questions go
 scripts/scan-safety.js     the safety scanner (credential formats and generic patterns only)
 scripts/run-audit-fixtures.js  runs the real claude-md-audit skill on each fixture and compares the score; by hand, never in CI
 tests/                     `node --test tests/*.test.js`, no dependencies, run in CI; fixtures with expected scores in tests/fixtures/
@@ -53,7 +53,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 - **A plugin with several skills** lists them in its frontmatter, in the order the map shows them: `skills: [seo-audit, seo-setup]`. Each listed skill gets its own page from `<package>/skills/<skill>/page.md`, which follows this same contract plus a required `description` (the skill page's lede). The plugin's `page.md` becomes the group's Overview. The site's left-side map shows plugins as numbered groups and their skills as 2.1, 2.2 under them. It cannot discover skills from the folder, so a skill that isn't listed has no page. A listed skill without a `page.md` fails the site build, and so does a skill that lists skills of its own.
 - **Every page shares one flat URL space,** `alextong.me/toolkit/<slug>`, whether it is a plugin or a skill. A skill's slug must never match another plugin's or skill's; the site's build fails if two pages share one. Once a URL is in a video description it is permanent, so never rename a slug that has shipped.
 - **Four `##` sections, exact text:** `What it does`, `When to reach for it`, `What it touches` (every file read and written, every network call, or the line that there are none), and `It's working if`. Any other `##` section is fine and renders in file order.
-- **Never an install or update command.** The site's test suite fails the build if the page contains `/plugin marketplace add` or `/plugin install`.
+- **Install commands are allowed** (since 2026-12-09). The page's Install section on the site already links to this repo, so a page only needs them when its install differs from the marketplace commands. A relative link in `page.md` opens that file in this repo on GitHub; a relative image loads from the raw repo.
 - **CommonMark only.** No tables, no raw HTML, no bare URLs. The site renders without GitHub-flavored markdown and strips HTML. Use lists instead of tables and `[text](url)` for links.
 - **Voice:** the site's public copy rules apply. No em dashes, contractions, plain words.
 - **Credit goes in a `## References` section at the end:** one linked line per source with a few words on why it's there, no narrative about the inspiration (Alex, 2026-09-22). This is how hard rule 2's "name public sources" is met on a page.
@@ -63,7 +63,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 1. Edit the skill. Bump the version in **three places, all the same string**: `<package>/VERSION`, `<package>/.claude-plugin/plugin.json`, and the plugin's entry in `.claude-plugin/marketplace.json`. Users only receive an update when the version field changes.
 2. Update the version in the package's `README.md` header and its Versions list. If the change alters what the package does, touches or prints, update its `page.md` in the same commit, because the site shows that file.
 3. Commit on a branch in a worktree under `.claude/worktrees/`, merge to `main`, remove the worktree.
-4. Post the one-line changelog in the Kitchen and update the version shown on the package's Classroom page. If the install steps changed, update the Kitchen's install lesson.
+4. If the install steps changed, update the package's README (or INSTALL.md) and the root README's Install section.
 
 ## Adding the next video's package
 
@@ -124,4 +124,4 @@ A plugin's own `settings.json` supports only `agent` and `subagentStatusLine`, s
 
 - Skills use `model: inherit`. A pinned model silently switches the user's session model for the turn, and a plan that lacks the pinned model falls back anyway. If a skill genuinely needs a stronger model, say so in its `README.md` instead of pinning.
 - Read-only skills declare `disallowed-tools` for `Edit`, `Write`, `MultiEdit`, `NotebookEdit`, and `Bash`. `allowed-tools` only pre-approves tools; it never restricts them, so never describe a skill as read-only on the strength of `allowed-tools` alone.
-- Attribution inside a skill points at The AI Kitchen, never at `alextong.me/toolkit` or the newsletter. The Kitchen is where a user of an installed skill goes for updates and questions.
+- Attribution inside a skill points at this repo on GitHub (`From **Alex Tong's Toolkit** by Alex Tong — updates and new skills at github.com/alextongme/alex-tong-toolkit`), never at `alextong.me/toolkit` or the newsletter. The repo is where a user of an installed skill goes for updates and questions. (It pointed at The AI Kitchen until 2026-12-09.)

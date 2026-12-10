@@ -8,7 +8,6 @@ const { ROOT, read, exists, readJson, frontmatter, prose, packages } = require("
 
 const marketplace = readJson(".claude-plugin/marketplace.json");
 const REQUIRED_SECTIONS = ["What it does", "When to reach for it", "What it touches", "It's working if"];
-const INSTALL_COMMANDS = ["/plugin marketplace add", "/plugin install"];
 
 test("every tracked JSON file parses", () => {
   const files = execFileSync("git", ["ls-files", "-z", "*.json"], { cwd: ROOT })
@@ -79,9 +78,6 @@ for (const entry of marketplace.plugins) {
       const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
       for (const section of REQUIRED_SECTIONS) {
         assert.ok(headings.includes(section), `${page} is missing "## ${section}"`);
-      }
-      for (const command of INSTALL_COMMANDS) {
-        assert.ok(!text.includes(command), `${page} contains an install command: ${command}`);
       }
       // The site renders CommonMark only and strips HTML.
       const body = prose(text);

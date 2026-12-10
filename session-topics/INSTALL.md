@@ -1,6 +1,6 @@
 # Session Topics  —  v0.1.1
 
-> **Not released yet.** The installer is locked until the video that ships it is out. Follow [the Kitchen](https://alextong.me/kitchen) for the release.
+> **Not released yet.** The installer is locked until the video that ships it is out. Watch [the toolkit repo](https://github.com/alextongme/alex-tong-toolkit) for the release.
 
 A sidebar docked in iTerm2 that lists, in plain language, what the Claude Code conversation in the current tab has covered so far. It marks the topic you're on now, shows the question Claude is waiting on, and when a chat has drifted to a new subject, suggests starting a fresh one.
 

@@ -31,7 +31,7 @@ Recent macOS ships `jq` at `/usr/bin/jq` (it reports as `jq-1.7.1-apple`), so mo
 
 ## Install (about a minute)
 
-**1. Install the plugin.** The install command is in The AI Kitchen's Classroom with the rest of the toolkit — https://alextong.me/kitchen. From then on, every session start copies the script to `~/.claude/plugins/data/statusline-alex-tong-toolkit/statusline-command.sh`. That folder keeps its path across plugin updates, so `/plugin update` updates your status line too.
+**1. Install the plugin.** Inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install statusline@alex-tong-toolkit`. From then on, every session start copies the script to `~/.claude/plugins/data/statusline-alex-tong-toolkit/statusline-command.sh`. That folder keeps its path across plugin updates, so `/plugin update` updates your status line too.
 
 **2. Run `/statusline:setup`.** A plugin can't set your status line itself, so this command does it for you. It shows the change, waits for your yes, backs up `~/.claude/settings.json`, and sets only its `statusLine` key.
 
@@ -69,7 +69,7 @@ echo '{"cwd":"'"$PWD"'","model":{"display_name":"Opus"},"context_window":{"remai
 
 ## Updating
 
-`/plugin update`. The next session start copies the new script into place; nothing else to do. **The AI Kitchen posts a one-line changelog every time a version lands** — https://alextong.me/kitchen
+`/plugin update statusline@alex-tong-toolkit`. The next session start copies the new script into place; nothing else to do.
 
 Your version: see `VERSION` in this folder.
 
@@ -83,5 +83,5 @@ Your version: see `VERSION` in this folder.
 
 ---
 
-*From **The AI Kitchen** by [Alex Tong](https://alextong.me). Questions, or it didn't work?
-Post in the community — https://alextong.me/kitchen*
+*From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body). Questions, or it didn't work?
+[Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).*
