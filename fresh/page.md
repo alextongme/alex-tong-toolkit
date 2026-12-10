@@ -5,10 +5,10 @@ kind: skill
 
 ## What it does
 
-It's the restart for when context is running low, has gone polluted, or the session went completely sideways. `/fresh:fresh` first finds a good pausing point: if Claude is in the middle of a change, it finishes that change and commits the work, so nothing is lost. Then it saves a short resume prompt, built from the conversation *and* the live git state, and prints one line that points at it. You start over clean: `/clear`, paste the line, keep going.
+It's the restart for when context is running low, has gone polluted, or the session went completely sideways. `/fresh` first finds a good pausing point: if Claude is in the middle of a change, it finishes that change and commits the work, so nothing is lost. Then it saves a short resume prompt, built from the conversation *and* the live git state, and prints one line that points at it. You start over clean: `/clear`, paste the line, keep going.
 
 ```
-/fresh:fresh
+/fresh
   -> finishes the step it is on, so nothing is left half done
   -> commits the files this session changed, on your current branch
   -> reads pwd, branch, git status, last 8 commits, worktree list
@@ -19,9 +19,9 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> the new session reads the file and starts on the next step, without the history
 ```
 
-Pass an argument to steer the next session: `/fresh:fresh finish the tests then merge`.
+Pass an argument to steer the next session: `/fresh finish the tests then merge`.
 
-Claude Code files plugin skills under the plugin's name, which is why the full command is `/fresh:fresh`.
+If another command or skill is also named `fresh`, type the full name, `/fresh:fresh`.
 
 ### What the prompt contains
 
