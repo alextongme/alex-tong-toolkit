@@ -18,13 +18,13 @@ each term the first time it appears, in the sentence where it appears, or replac
 it. Some replacements that have held up:
 
 - impressions: "times Google showed you"
-- clicks: "visits from Google"
-- the map pack or local pack: "the map box, the box with a map and three businesses at the top of Google"
-- structured data, schema, JSON-LD: "a hidden label that search engines and AI assistants read"
+- clicks: "times someone clicked through to you from Google"
+- the map pack or local pack: "the map box, the box with a map and a few nearby businesses near the top of Google"
+- structured data, schema, JSON-LD: "a hidden label that search engines read, and some AI assistants use"
 - `sameAs`: "the links that tell Google your profiles are all one business"
-- indexed, not indexed: "Google lists it", "Google has never read it"
+- indexed, not indexed: "Google lists it", "Google doesn't list it (it may have read it and left it out)"
 - crawl: "read"
-- meta description: "the one-line summary Google shows under a link"
+- meta description: "the summary you suggest to show under your link; Google often writes its own"
 - SERP: "the results page"
 - canonical, hreflang, H1: leave them out of the owner's version, or say what they do in one clause
 

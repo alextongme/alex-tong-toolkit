@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.6.1** · two Claude Code skills · no account required · MIT
+**Version 1.7.0** · two Claude Code skills · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -14,8 +14,9 @@ Connecting Search Console later adds index state, Google's chosen canonical per
 URL, and query history — it is an upgrade, not a prerequisite.
 
 **No code project required.** Squarespace, Wix, Shopify, hosted WordPress,
-anything: every check is an HTTP request to your public site, which is the same
-surface Google and the assistants get. If you have no repository to open, the
+anything: every check is an HTTP request to your public site, reading the raw
+HTML that crawlers fetch first (Google also runs JavaScript; this does not). If
+you have no repository to open, the
 config and your snapshots live in `~/seo-audits/<your-site>/` and every command
 finds them from anywhere.
 
@@ -36,7 +37,9 @@ Inside Claude Code:
 ```
 
 Adding the marketplace installs nothing on its own — each plugin is installed
-separately, and updates arrive with `/plugin update seo-audit@alex-tong-toolkit`.
+separately. To update, run `claude plugin update seo-audit@alex-tong-toolkit` in
+a terminal and restart Claude Code, or update it from `/plugin` inside Claude
+Code.
 
 Requires Node 18 or newer, already present if you run any modern JS tooling. The
 script has zero dependencies and never touches your lockfile.
@@ -72,10 +75,10 @@ A crawler-access table that names the claim, not just the bot:
 
 ```
   GPTBot               allowed        (OpenAI — training)
-  OAI-SearchBot        blocked        (OpenAI — search index)
+  OAI-SearchBot        blocked        (OpenAI — surfaces sites in ChatGPT search)
 
-  yes   Is this site in OpenAI's training corpus?      (GPTBot)
-  no    Can ChatGPT cite this site in Search?          (OAI-SearchBot)
+  no    Can ChatGPT search show this site?             (OAI-SearchBot)
+  yes   May OpenAI train on this site's pages?         (GPTBot)
 ```
 
 Those are different bots and different questions. Blocking the training crawler
@@ -108,7 +111,8 @@ check; what could not be checked and why; and **one action for this week**.
   with the research filled in and one field deliberately blank: the angle only
   you have. And "the demand is real, don't write this" is a legitimate result.
 - **It never edits your project.** The audit skill has `Edit` removed from its
-  tool pool. The only files it creates are inside the snapshot folder.
+  tool pool. The only files it creates are `seo.config.json` and the snapshots
+  (or, for a quick look with no baseline, one crawl file).
 - **It never drives a browser on a third-party platform.** Profile edits,
   backlink outreach and index requests come back as numbered click-paths.
 - **It never prints a credential.** Keys live in your keychain, are read by the
@@ -130,11 +134,11 @@ credentials:
 
 | Host | When | Why |
 |---|---|---|
-| **Your site** (from `seo.config.json`) | `robots`, `onpage`, `capture` | `robots.txt`, the sitemap it declares (or `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), any child sitemaps, one GET per page URL, and one GET per later page of any list those pages link to (`/blog/page/2`, `?page=3`), up to 300 |
-| `www.googleapis.com` | `capture`, `canary` | PageSpeed Insights. Works unauthenticated; your own API key removes the rate limit |
-| `oauth2.googleapis.com` | `capture`, `doctor` | Exchanges your Search Console service-account key for an access token |
-| `searchconsole.googleapis.com` | `capture`, `doctor` | URL Inspection, read-only |
-| `ssl.bing.com` | `capture`, `doctor` | Bing Webmaster API, only if you configured a key |
+| **Your site** (from `seo.config.json`) | `robots`, `canary`, `onpage`, `capture` | `robots.txt`, the sitemap it declares (or `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), any child sitemaps, one GET per page URL, and one GET per later page of any list those pages link to (`/blog/page/2`, `?page=3`), up to 300 |
+| `www.googleapis.com` | `capture`, `canary`, `doctor` | PageSpeed Insights, which works unauthenticated; your own API key moves the calls onto your own Cloud project's quota instead of the shared one. If you configured Search Console, also its site list and Search Analytics, read-only |
+| `oauth2.googleapis.com` | `capture`, `canary`, `doctor` | Exchanges your Search Console service-account key for an access token |
+| `searchconsole.googleapis.com` | `capture` | URL Inspection, read-only |
+| `ssl.bing.com` | `capture`, `canary` | Bing Webmaster API, only if you configured a key |
 | `www.example.com` / `example.com` | `canary` | Known-answer control for the HTML parser and PageSpeed |
 | `www.google.com/robots.txt` | `canary` | Known-answer control for the robots parser |
 
@@ -149,23 +153,27 @@ private data even though your site is public. Add `seo-snapshots/` to
 
 ## Setup, honestly
 
-Search Console cannot be scripted. It is a Google Cloud project, a service
-account, a JSON key, and an `Owner` grant per property — about ten minutes of
-clicking, once. `/seo-setup` walks you through it and then **exercises every
-key**, because a key that exists and a key that works are different facts.
+The Search Console grant on each property cannot be scripted: the API has no
+way to add a user. Around it sit a Google Cloud project, a service account and a
+JSON key — about ten minutes of clicking, once. `/seo-setup` walks you through
+it and then **exercises every key** (`doctor` for Search Console, `canary` for
+PageSpeed and Bing), because a key that exists and a key that works are
+different facts.
 
-Two things that catch people, and neither error message says so:
+Three things that catch people:
 
 - Use a **service account**, not the OAuth desktop flow. A project whose OAuth
   consent screen is still in "Testing" is issued a refresh token that expires in
   7 days, and the next capture fails quietly. A service account has no consent
   screen and cannot hit that rule.
-- Search Console permission must be **Owner**, not Full. URL Inspection refuses
-  anything less.
-- **Search Console is not retroactive.** It starts collecting the day the
-  property is verified. Up to 16 months of query history is what an
-  *already verified* property gives you; verifying one today starts at zero and
-  takes about two days to show its first rows.
+- Add the service account as **Owner**. That rules the permission question
+  out; Google's permission table also gives Full users URL Inspection, so Full
+  is the fallback if Owner is not on offer.
+- **Search Console is not retroactive.** It starts collecting the day anyone
+  first adds the property, verified or not, and never backfills. Up to 16 months
+  of query history is what a property someone added long ago gives you; a
+  property nobody ever added starts at zero today and takes a few days (up to a
+  week for a brand-new site) to show its first rows.
 
 ## Troubleshooting
 
@@ -184,6 +192,31 @@ Two things that catch people, and neither error message says so:
 
 ## Versions
 
+- **1.7.0**: a fact-check of every claim in the plugin against Google, Bing,
+  RFC 9309 and each AI company's own crawler pages, read 2026-12-10. The
+  robots.txt parser now follows RFC 9309: a blank line no longer ends a group
+  (a `GPTBot` block with a blank line before `Disallow: /` used to read as
+  allowed), every group naming a bot is merged, `Disallow: /*` closes the site,
+  an equal `Allow: /` reopens it, a 404 robots.txt means no rules, and Applebot
+  falls back to the Googlebot group. The crawler table adds Googlebot, Bingbot
+  and Applebot, and stops saying Google-Extended controls AI Overviews: it does
+  not, Googlebot and a Search Console setting do. ChatGPT-User and
+  Perplexity-User carry their operators' note that robots.txt may not bind
+  them. `capture` reads Search Console's generative AI data (`aiDaily`,
+  `aiPages`, `aiTotals`; data from 2026-05-18), and `compare`
+  diffs it. The crawl reports `nosnippet`, `max-snippet` and `data-nosnippet`
+  (`summary.snippetLimited`) and nested sitemap indexes, which Google does not
+  read. URL inspection stops at Google's 2,000-a-day quota. The chance band is
+  ±2√(A+B), the noise on a difference, not ±2√N. Three dated Google-side
+  events join the compare warnings (an impression logging error from
+  2025-05-13 to 2026-04-27, num=100 reworded, FAQ rich results gone
+  2026-05-07). Docs: Search Console history starts when anyone adds the
+  property, not at verification; Owner is the safe permission, not a
+  requirement; a PageSpeed key gives your own quota; folklore rows in the
+  on-page standard are retired or labelled house heuristics; the assistant
+  protocol runs each prompt three times; the owner questions add the listings
+  assistants draw on and a day-0 Business Profile and reviews record; the
+  update command is `claude plugin update`.
 - **1.6.1**: the link graph reads unquoted `href` values. Some hosted
   store templates write their product grids as `href=/shop/p/item`, and the
   crawl skipped them, so every product page read as an orphan.

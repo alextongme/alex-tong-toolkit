@@ -35,24 +35,26 @@ shown the user something and named what is missing.
 
 | Source | What it unlocks | Cost |
 |---|---|---|
-| **Search Console** | Index state per URL, Google's chosen canonical, query and click history, the legacy-404 list | ~10 min, free |
-| **PageSpeed Insights key** | Removes the unauthenticated rate limit that otherwise leaves gaps in a capture | ~2 min, free |
+| **Search Console** | Index state per URL, Google's chosen canonical, query and click history. (The legacy-404 list is in the Page indexing report, exported by hand from the UI: the API does not carry it.) | ~10 min, free |
+| **PageSpeed Insights key** | Moves PageSpeed calls onto your own Cloud project's quota instead of the shared keyless one, so a capture loses fewer pages to throttling | ~2 min, free |
 | **Bing Webmaster Tools** | Bing's index and traffic view | ~5 min, free |
 
 Search Console is the one worth the time. The other two are conveniences.
 
 🔴 **Search Console history is not retroactive, and you must say so before the
-user spends the ten minutes.** It collects from the moment the property is
-verified. **A property verified today holds nothing, and takes about two days
-before the first rows appear** — 16 months of history is what an *already
-verified* property gives you, not what verifying one gets you.
+user spends the ten minutes.** It collects from the day *anyone* first added
+the property to Search Console, verified or not, and it never backfills. **A
+property nobody ever added holds nothing today, and takes a few days (up to a
+week for a brand-new site) before the first rows appear** — up to 16 months of
+history is what a property someone added long ago gives you, not what adding
+one today gets you.
 
 Say it in one line, in advance:
 
-> *"If this property is already verified in your Google account, we get up to 16
-> months of query history. If we verify it today, we get index state and
-> canonicals right away, but the query history starts from zero and fills in
-> from here."*
+> *"If anyone has already added this property to Search Console (you, an agency,
+> an old developer), we get up to 16 months of query history. If nobody has, we
+> get index state and canonicals as soon as it is verified, but the query
+> history starts from zero and fills in from here."*
 
 **The next audit must then read an empty query set as `N/A` — a new property —
 never as "no clicks."** This is `traps.md`'s own rule pointed at this skill: a
@@ -67,9 +69,11 @@ property on their own section misses the pages that live under other paths, a
 Restricted role on the domain property shows them the whole company's data and
 is usually refused, and nobody hands over Owner on a domain they share. Ask
 once, with the refusal expected. When it comes, use the owner's own export:
-Search Performance as a CSV from whatever access they already have, on day 0
-and again at the re-measure, the route the audit already uses when a Bing key
-is not bound to the site. Say in the report which route was used.
+Search Performance as a CSV from their Full or Owner access (whether a
+Restricted user can export is undocumented, so check for the Export button),
+on day 0 and again at the re-measure, the route the audit already uses when the
+Bing key's account does not hold the site (Bing keys belong to a user, not a
+site). Say in the report which route was used.
 
 ## Run the walkthrough
 
@@ -85,15 +89,15 @@ reorganised, and the script's copy is the one that gets fixed.
 Three things it will tell you that people get wrong:
 
 - **A service account, not the OAuth flow.** Google's own wording: a project
-  *"with an OAuth consent screen configured for an external user type and a
-  publishing status of 'Testing' is issued a refresh token expiring in 7
-  days."* Testing is where a personal project stays, so the token dies and the
-  next capture fails. A service account has no consent screen and no refresh
-  token, so it cannot hit that rule at all. (OAuth is workable if you handle
-  refresh and publish the app — it is just more moving parts for the same
-  data.)
-- **Search Console permission must be `Owner`, not `Full`.** The URL Inspection
-  API refuses anything less, and the error does not say so.
+  with a consent screen set to external users *"and a publishing status of
+  'Testing' is issued a refresh token expiring in 7 days."* Testing is where most personal projects stay, so the token dies and
+  the next capture fails. A service account has no consent screen and no
+  refresh token, so it cannot hit that rule at all. (OAuth is workable if you
+  handle refresh and publish the app or use Google's Personal user type, both of
+  which escape the 7-day rule — it is just more moving parts for the same data.)
+- **Add the service account as `Owner`.** That rules the permission question
+  out. Google's permission table also gives `Full` users URL Inspection, so if
+  Owner is not on offer, try Full and run `doctor`.
 - **The key file is moved, never opened.** `mv` it into place and `chmod 600`.
 
 ## Credentials never touch the terminal
@@ -110,8 +114,8 @@ file in the project, and never appears in any output this plugin produces.
 
 🔴 **Never print a credential, and never run a command that would.** Do not
 `cat` a key file, do not echo an environment variable to confirm it is set, and
-do not read a value back out of the keychain. `doctor` reports whether a key was
-found and whether it works — that is the whole vocabulary.
+do not read a value back out of the keychain. `doctor` and `canary` report
+whether a key was found and whether it works — that is the whole vocabulary.
 
 If a key is ever exposed, say so immediately and plainly: the fix is rotating
 the key, not deleting the output.
@@ -122,14 +126,17 @@ This is the failure this skill exists to prevent. A previous version of this
 tooling reported `bing key in keychain` while that endpoint had never once
 succeeded. **A key that exists and a key that works are different facts.**
 
-`doctor` exercises every key against a real endpoint. Report its verdict, not
-the fact that a file or a keychain entry exists. If `doctor` says a source is
-present but not answering, the source is **not connected** for reporting
-purposes, and the next audit must treat it that way.
+`doctor` exercises the Search Console key against a real endpoint. For the
+PageSpeed and Bing keys it only checks that a key is present: `canary` is what
+exercises those two. Report the verdict of the command that exercised the key,
+not the fact that a file or a keychain entry exists. If a source is present but
+not answering, the source is **not connected** for reporting purposes, and the
+next audit must treat it that way.
 
 ## Verify, then hand back
 
-When `doctor` reports a source live, confirm it end to end:
+After `doctor`, run `canary`. It confirms Search Console end to end and is the
+first real call to the PageSpeed and Bing keys:
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/seo.mjs" canary
@@ -151,5 +158,5 @@ A source that just gained a credential and still fails its canary is
 > *Search Console is live on 2 properties and answered its canary. Re-run
 > `/seo-audit` — index state and Google's chosen canonicals are unlocked now,
 > and the next capture will carry them. Query history comes with whatever the
-> property has already collected: up to 16 months if it was verified long ago,
-> and starting from today if we verified it just now.*
+> property has already collected: up to 16 months if someone added it long ago,
+> and starting from today if it was first added just now.*
