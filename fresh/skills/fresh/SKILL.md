@@ -89,14 +89,14 @@ echo "Read $f and continue from it."
 
 ## 5. Print the receipt — nothing else
 
-Copy the last line step 4 printed into the receipt exactly, full path included:
+Copy the last line step 4 printed into the receipt exactly, full path included. Print the receipt as markdown, never inside a code block, so `/clear` renders bold and in code color and stands apart from the line to copy:
 
-```
+```markdown
 Resume prompt saved. Copy this line:
 
 Read <the full path step 4 printed> and continue from it.
 
-Then type /clear, paste the line, and press Enter.
+Then type **`/clear`**, paste the line, and press Enter.
 ```
 
 ## 6. Stop
