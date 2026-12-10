@@ -704,8 +704,8 @@ function jsonLdEntityImages(blocks, imgTags, base) {
 // {"@id": "…#author"} is resolved against the block's @graph.
 //
 // Added 2026-09-24 after a free report on a large WordPress site. The snapshot
-// carried no publish dates, so ageing 123 orphan pages meant fetching all 123
-// again; and the finding that 387 posts named a Person that was really an agency account (an agency
+// carried no publish dates, so ageing its orphan pages meant fetching every one
+// again; and the finding that hundreds of posts named a Person that was really an agency account (an agency
 // account with a placeholder avatar) as their author had to be reconstructed from
 // Gravatar URLs. Both are things a report about "who does this site say it is"
 // should read off the snapshot.
@@ -859,7 +859,7 @@ async function crawlPage(url, base, site = base) {
   // terminated` when a response body stream dies mid-read — a routine flake on
   // a big site — and that exception escaped crawlPage, rejected the whole
   // Promise batch in crawlSite, and threw away every page already fetched. One
-  // dropped connection at page 84 of 133 lost the other 83 and wrote no
+  // dropped connection late in a run lost every page before it and wrote no
   // onpage.json at all. A page whose body cannot be read is an UNKNOWN, exactly
   // like a page whose headers could not be fetched.
   let html;
@@ -1415,7 +1415,7 @@ async function fetchSitemapUrls(base, opts) {
 // This crawler identifies as an unverified bot against sites it does not own,
 // and a crawl that trips rate limiting produces `rate_limited` pages, which are
 // UNKNOWNs that lower coverage — going faster can literally measure less. 8
-// halves the wall-clock of a 133-page run against a CDN-backed host without
+// halves the wall-clock of a run of about a hundred pages against a CDN-backed host without
 // getting challenged. Lower it with --concurrency on a small or strict origin.
 // The crawler's own name, in one place, because the politeness check has to
 // look itself up in robots.txt the way any other bot would.
@@ -1432,10 +1432,10 @@ const MAX_CRAWL_PAGES = 2000;
 // How a sample is drawn when --max-pages is below the sitemap total. It used to
 // be the first N URLs in sitemap order, which on a sectioned site is the first
 // section and nothing else: on a large sectioned site (2026-09-24) the first
-// 2,000 URLs were the hub pages and the start of the first section, and four of
-// its five sections were never fetched at all. Now:
-//   - URLs are grouped by first path segment (/usc/26/61 -> /usc). Single-segment
-//     pages (/about, /usc itself) share one "top level" group, so a site whose
+// 2,000 URLs were the hub pages and the start of the first section, and most of
+// its sections were never fetched at all. Now:
+//   - URLs are grouped by first path segment (/docs/a/b -> /docs). Single-segment
+//     pages (/about, /docs itself) share one "top level" group, so a site whose
 //     posts live at /<slug>/ is one group rather than thousands of one-page ones.
 //   - every group gets a floor, then the rest is split by group size;
 //   - within a group, URLs are taken in order of a hash of their path, so a
@@ -1499,7 +1499,7 @@ function stratifiedSample(all, n) {
 //
 // Each result is also individually guarded. crawlPage is written not to
 // throw, but "written not to throw" is what was believed before a body-stream
-// error took out a 133-page run. An unexpected throw must cost one page, not
+// error took out a whole run. An unexpected throw must cost one page, not
 // the snapshot.
 async function crawlAll(urls, { concurrency, crawlDelay, base, site, label }) {
   const pages = new Array(urls.length);
@@ -1629,7 +1629,7 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
   // from nowhere. The links they carry are real by Google's own rule ("every
   // page you care about should have a link from at least one other page"), and
   // a report built without them called most of a blog orphaned on a site whose
-  // archive linked every post (2026-10-08). Skipped on a sample, where the link
+  // archive linked every post. Skipped on a sample, where the link
   // graph is unknown anyway.
   const archive = sampled
     ? { pages: [], failed: [], truncated: false }
@@ -1665,7 +1665,7 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
   // A sitemap URL whose canonical names another page is an alias of that page,
   // not a page of its own. One builder lists the home page as /home while every
   // page on the site links /, so /home read as an orphan and / as linked-but-
-  // not-in-sitemap on three sites in a row (2026-09-28 to 2026-10-09). The alias
+  // not-in-sitemap on several sites. The alias
   // inherits its target's inbound links for the orphan test, and the target is
   // not reported as missing from the sitemap.
   const canonicalAliasOf = (p) => {
@@ -1679,14 +1679,14 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
   }
   const canonicalTargets = new Set(fetched.map((p) => p.canonicalAlias).filter(Boolean));
   // De-duplicated: a sitemap URL that 301s to another sitemap URL used to list the
-  // destination twice (seen 2026-09-24: 124 entries for 123 pages).
+  // destination twice (seen once: one more entry than there were pages).
   const orphans = sampled ? null : [...new Set(fetched
     .filter((p) => p.inboundLinks === 0 && !p.canonicalAlias && (p.finalUrl || p.url) !== base && (p.finalUrl || p.url) !== `${base}/`)
     .map((p) => p.finalUrl || p.url))];
 
   // The inverse of an orphan: linked from the site's own pages, absent from the
   // sitemap. The crawl only fetches sitemap URLs, so these are pages it never
-  // saw — a header-nav catalog page nobody added to the sitemap (seen 2026-09-24)
+  // saw — a header-nav catalog page nobody added to the sitemap
   // — and the inbound graph is the only place they
   // surface. Assets and CMS plumbing are dropped; what is left is a page list.
   // Against the whole sitemap, not the sample: a page the sample skipped is
@@ -1842,7 +1842,7 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
         .map((p) => ({ url: p.url, to: p.finalUrl, status: p.redirectChain?.[0]?.status ?? null })),
       // Who the pages say wrote them, aggregated across the crawl. A `Person`
       // whose name is a company or an agency account (one such account was the declared
-      // author of 249 posts on one site, 2026-09-24) is a finding a reader can act on. Reported, never judged here.
+      // author of hundreds of posts on one site, 2026-09-24) is a finding a reader can act on. Reported, never judged here.
       authorEntities: (() => {
         const by = new Map();
         for (const p of fetched) {
@@ -1910,7 +1910,7 @@ async function runPsi(url, strategy) {
   // A null score is Lighthouse declining to grade, and it says why: a page with
   // no largest-contentful-paint candidate reports NO_LCP, a crashed run carries
   // runtimeError. Without the reason a null reads as "the tool broke", which
-  // the owner then asks about (2026-10-09).
+  // the owner then asks about.
   const nullScoreReason = lh.runtimeError?.code
     ? `${lh.runtimeError.code}: ${lh.runtimeError.message || ""}`.trim()
     : audits["largest-contentful-paint"]?.errorMessage || audits["largest-contentful-paint"]?.explanation || null;
@@ -2300,7 +2300,7 @@ async function capture(cfg, flags) {
     }
   }
 
-  // A baseline without its crawl is not a baseline. On 2026-09-24 the crawl
+  // A baseline without its crawl is not a baseline. Once, the crawl
   // refused a sitemap far over the ceiling, psi and bing still ran, and the run ended on
   // a green "Snapshot written" over a folder with no onpage.json in it. Say it
   // in the manifest (compare reads that, not the console) and in the last line.

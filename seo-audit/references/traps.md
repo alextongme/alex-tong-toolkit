@@ -145,8 +145,8 @@ through `/blog/page/22`), and it is right to leave them out. A crawl that fetche
 only sitemap URLs therefore never reads the one place most old posts are linked
 from, and reports them as orphans. On one site that turned "most of the blog is
 linked from nowhere" into a written finding, with "assembled by script" as the
-stated cause; the archive was plain server HTML with five posts a page, and the
-crawl had simply never opened it (2026-10-08). Since 1.5.0 the crawl walks those
+stated cause; the archive was plain server HTML and the
+crawl had simply never opened it. Since 1.5.0 the crawl walks those
 pages (`crawlArchivePages`, capped at 300) and the links they carry count.
 
 Two things survive the fix. **Wix serves one post fewer per archive page to any
@@ -349,8 +349,8 @@ name" as the recommended answer.
 The old name outlives the fix in links. A Google badge image in the footer
 links to a share URL that opens a search for whatever the name was when the
 badge was made, and the schema check cannot see it. After a name change, grep
-the site's outbound links for the old name (2026-10-20: two badges, both still
-searching for the long name a month after the fix).
+the site's outbound links for the old name (seen once: two footer badges still
+searching for the old name weeks after the fix).
 
 ## Hosted builders say the same wrong thing in the same place
 
@@ -360,14 +360,14 @@ Check for the builder before writing the finding.
 - **Squarespace lists the home page as `/home`** while every page links `/`.
   Since 1.6.0 the crawl treats `/home` as a canonical alias; before that it
   read as an orphan and `/` as linked-but-not-in-sitemap, on three sites.
-- **Squarespace ships placeholder titles** ("General 6", "Services 3") on
+- **Squarespace ships placeholder titles** ("General" or "Services" plus a number) on
   pages whose title box was never filled, and an empty `LocalBusiness` block
   with no `name` and no `telephone` when the business-info panel was skipped.
   Both are real findings; the fix is a settings box, not code.
 - **Squarespace renders one heading twice** for two layouts. Since 1.6.0
   `multipleH1` counts distinct text; the raw `h1Count` still shows both.
 - **Wix splits an animated heading into one span per letter**, so the H1 text
-  comes out as "T o ni". The heading is fine; quote it from a browser, not from
+  comes out as "H e l l o". The heading is fine; quote it from a browser, not from
   the crawl.
 - **Wix prints a feed of recent posts in the footer of every page.** In the
   server HTML those look like post-to-post navigation cards. They are the same

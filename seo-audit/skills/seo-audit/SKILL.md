@@ -200,7 +200,7 @@ actually fetched. The crawl grades itself:
 | `sampled` | the list was cut before fetching | **No summary verdict at all**, whatever `pct` says. Name the sample size and the sitemap total in the first line of the report, and write every finding as a statement about those pages, never about the site |
 
 `sampled` outranks the other three and is not a percentage. A crawl that fetched
-300 of 300 URLs really is 100% — of a list that was truncated from 5,835. The
+300 of 300 URLs really is 100% — of a list that was truncated from several thousand. The
 other grades answer *how much of the list did we read*; `sampled` answers the
 question before it, and a sampled crawl reporting `graded 100%` is the
 wrong-list failure this skill warns about everywhere else.
@@ -211,7 +211,7 @@ always somebody's decision. This is not only a big-site rule: a twenty-year-old
 one-person blog measured on 2026-09-19 carried 53,628 URLs.
 
 **A sample is spread across the site's sections, and it is the same sample next
-time.** URLs are grouped by first path segment (`/blog`, `/usc`, `/products`),
+time.** URLs are grouped by first path segment (`/blog`, `/docs`, `/products`),
 every group gets a share, and within a group the pages are picked by a hash of
 their path, so a re-run in 30 days fetches the same pages. `sitemap.strata` says
 how many were drawn from each section; put that table in the report. On a sample,
@@ -238,8 +238,8 @@ opposite things depending on which one dominates:
   longer exist. That one *is* a finding about the pages. **Unless a browser
   loads the same URLs.** A site that answers every fetch with a 5xx or a 403
   and renders fine for a person has a bot filter in front of it, which is the
-  `blocked` finding wearing the wrong status code (a corporate platform did
-  this on 2026-10-14: 500, then 403, to every crawler name, and a clean page in
+  `blocked` finding wearing the wrong status code (a large platform has done
+  this: 500, then 403, to every crawler name, and a clean page in
   a browser). Open one URL in a real browser before calling a whole site broken.
 
 ## Step 5 — the report

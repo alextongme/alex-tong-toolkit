@@ -208,7 +208,7 @@ Two things that catch people, and neither error message says so:
   of them, and counts the links they carry. A sitemap is right to leave those
   pages out, but the posts listed on them are linked by Google's own rule, and
   without this pass every post past the first page of a blog read as an orphan
-  (most of a blog's posts on one site, 2026-10-08). Two new summary fields:
+  (most of a blog's posts on one site). Two new summary fields:
   `linkedFromArchiveOnly` (in the sitemap, linked only from page N of a list:
   buried, not orphaned) and `archivePages` (how many were walked, and
   `truncated` when the cap was hit, which makes the orphan count an upper
@@ -227,8 +227,8 @@ Two things that catch people, and neither error message says so:
   only exist in the UI, and the two routes when a Bing key can't see the site.
 - **1.3.0**: `--max-pages` samples across the site instead of taking the first N
   URLs in sitemap order, which on a sectioned site was the first section and nothing
-  else (on a large sectioned site, 2026-09-24, the first 2,000 never reached four
-  of its five sections). URLs are grouped by first path segment, each group gets a share, and
+  else (on a large sectioned site, 2026-09-24, the first 2,000 never reached most
+  of its sections). URLs are grouped by first path segment, each group gets a share, and
   picks are hash-ordered so a re-run fetches the same pages; `sitemap.strata`
   records the split. On a sample, orphans and inbound links are `null` instead of
   false zeros, `linkedNotInSitemap` checks against the whole sitemap, and `compare`
