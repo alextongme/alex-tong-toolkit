@@ -1,8 +1,8 @@
 # Fresh
 
-**Version 2.0.0** · a Claude Code skill · writes one file · MIT
+**Version 2.1.0** · a Claude Code skill · commits your work, writes one file · MIT
 
-The restart for when context is running low, has gone polluted, or the session went sideways. It writes a short resume prompt from the conversation and the live git state and puts it on your clipboard. You type `/clear` and paste it.
+The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, and prints one line to continue from it. You type `/clear` and paste that line.
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/fresh](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
@@ -12,6 +12,7 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Versions
 
+- **2.1.0** (2026-12-10) — Finds a good pausing point before writing the prompt. If Claude is mid-change, it finishes that change, or stops at the last clean point when the change is too big to finish well, then commits the files the session changed on the current branch. It never pushes. Earlier versions wrote the prompt wherever the session happened to be, so half-done work could be left uncommitted. The prompt no longer goes on your clipboard: each run saves its own file in `~/.claude/fresh/`, so two sessions never overwrite each other's, and prints one line to paste after `/clear`. The Done this session section is gone, so finished work only comes forward when the next step builds on it.
 - **2.0.0** (2026-09-22) — Renamed from `handoff` to `fresh`, with the file moved to `~/.claude/fresh/last.md`. The description is corrected: earlier versions said `/compact` cannot capture your corrections or decisions and summarises "at its dullest." Both were wrong — `/compact` does ask for your feedback and corrections, and this skill runs with the same full context it does. The honest difference is how much comes forward, and it is now described that way.
 - **1.1.0** (2026-09-22) — No hook. The prompt goes on your clipboard; you type `/clear` and paste it. Earlier versions injected the prompt through a `SessionStart` hook, which also fired on a fresh launch or a bare `/clear` and could drop a leftover prompt into a conversation that had nothing to do with it.
 - **1.0.2** (2026-09-22) — The hook accepts a seed written from a folder inside the session's directory, so a `cd` into a worktree or a subfolder during the session no longer makes `/clear` skip it silently.

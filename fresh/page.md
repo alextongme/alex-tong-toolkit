@@ -5,16 +5,18 @@ kind: skill
 
 ## What it does
 
-It's the restart for when context is running low, has gone polluted, or the session went completely sideways. `/fresh:fresh` writes a short resume prompt from the conversation *and* the live git state, puts it on your clipboard, and you start over clean: `/clear`, paste, keep going.
+It's the restart for when context is running low, has gone polluted, or the session went completely sideways. `/fresh:fresh` first finds a good pausing point: if Claude is in the middle of a change, it finishes that change and commits the work, so nothing is lost. Then it saves a short resume prompt, built from the conversation *and* the live git state, and prints one line that points at it. You start over clean: `/clear`, paste the line, keep going.
 
 ```
 /fresh:fresh
+  -> finishes the step it is on, so nothing is left half done
+  -> commits the files this session changed, on your current branch
   -> reads pwd, branch, git status, last 8 commits, worktree list
-  -> writes a 300-600 word resume prompt, never printed
-  -> saves it to ~/.claude/fresh/last.md and copies it to your clipboard
-  -> prints: "It is on your clipboard.  1. Type /clear  2. Paste it and press Enter"
-/clear, then paste, then Enter
-  -> the session continues from the prompt, without the history
+  -> writes a resume prompt of 600 words at most, never printed
+  -> saves it to ~/.claude/fresh/<date-time>.md
+  -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
+/clear, then paste that line, then Enter
+  -> the new session reads the file and starts on the next step, without the history
 ```
 
 Pass an argument to steer the next session: `/fresh:fresh finish the tests then merge`.
@@ -23,16 +25,17 @@ Claude Code files plugin skills under the plugin's name, which is why the full c
 
 ### What the prompt contains
 
-The same eight sections every time:
+The same sections every time:
 
-1. Where you are: worktree, branch and dirty files, read from `git`, not from memory
+1. Where you are: worktree, branch, last commit and dirty files, read from `git`, not from memory
 2. What we're doing
-3. Done this session
-4. Decided, do not reopen
-5. Corrected, rewritten as rules
-6. Next, in order
-7. Files to read first
-8. Skills to invoke
+3. Decided, do not reopen
+4. Corrected, rewritten as rules
+5. Next, in order
+6. Files to read first
+7. Skills to invoke
+
+There is no list of what got done. Finished work only comes forward when the next step builds on it, so the next task starts small.
 
 ## When to reach for it
 
@@ -46,33 +49,34 @@ The same eight sections every time:
 
 What it gives you that a summary inside the session doesn't:
 
-- **Short on purpose.** 300 to 600 words, same eight sections every time.
+- **Short on purpose.** 600 words at most, and only what the next step needs.
 - **Facts from `git`, not memory.** Branch, dirty files, recent commits, and a warning if you're in a worktree.
-- **You can read and edit it before it lands.** It's a file and your clipboard, not something that happens to the session.
-- **It outlives the session.** Paste it tomorrow, on another machine, or into another tool.
+- **You can read and edit it before it lands.** It's a file, not something that happens to the session.
+- **It outlives the session.** The file stays, so you can paste the line tomorrow, or hand the file to another tool.
 
 One honest limit: the same session writes the prompt, so it carries the same assumptions `/compact` would. What changes is how much of the old conversation comes with it, not who wrote the summary. If the session got something wrong, correct it before you run `/fresh`, and the correction lands in the prompt as a rule.
 
 ## What it touches
 
-- **Writes** `~/.claude/fresh/last.md`, the prompt, with `chmod 600`. If a paste went wrong, it's still there.
-- **Writes** your clipboard, through `pbcopy` on macOS, `wl-copy` or `xclip` on Linux, and `clip.exe` on Windows. If none of those exist, the receipt tells you to copy the file yourself.
+- **Writes** one file per run in `~/.claude/fresh/`, named by date and time, with `chmod 600`. Each run gets its own name, so two sessions never overwrite each other's prompt.
 - **Reads** your conversation and the git state of the folder you're in.
+- **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
 
-You type `/clear` and paste it yourself. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. It behaves the same in every terminal, on every OS, and in every permission mode.
+You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. It behaves the same in every terminal, on every OS, and in every permission mode.
 
 ## It's working if
 
-- The receipt says the prompt is on your clipboard, and pasting it shows 300 to 600 words in the eight sections above.
+- The session's work is committed before the prompt is written: `git log` shows the commit, and the prompt names it under Where you are.
+- The receipt prints one line naming a file in `~/.claude/fresh/`, and that file holds 600 words at most, in the sections above.
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
-- After `/clear` and the paste, the new session's first move is the next step on the list, not a question about where you left off.
+- After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 
 ## If something goes wrong
 
-- **Pasted, and the context looks wrong.** Tell Claude what to fix. The prompt is at `~/.claude/fresh/last.md` if you want to read it.
+- **Pasted, and the context looks wrong.** Tell Claude what to fix. The prompt is the file the line names, if you want to read it.
 - **Changed your mind before `/clear`.** Do nothing. Nothing reads the file but you.
-- **The clipboard was empty.** Open `~/.claude/fresh/last.md`, copy it, and paste it.
+- **You lost the line.** The newest file in `~/.claude/fresh/` is the prompt. Tell Claude to read it.
 - **A secret ended up in the prompt.** Rotate it. The file is `chmod 600` and never left your machine, but treat it as exposed.
 
 ## References

@@ -20,7 +20,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | Tool | Type | What it does |
 |---|---|---|
 | [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
-| [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. Writes a short resume prompt from the conversation and live git state and puts it on your clipboard. You type `/clear` and paste it. Writes one file under `~/.claude/fresh/` and nothing else. |
+| [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
 | [`skill-banner`](https://alextong.me/toolkit/skill-banner?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./skill-banner)) | hook | Prints a `RUNNING SKILL` banner with the skill's name the moment a skill starts, whether you typed the command or Claude picked the skill on its own. Two hooks, one script, writes nothing. |
 | [`statusline`](https://alextong.me/toolkit/statusline?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./statusline)) | script | A two-line status line: model, effort, folder and branch on top; context left, session cost and elapsed time below. Turns red before Claude starts forgetting. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
 
@@ -56,8 +56,8 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 ## What these don't do
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
-lines to cut, and it never rewrites the file. `skill-banner` only prints. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` writes a single
-file under `~/.claude/fresh/` and your clipboard, nothing else. `statusline` keeps a copy of its script in its own plugin folder, and
+lines to cut, and it never rewrites the file. `skill-banner` only prints. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
+the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. Otherwise the rule holds: these tools tell
 you what is wrong. They do not decide which of those findings actually matter for your situation,
 they do not do the work, and they cannot come back in thirty days to tell you what moved.
