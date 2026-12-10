@@ -344,6 +344,9 @@ const FETCH_CLASSES = ["ok", "blocked", "rate_limited", "error"];
 function classifyResponse(res, body = "") {
   if (res.status === 429) return "rate_limited";
   if (res.status === 401 || res.status === 403) return "blocked";
+  // Cloudflare documents its challenge by a header, `cf-mitigated: challenge`,
+  // whatever the status. The 503 body match is the older fallback.
+  if (res.headers?.get?.("cf-mitigated") === "challenge") return "blocked";
   if (res.status === 503 && /cloudflare|just a moment|attention required|checking your browser/i.test(body)) {
     return "blocked";
   }
@@ -397,7 +400,7 @@ async function fetchWithRetry(url, options = {}, tries = 3) {
         // at all still throws, below.
         if (i === tries - 1) return res;
         lastErr = new Error(`HTTP ${res.status}`);
-        await sleep(3000 * 2 ** i); // 3s, 6s, 12s, 24s, 48s
+        await sleep(3000 * 2 ** i); // 3s, then 6s, doubling per retry (3 tries by default)
         continue;
       }
       return res;
@@ -482,7 +485,7 @@ async function listProperties(cfg) {
   return body.siteEntry || [];
 }
 
-async function searchAnalytics(cfg, property, { startDate, endDate, dimensions, rowLimit = 1000 }) {
+async function searchAnalytics(cfg, property, { startDate, endDate, dimensions, scope, rowLimit = 1000 }) {
   const url =
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(property)}` +
     `/searchAnalytics/query`;
@@ -496,6 +499,10 @@ async function searchAnalytics(cfg, property, { startDate, endDate, dimensions, 
         startDate, endDate, dimensions, rowLimit, startRow,
         type: "web",
         dataState: "all", // include the fresh, still-settling days and flag them
+        // `generativeAi` narrows to AI Overviews and AI Mode only; the default
+        // (`overall`) already includes them. Data starts 2026-05-18 and rows
+        // carry no position.
+        ...(scope ? { scope } : {}),
       }),
     });
     const got = body.rows || [];
@@ -534,9 +541,10 @@ function stripTags(html) {
     .trim();
 }
 
-// Meta text arrives HTML-escaped (&#x27;, &amp;). Google decodes it before
-// showing it, so the snapshot must too — otherwise an unchanged description
-// that merely gained an apostrophe reads as a diff.
+// Meta text arrives HTML-escaped (&#x27;, &amp;). Every HTML parser decodes
+// character references in attribute values, so the snapshot must too:
+// otherwise an unchanged description that merely gained an apostrophe reads
+// as a diff.
 const ENTITIES = {
   "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"',
   "&apos;": "'", "&nbsp;": " ", "&mdash;": "—", "&ndash;": "–",
@@ -586,8 +594,8 @@ function jsonLdBlocks(html) {
 // nested entities looked like it disagreed with the tool — the tool was simply
 // not looking.
 //
-// This matters most for `sameAs`, which is the single most load-bearing field
-// in the entity graph and which is conventionally attached to the nested
+// This matters most for `sameAs`, the field that links an entity to the
+// profiles it owns, which is conventionally attached to the nested
 // `author` or `publisher` rather than to the root. A plugin whose whole subject
 // is "can an assistant tell who this is" must not miss the field that says so.
 function walkJsonLd(node, visit, seen = new Set()) {
@@ -618,8 +626,9 @@ function jsonLdTypesDeep(blocks) {
 // entity from OTHERS THAT SHARE ITS NAME, and on a personal site it is the one
 // lever that targets the same-name problem directly.
 //
-// Added 2026-09-21 after an AI-visibility probe of alextong.me measured the
-// failure this field exists for: asked "who is Alex Tong" with no other context,
+// Added 2026-09-21 after one AI-visibility probe of the author's own site (one
+// run per assistant, not repeated) showed the failure this field exists for:
+// asked "who is Alex Tong" with no other context,
 // 3 of the 4 assistants that answered described a DIFFERENT person, and one
 // never mentioned the site's owner at all. Add any credential to the same
 // question and all four resolve correctly. The entity was legible; the NAME was
@@ -649,9 +658,10 @@ function jsonLdDisambiguationDeep(blocks) {
 // Added 2026-09-22 after a Google search for "alex tong" showed an Images row
 // of three other Alex Tongs and not the site's owner. The Person JSON-LD named
 // a headshot that only rendered at 56px with empty alt on /contact, while the
-// large portrait on / and /about was named nowhere in the schema. Google trusts
-// a structured-data image more when the same picture is visible on the page,
-// and the name-search image row is filled from the pages that rank for the name.
+// large portrait on / and /about was named nowhere in the schema. Google's
+// structured data guidelines say marked-up content should be visible on the
+// page, and a schema-only headshot breaks that. How Google fills the image row
+// on a name search is not documented; this is what was seen once.
 //
 // Matching is by path, so `/_next/image?url=%2Fportrait.png`, a srcset entry and
 // an absolute URL all count as the same picture. `null` = could not tell.
@@ -887,7 +897,7 @@ async function crawlPage(url, base, site = base) {
     .filter((h) => h && !h.startsWith("#") && !h.startsWith("mailto:") && !h.startsWith("tel:"));
   const internal = hrefs.filter((h) => h.startsWith("/") || h.startsWith(base) || h.startsWith(site));
   // Kept, not just counted: the inbound-link graph is built from these, and it
-  // is what answers "is this page linked from a real page" — the doorway check.
+  // is what answers "is this page linked from a real page" — the orphan check.
   const internalTargets = [...new Set(internal.map((h) => normalizeLink(h, res.url || url)).filter(Boolean))];
   // The later pages of any list this page is page one of. Anchors first, then
   // the `<link rel="next">` a paginated archive carries in its head; both are
@@ -926,6 +936,15 @@ async function crawlPage(url, base, site = base) {
     description: metaContent(html, "description"),
     descriptionLength: (metaContent(html, "description") || "").length,
     robots: metaContent(html, "robots"),
+    googlebotRobots: metaContent(html, "googlebot"),
+    // Limits on what Google may quote from the page. `nosnippet` also keeps the
+    // page out of AI Overviews and AI Mode as a source, and `max-snippet` caps
+    // how much they may use (Google's robots meta tag documentation). Read
+    // from the robots and googlebot meta tags and the X-Robots-Tag header.
+    snippetControls: snippetControlsOf(
+      [metaContent(html, "robots"), metaContent(html, "googlebot"), res.headers.get("x-robots-tag")],
+      html,
+    ),
     // The header form of the same directive. A page can be meta-indexable and
     // header-noindexed at once, and the more restrictive of the two is what
     // applies — Google's rule is "in the case of conflicting robots rules, the
@@ -965,14 +984,14 @@ async function crawlPage(url, base, site = base) {
     // "this page is a BlogPosting" and "a Person appears somewhere inside it"
     // are different statements and a report should not conflate them.
     jsonLdTopTypes: ld.map((x) => x["@type"]).flat().filter(Boolean),
-    // sameAs is the entity graph; it is the single most load-bearing field in
-    // the "is this the right Alex Tong" question, so it is captured verbatim.
+    // sameAs links the entity to the profiles it owns. It is one useful
+    // identity field, not a guarantee, and it is captured verbatim so it diffs.
     sameAs: jsonLdSameAsDeep(ld),
     // Named entities on the page and whether each one says which entity it is.
     // The same-name problem is invisible to every other check in this file.
     namedEntities: jsonLdDisambiguationDeep(ld),
-    // The picture each entity claims, and whether this page renders it. What
-    // fills the Images row on a search for the person's name.
+    // The picture each entity claims, and whether this page renders it.
+    // Google asks for marked-up content to be visible on the page.
     entityImages: jsonLdEntityImages(ld, imgs, res.url || url),
     // Candidate snippets, never a verdict: the reporter reads them before
     // quoting one. Empty on almost every page, and that is the expected case.
@@ -986,28 +1005,60 @@ async function crawlPage(url, base, site = base) {
   };
 }
 
+// nosnippet, max-snippet:N (N of 0 or more; -1 means no limit) and
+// data-nosnippet sections, from any of the directive strings given.
+function snippetControlsOf(directives, html) {
+  const all = directives.filter(Boolean).join(",").toLowerCase();
+  const out = {};
+  if (/(^|[\s,:])nosnippet\b/.test(all)) out.nosnippet = true;
+  const max = all.match(/max-snippet\s*:\s*(-?\d+)/);
+  if (max && Number(max[1]) >= 0) out.maxSnippet = Number(max[1]);
+  const sections = (html.match(/\sdata-nosnippet\b/gi) || []).length;
+  if (sections) out.dataNosnippetSections = sections;
+  return out;
+}
+
 // ------------------------------------------------------------- ai crawlers
 
-// The bots that decide whether an assistant can quote this site at all. Split
-// by operator so a report can say *who* is blocked, not just "something is".
+// The robots.txt tokens whose rules shape what search engines and assistants
+// may read. Split by operator so a report can say *who* is blocked, not just
+// "something is". Purposes follow each operator's own crawler page (checked
+// 2026-12-10). Two kinds of entry are not crawlers at all: Google-Extended and
+// Applebot-Extended are control tokens read by crawlers that already visit
+// (Googlebot, Applebot). And the user-triggered fetchers are a request, not a
+// lock: OpenAI says robots.txt "may not apply" to ChatGPT-User, and Perplexity
+// says Perplexity-User "generally ignores" it. `advisory` carries that.
+//
+// Google's AI Overviews and AI Mode are part of Search, so they follow
+// Googlebot, the page's snippet controls (nosnippet, max-snippet,
+// data-nosnippet) and a Search Console setting robots.txt cannot show. They do
+// not follow Google-Extended.
 const AI_CRAWLERS = [
   { name: "GPTBot", operator: "OpenAI", purpose: "training" },
-  { name: "OAI-SearchBot", operator: "OpenAI", purpose: "search index" },
-  { name: "ChatGPT-User", operator: "OpenAI", purpose: "live fetch on a user's behalf" },
+  { name: "OAI-SearchBot", operator: "OpenAI", purpose: "surfaces sites in ChatGPT search" },
+  { name: "ChatGPT-User", operator: "OpenAI", purpose: "live fetch on a user's behalf",
+    advisory: "OpenAI says robots.txt may not apply to user-initiated fetches" },
   { name: "ClaudeBot", operator: "Anthropic", purpose: "training" },
   { name: "Claude-User", operator: "Anthropic", purpose: "live fetch on a user's behalf" },
   { name: "Claude-SearchBot", operator: "Anthropic", purpose: "search index" },
   { name: "PerplexityBot", operator: "Perplexity", purpose: "search index" },
-  { name: "Perplexity-User", operator: "Perplexity", purpose: "live fetch on a user's behalf" },
-  { name: "Google-Extended", operator: "Google", purpose: "Gemini / AI Overviews training" },
-  { name: "Applebot-Extended", operator: "Apple", purpose: "training" },
+  { name: "Perplexity-User", operator: "Perplexity", purpose: "live fetch on a user's behalf",
+    advisory: "Perplexity says this fetcher generally ignores robots.txt" },
+  { name: "Googlebot", operator: "Google", purpose: "Search, including AI Overviews and AI Mode" },
+  { name: "Google-Extended", operator: "Google", purpose: "Gemini training and grounding outside Search (control token, not AI Overviews)" },
+  { name: "Bingbot", operator: "Microsoft", purpose: "Bing search, which Copilot answers draw on" },
+  // Apple: with no Applebot group, Applebot follows the Googlebot group.
+  { name: "Applebot", operator: "Apple", purpose: "Siri, Spotlight and Safari search", fallback: "googlebot" },
+  { name: "Applebot-Extended", operator: "Apple", purpose: "training (control token)" },
   { name: "CCBot", operator: "Common Crawl", purpose: "corpus many models train on" },
 ];
 
 // robots.txt groups: one or more consecutive User-agent lines, then the rules
-// that apply to all of them. A blank line ends the group. Comments and unknown
-// directives (Sitemap, Host) are ignored rather than dropped into the rule
-// list, because only Allow/Disallow decide access.
+// that apply to all of them. Under RFC 9309 a group ends only at the next
+// User-agent line after a rule, or at the end of the file: a blank line does
+// not end it. Comments and unknown directives (Sitemap, Host) are ignored
+// rather than dropped into the rule list, because only Allow/Disallow decide
+// access.
 //
 // Crawl-delay is the exception: it decides nothing about access, but it is the
 // site telling us how fast it is willing to be read, and this crawler arrives
@@ -1020,7 +1071,7 @@ function parseRobots(text) {
 
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/#.*$/, "").trim();
-    if (!line) { current = null; sawRule = false; continue; }
+    if (!line) continue;
     const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
     if (!m) continue;
     const field = m[1].toLowerCase();
@@ -1056,21 +1107,40 @@ function crawlDelayFor(groups, ua) {
   return (own || wild)?.crawlDelay ?? null;
 }
 
+// A rule that matches every path: `/`, `/*`, `*`. Google's spec treats a
+// trailing `*` as ignored, so `Disallow: /*` closes the site exactly as
+// `Disallow: /` does.
+const coversWholeSite = (path) => path.replace(/\*+$/, "") === "/" || /^\*+$/.test(path);
+
 // Most-specific-group-wins: a bot obeys its own group if it has one and ignores
 // `*` entirely. That distinction matters in a report — an explicit block is a
-// decision somebody made, a `*` block is usually collateral.
-function robotsVerdict(groups, botName) {
+// decision somebody made, a `*` block is usually collateral. When several
+// groups name the same bot, RFC 9309 says their rules are combined, so every
+// matching group counts, not only the first.
+function robotsVerdict(groups, botName, fallback = null) {
   const bot = botName.toLowerCase();
-  const own = groups.find((g) => g.agents.includes(bot));
-  const wild = groups.find((g) => g.agents.includes("*"));
-  const group = own || wild;
-  if (!group) return { state: "allowed", via: "no matching group" };
+  const named = (name) => groups.filter((g) => g.agents.includes(name));
+  let matched = named(bot);
+  let via = `User-agent: ${botName}`;
+  if (!matched.length && fallback && named(fallback).length) {
+    matched = named(fallback);
+    via = `User-agent: ${fallback} (${botName} follows it when it has no group of its own)`;
+  }
+  if (!matched.length) { matched = named("*"); via = "User-agent: *"; }
+  if (!matched.length) return { state: "allowed", via: "no matching group" };
 
-  const via = own ? `User-agent: ${botName}` : "User-agent: *";
-  const disallows = group.rules.filter((r) => r.type === "disallow" && r.path !== "");
-  const allows = group.rules.filter((r) => r.type === "allow");
+  const rules = matched.flatMap((g) => g.rules);
+  const disallows = rules.filter((r) => r.type === "disallow" && r.path !== "");
+  const allows = rules.filter((r) => r.type === "allow" && r.path !== "");
   if (!disallows.length) return { state: "allowed", via };
-  if (disallows.some((r) => r.path === "/")) {
+
+  // The longest matching rule wins, and an Allow of equal length beats a
+  // Disallow (RFC 9309 §2.2.2), so `Allow: /` beside `Disallow: /` is open.
+  const strongest = (list) => Math.max(0, ...list.filter((r) => coversWholeSite(r.path)).map((r) => r.path.length));
+  const wholeSiteDisallow = strongest(disallows);
+  const closedSite = wholeSiteDisallow > 0 && strongest(allows) < wholeSiteDisallow;
+  if (closedSite) {
+    const carveOuts = allows.filter((r) => !coversWholeSite(r.path));
     // Two shapes share the name `partial` and they are inverses of each other,
     // so they must not share a rendering.
     //
@@ -1083,16 +1153,23 @@ function robotsVerdict(groups, botName) {
     // footnote is the same lie as reporting a dead API key as a zero — the
     // exact trap this tool exists to refuse. `closed` marks which shape it is
     // and every caller reads it before choosing a word.
-    if (!allows.length) return { state: "blocked", via };
-    return { state: "partial", via, closed: true, allowPaths: allows.map((r) => r.path) };
+    if (!carveOuts.length) return { state: "blocked", via };
+    return { state: "partial", via, closed: true, allowPaths: carveOuts.map((r) => r.path) };
   }
-  return { state: "partial", via, paths: disallows.map((r) => r.path) };
+  // A whole-site Disallow that an equal or longer whole-site Allow overrides
+  // closes nothing, so it is not listed as a closed path.
+  const paths = disallows.filter((r) => !coversWholeSite(r.path)).map((r) => r.path);
+  if (!paths.length) return { state: "allowed", via };
+  return { state: "partial", via, paths };
 }
 
-// robots.txt states an intention. The edge decides. Cloudflare's managed AI-bot
-// blocking (now on by default for new zones) never appears in robots.txt, so a
-// clean file and an open site are different facts — the same presence-vs-liveness
-// trap that let a dead Bing key report as healthy. One live probe per operator,
+// robots.txt states an intention. The edge decides. CDN and host bot rules
+// never appear in robots.txt (Cloudflare's AI-crawler policies are edge rules
+// whose defaults depend on when the zone was set up, so check the zone rather
+// than assume), and a clean file and an open site are different facts: the
+// same presence-vs-liveness trap that let a dead Bing key report as healthy.
+// Cloudflare's optional managed robots.txt is the exception that does show up:
+// it prepends its own Disallow lines to the file. One live probe per operator,
 // which is cheap and is the only half of this check that touches the world.
 //
 // 🔴 And it is a weak instrument, which is the whole reason this comment is
@@ -1134,23 +1211,37 @@ async function probeAiCrawler(base, botName) {
 }
 
 async function checkAiCrawlers(base, robotsText, robotsStatus) {
-  // An unreachable robots.txt is not an open door. Report it as unknown, never
-  // as allowed — a silently broken fetch and a permissive site look identical
-  // from inside a single request.
-  if (robotsText == null) {
+  // RFC 9309 settles what a missing file means. A 404 or 410 is "no
+  // robots.txt": compliant crawlers may fetch everything. A 5xx, a 429 or no
+  // answer at all means compliant crawlers treat the site as fully disallowed
+  // until it comes back. Any other 4xx (401, 403) may be this machine being
+  // refused rather than the file being absent, so it stays unknown, never open.
+  const noFile = robotsText == null && (robotsStatus === 404 || robotsStatus === 410);
+  if (robotsText == null && !noFile) {
+    const serverSide = !robotsStatus || robotsStatus === 429 || robotsStatus >= 500;
     return {
       robotsTxt: robotsStatus ? `unreadable (HTTP ${robotsStatus})` : "unreachable",
       verdict: "unknown",
-      note: "robots.txt could not be read; crawler access is undetermined, not open",
+      note: serverSide
+        ? "robots.txt could not be read. If crawlers get the same answer, RFC 9309 tells them to treat the whole site as disallowed until it is back; re-run before reporting"
+        : "robots.txt refused this request; crawler access is undetermined, not open",
       bots: {},
       probes: [],
     };
   }
 
-  const groups = parseRobots(robotsText);
+  const groups = parseRobots(noFile ? "" : robotsText);
   const bots = {};
   for (const c of AI_CRAWLERS) {
-    bots[c.name] = { ...robotsVerdict(groups, c.name), operator: c.operator, purpose: c.purpose };
+    bots[c.name] = {
+      ...robotsVerdict(groups, c.name, c.fallback),
+      operator: c.operator,
+      purpose: c.purpose,
+      ...(c.advisory ? { advisory: c.advisory } : {}),
+    };
+  }
+  if (noFile) {
+    for (const v of Object.values(bots)) v.via = `no robots.txt (HTTP ${robotsStatus})`;
   }
 
   // Three independent probes and one llms.txt check, all at once. They were
@@ -1193,7 +1284,8 @@ async function checkAiCrawlers(base, robotsText, robotsStatus) {
 // which is worth asking about.
 //
 // The control matters more than the check. A 200 proves nothing on its own:
-// Wix and WordPress both serve valid-looking pages at invented paths, so a
+// Some hosts, themes and catch-all routes answer 200 at invented paths
+// (WordPress core itself answers 404), so a
 // naive fetch reports `llms.txt` on every site that has a catch-all. A known-
 // absent path is fetched alongside it, and the file only counts as real if the
 // control 404s and the content type is actually text.
@@ -1235,6 +1327,7 @@ function reportAiCrawlers(ai) {
     const state = v.closed ? bad(`blocked except ${v.allowPaths.join(" ")}`) : label[v.state];
     const paths = v.paths ? paint(`  ${v.paths.join(" ")}`, C.dim) : "";
     console.log(`  ${name.padEnd(20)} ${padVisible(state, 28)}${paths}  ${paint(`(${v.operator} — ${v.purpose}; via ${v.via})`, C.dim)}`);
+    if (v.advisory) console.log(`  ${" ".repeat(20)} ${paint(`↳ ${v.advisory}`, C.dim)}`);
   }
   if (ai.probes?.length) {
     console.log(paint("\n  Live probe — what the edge did with a request carrying each bot's name", C.dim));
@@ -1257,7 +1350,8 @@ function reportAiCrawlers(ai) {
       : warn(`UNKNOWN — ${l.note}`);
     console.log(`\n  ${"llms.txt".padEnd(20)} ${line}`);
     console.log(paint(
-      "  Reported, not graded. No major assistant has committed to reading llms.txt,\n" +
+      "  Reported, not graded. Google Search does not use llms.txt and no major assistant\n" +
+      "  documents reading it (Lighthouse's experimental check only looks for the file),\n" +
       "  so its absence is not a finding and nobody should be sold a fix for it.", C.dim));
   }
   if (ai.verdict === "blocked") {
@@ -1297,15 +1391,15 @@ const MAX_CHILD_SITEMAPS = 50;
 const MAX_SITEMAP_DEPTH = 2;
 
 // The status code lies in both directions here, so the body is the test:
-// make.wordpress.org serves a valid sitemap index under HTTP 404, and a
+// one large WordPress subsite was seen (2026-09) serving a valid sitemap index under HTTP 404, and a
 // WordPress 404 page is served as HTML at every path you guess.
 const looksLikeSitemap = (xml) => /<(sitemapindex|urlset)\b/i.test(xml);
 const isSitemapIndex = (xml) => /<sitemapindex\b/i.test(xml);
 const locsIn = (xml) =>
   [...xml.matchAll(/<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi)].map((m) => decodeEntities(m[1].trim()));
 
-// Every `Sitemap:` line, in order. A site may declare several — a WordPress
-// multisite declares dozens — and by spec the value is an absolute URL.
+// Every `Sitemap:` line, in order. A site may declare several, and by spec
+// the value is an absolute URL.
 function sitemapLinesFrom(robotsText) {
   if (!robotsText) return [];
   return [...robotsText.matchAll(/^[ \t]*sitemap[ \t]*:[ \t]*(\S+)/gim)].map((m) => m[1].trim());
@@ -1403,6 +1497,11 @@ async function discoverSitemap(base, { robotsText } = {}) {
     roots: roots.map((r) => ({ url: r.finalUrl, via: r.via, status: r.status, index: isSitemapIndex(r.xml) })),
     children,
     notFollowed,
+    // Google does not read a sitemap index that points at another index
+    // (its large-sitemaps documentation), so this crawl following one does
+    // not mean Google does. Each entry is a finding: list the child sitemaps
+    // in the top index directly.
+    nestedIndexes: children.filter((c) => c.index).map((c) => c.url),
     tried,
   };
 }
@@ -1638,8 +1737,8 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
   const archiveUrls = new Set(archiveFetched.map((p) => normalizeLink(p.finalUrl || p.url, base)));
 
   // The inbound-link graph, built from links already collected. A page that
-  // nothing links to is reachable only from the sitemap, which is the doorway
-  // pattern — and it is the check that would have failed four pages every
+  // nothing links to is reachable only from the sitemap: an orphan page, not a
+  // doorway by itself — and it is the check that would have failed four pages every
   // on-page rule passed. Archive pages count as sources, not as pages.
   const inbound = new Map();
   for (const page of [...fetched, ...archiveFetched]) {
@@ -1725,6 +1824,7 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
       roots: sitemap.roots,
       children: sitemap.children,
       notFollowed: sitemap.notFollowed,
+      nestedIndexes: sitemap.nestedIndexes,
       tried: sitemap.tried,
       // `total` is the list; `sitemapUrlCount` above is how much of it was
       // crawled. When `sampled` is true those differ, coverage grades the
@@ -1792,8 +1892,9 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
         .filter((p) => p.description && (p.descriptionLength < 70 || p.descriptionLength > 160))
         .map((p) => ({ url: p.url, length: p.descriptionLength })),
       // Recorded as structure, not as a defect. Google's starter guide lists it
-      // among the things not to focus on — "there's no ideal number or order of
-      // headings required" — so a page with two h1s is not a finding. Counted
+      // among the things not to focus on ("There's also no magical, ideal
+      // amount of headings a given page should have"), so a page with two h1s
+      // is not a finding. Counted
       // on distinct text: a builder that renders the same heading twice for two
       // layouts has one heading (seen on three hosted-builder sites, 2026-10).
       // The next line is: an h1 that exists and is empty is a real one, at any count.
@@ -1801,9 +1902,9 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
       emptyH1: fetched.filter((p) => p.h1Count > 0 && p.h1.every((h) => !h)).map((p) => p.url),
       totalImagesMissingAlt: fetched.reduce((n, p) => n + (p.imagesMissingAlt || 0), 0),
       // A Person image that no page declaring it actually renders.
-      // The name-search Images row draws on visible pictures, so a schema-only
-      // headshot is a picture Google has little reason to attribute to the
-      // person. See entityImageUrls for the incident.
+      // Google's guidelines ask for marked-up content to be visible, so a
+      // schema-only headshot is a picture the page never shows. See
+      // entityImageUrls for the incident.
       entityImagesNotShown: (() => {
         const byImage = new Map();
         for (const p of fetched) for (const e of p.entityImages || []) {
@@ -1868,6 +1969,11 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
       headerNoindex: fetched
         .filter((p) => (p.xRobotsTag || "").includes("noindex"))
         .map((p) => p.finalUrl || p.url),
+      // Pages that limit what Google may quote, and so what AI Overviews and
+      // AI Mode may use. Often deliberate; worth knowing either way.
+      snippetLimited: fetched
+        .filter((p) => p.snippetControls && Object.entries(p.snippetControls).length)
+        .map((p) => ({ url: p.finalUrl || p.url, ...p.snippetControls })),
       redirectChains: fetched
         .filter((p) => (p.redirectChain || []).length > 1)
         .map((p) => ({ url: p.url, hops: p.redirectChain.length })),
@@ -1889,7 +1995,8 @@ async function runPsi(url, strategy) {
   const psiKey = secret("PSI_API_KEY");
   if (psiKey) params.set("key", psiKey);
 
-  // Keyless PSI throttles hard and unpredictably. A throttled page is a gap in
+  // Keyless PSI calls share a small quota Google does not publish, so expect
+  // failures. A throttled page is a gap in
   // the snapshot, never a reason to lose the rest of it, so this always returns.
   let res;
   try {
@@ -1914,6 +2021,9 @@ async function runPsi(url, strategy) {
   const nullScoreReason = lh.runtimeError?.code
     ? `${lh.runtimeError.code}: ${lh.runtimeError.message || ""}`.trim()
     : audits["largest-contentful-paint"]?.errorMessage || audits["largest-contentful-paint"]?.explanation || null;
+  // Field data from the Chrome UX Report. Google has said it plans to stop
+  // returning this from the PSI API; when it goes, these read null and the
+  // CrUX API is the place to get them.
   const field = body.loadingExperience?.metrics || {};
   const fieldOf = (k) => (field[k] ? { p75: field[k].percentile, category: field[k].category } : null);
 
@@ -1962,9 +2072,10 @@ async function captureBing(site) {
   const siteUrl = encodeURIComponent(site);
   const out = {};
 
-  // THE BINDING CONTROL, added 2026-09-21. Every Bing stats endpoint answers
-  // HTTP 200 with an empty `d: []` when the siteUrl is not a property this key
-  // can see — no error, no warning. So a typo'd domain, a property that was
+  // THE BINDING CONTROL, added 2026-09-21. Every Bing stats endpoint was seen
+  // answering HTTP 200 with an empty `d: []` when the siteUrl is not a property
+  // this key's account holds — no error, no warning (observed; Bing's docs do
+  // not describe it). Bing keys belong to a user, not a site. So a typo'd domain, a property that was
   // never verified, and a verified property with genuinely no data are
   // IDENTICAL in the output. GetUserSites is the one call that must return
   // something if the key is bound to anything at all, so it is what turns an
@@ -1976,7 +2087,7 @@ async function captureBing(site) {
   // the transport were fine. That control now ships instead of being improvised.
   //
   // ⚠️ Bing registers properties WITH a trailing slash ("https://alextong.me/").
-  // Measured 2026-09-21: querying with and without the slash returns identical
+  // Measured 2026-09-21 (not in Bing's docs): querying with and without the slash returns identical
   // results, so this does NOT normalise the URL — it only reports the exact
   // registered form, so nobody "fixes" a slash that was never the problem.
   try {
@@ -2001,7 +2112,8 @@ async function captureBing(site) {
   // GetUrlTrafficInfo takes a `url` on TOP of `siteUrl` and 400s without it.
   // Its error says `SiteUriSchemeIsNotSupported`, which points at the scheme
   // rather than the missing argument, which is why this went unnoticed until
-  // the key was first exercised on 2026-09-19. The other three take siteUrl alone.
+  // the key was first exercised on 2026-09-19 (observed; not in Bing's docs).
+  // The other three take siteUrl alone.
   for (const [name, path, extra] of [
     ["rankAndTraffic", "GetRankAndTrafficStats", ""],
     ["queryStats", "GetQueryStats", ""],
@@ -2010,8 +2122,9 @@ async function captureBing(site) {
     // Sitemap submission + last-crawled date. Captured 2026-09-21 because it is
     // the cheapest proxy for HOW OLD the property is, and property age is what
     // decides whether an empty series means "broken" or "too new". Bing is not
-    // retroactive: a property verified two days ago reports zero for the same
-    // reason Search Console does, and no amount of debugging changes that.
+    // retroactive: a property verified two days ago reports zero, much as a
+    // Search Console property reports nothing from before it was first added,
+    // and no amount of debugging changes that.
     ["feeds", "GetFeeds", ""],
   ]) {
     try {
@@ -2115,12 +2228,22 @@ async function capture(cfg, flags) {
           countries: ["country"],
           devices: ["device"],
           appearance: ["searchAppearance"],
+          // Generative AI features only (AI Overviews, AI Mode). The API has
+          // carried this since Google split it into its own report in 2026.
+          aiDaily: ["date"],
+          aiPages: ["page"],
         };
         const result = { property, window: { from, until }, cuts: {} };
         for (const [name, dimensions] of Object.entries(cuts)) {
+          const scope = name.startsWith("ai") ? "generativeAi" : undefined;
+          if (scope && until < GENERATIVE_AI_DATA_START) {
+            result.cuts[name] = { unavailable: `generative AI data starts ${GENERATIVE_AI_DATA_START}` };
+            console.log(`    ${name.padEnd(12)} ${paint("n/a (window ends before AI data exists)", C.dim)}`);
+            continue;
+          }
           try {
             const rows = await searchAnalytics(cfg, property, {
-              startDate: from, endDate: until, dimensions,
+              startDate: from, endDate: until, dimensions, scope,
             });
             result.cuts[name] = rows.map((r) => ({
               keys: r.keys,
@@ -2136,6 +2259,7 @@ async function capture(cfg, flags) {
           }
         }
         result.totals = totalsOf(result.cuts.daily);
+        result.aiTotals = totalsOf(result.cuts.aiDaily);
         writeJSON(join(dir, "gsc", `${slug}.json`), result);
         manifest.captured.push(`gsc/${slug}.json`);
       }
@@ -2146,7 +2270,10 @@ async function capture(cfg, flags) {
   if (!skip.includes("inspection") && haveKeyFile(cfg) && cfg.properties.length) {
     console.log(`  inspect    every sitemap URL`);
     try {
-      const urls = await fetchSitemapUrls(base);
+      const listed = await fetchSitemapUrls(base);
+      // The quota is 600 a minute AND 2,000 a day per property. Past 2,000 the
+      // rest are recorded as not inspected rather than failed one by one.
+      const urls = listed.slice(0, URL_INSPECTION_DAILY_QUOTA);
       const property = cfg.properties[0];
       const results = [];
       for (const url of urls) {
@@ -2166,20 +2293,22 @@ async function capture(cfg, flags) {
             sitemaps: idx.sitemap || [],
             referringUrls: idx.referringUrls || [],
             richResults: r.richResultsResult?.verdict || null,
-            mobileUsability: r.mobileUsabilityResult?.verdict || null,
           });
           process.stdout.write(`\r    ${results.length}/${urls.length}`);
         } catch (err) {
           results.push({ url, error: String(err.message || err) });
         }
-        await sleep(250); // stay well inside the 600/min quota
+        await sleep(250); // stay well inside the 600-a-minute quota
       }
       process.stdout.write("\n");
       const indexed = results.filter((r) => r.coverageState?.startsWith("Submitted and indexed") || r.verdict === "PASS").length;
       console.log(`    ${ok(`${indexed}/${results.length}`)} pass URL inspection`);
+      if (listed.length > urls.length) {
+        console.log(warn(`    ${listed.length - urls.length} sitemap URLs not inspected: Google allows ${URL_INSPECTION_DAILY_QUOTA} inspections a day per property`));
+      }
       writeJSON(join(dir, "inspection", "sitemap-urls.json"), {
         property, capturedAt: new Date().toISOString(),
-        summary: { total: results.length, passing: indexed },
+        summary: { total: results.length, passing: indexed, notInspected: listed.length - urls.length },
         results,
       });
       manifest.captured.push("inspection/sitemap-urls.json");
@@ -2225,7 +2354,7 @@ async function capture(cfg, flags) {
       ? String(flags.psiUrls).split(",")
       : cfg.psi.urls.length ? cfg.psi.urls : ["/"])
       .map((u) => (/^https?:/i.test(u) ? u : `${site}${u.startsWith("/") ? "" : "/"}${u}`));
-    // Keyless PageSpeed is throttled hard and unpredictably. Rather than spend
+    // Keyless PageSpeed shares an unpublished quota and fails often. Rather than spend
     // two minutes collecting gaps on the first run, take one reading and say so.
     const hasKey = Boolean(secret("PSI_API_KEY"));
     const targets = hasKey ? configured : configured.slice(0, 1);
@@ -2238,11 +2367,12 @@ async function capture(cfg, flags) {
       });
     }
     console.log(`  psi        ${targets.length} url(s) x ${strategies.length} strateg${strategies.length > 1 ? "ies" : "y"}`);
-    // Each PSI call is a real Lighthouse run on Google's side and takes 20-30
-    // seconds, so the wall-clock here is dominated by waiting, not by work. Run
-    // them in a small pool instead of strictly one after another: a keyed
-    // project gets 240 queries/minute, and two concurrent runs are nowhere near
-    // it. Keyless stays at one in flight, because there the throttling *is* the
+    // Each PSI call is a real Lighthouse run on Google's side and can take tens
+    // of seconds (observed), so the wall-clock here is dominated by waiting,
+    // not by work. Run them in a small pool instead of strictly one after
+    // another: a keyed project has its own per-minute quota (see the Cloud
+    // Console), and two concurrent runs sit far below it. Keyless stays at one
+    // in flight, because there the throttling *is* the
     // constraint and going wider collects gaps faster, not data faster.
     //
     // The stagger also stops being paid after the final run. It used to sleep
@@ -2323,11 +2453,13 @@ function totalsOf(dailyRows) {
   const clicks = dailyRows.reduce((n, r) => n + (r.clicks || 0), 0);
   const impressions = dailyRows.reduce((n, r) => n + (r.impressions || 0), 0);
   const weighted = dailyRows.reduce((n, r) => n + (r.position || 0) * (r.impressions || 0), 0);
+  // Generative AI rows carry no position at all; an absent field is not a 0.
+  const hasPosition = dailyRows.some((r) => r.position != null);
   return {
     clicks,
     impressions,
     ctr: impressions ? clicks / impressions : 0,
-    position: impressions ? weighted / impressions : null,
+    position: impressions && hasPosition ? weighted / impressions : null,
     days: dailyRows.length,
   };
 }
@@ -2376,13 +2508,34 @@ function delta(a, b, { digits = 0, invert = false } = {}) {
 // snapshots keep getting compared.
 const GOOGLE_REPORTING_EVENTS = [
   {
+    date: "2025-05-13",
+    what: "Start of a Search Console logging error Google documented later: impressions "
+      + "were misreported from 2025-05-13 until 2026-04-27, which also moved CTR and average "
+      + "position. Google says clicks were not affected. Compare clicks across it.",
+  },
+  {
     date: "2025-09-10",
-    what: "Google stopped honouring the &num=100 results parameter (reported between "
-      + "2025-09-10 and 09-12). Impressions and average position fell for most sites "
-      + "while clicks held, because rank trackers' deep-page views stopped counting. "
-      + "Compare clicks across it, not impressions or position.",
+    what: "The &num=100 results parameter stopped working (reported 2025-09-10 to 09-14). "
+      + "Google said only that it never formally supported it. Industry data showed desktop "
+      + "impressions down and the average position number down (which looks better) while "
+      + "clicks held. Compare clicks across it, not impressions or position.",
+  },
+  {
+    date: "2026-04-27",
+    what: "End of the impression logging error that began 2025-05-13 (Search Console data "
+      + "anomalies page). Impressions, CTR and position before and after are not comparable; "
+      + "clicks are.",
+  },
+  {
+    date: "2026-05-07",
+    what: "FAQ rich results stopped appearing in Google Search, so FAQ impressions fell on "
+      + "every site that had them. Compare clicks, or leave FAQ pages out.",
   },
 ];
+
+// Search Console limits these depend on (Search Console API docs, read 2026-12-10).
+const GENERATIVE_AI_DATA_START = "2026-05-18";
+const URL_INSPECTION_DAILY_QUOTA = 2000;
 
 function compare(cfg, labelA, labelB) {
   const root = cfg.snapRoot;
@@ -2452,19 +2605,29 @@ function compare(cfg, labelA, labelB) {
     const ta = a.totals, tb = b.totals;
     if (ta && tb) {
       say(`  clicks        ${String(ta.clicks).padStart(7)} → ${String(tb.clicks).padStart(7)}   ${delta(ta.clicks, tb.clicks)}`);
-      // Chance alone moves a count of N by about ±2√N. Real traffic is burstier
-      // than that (weekdays, one shared link), so this is the LEAST a move has to
-      // clear before it is a change, not proof that a bigger one is. On a site
-      // with 100 clicks a month it is ±20%, which is why a small site's 30-day
-      // compare usually shows no change even when the fix landed.
-      if (ta.clicks > 0 && sameLength) {
-        const band = Math.round(2 * Math.sqrt(ta.clicks));
+      // Chance alone moves a count of N by about ±2√N, and the difference of two
+      // such counts by about ±2√(A+B), since their variances add. Real traffic
+      // is burstier than that (weekdays, one shared link), so this is the LEAST
+      // a move has to clear before it is a change, not proof that a bigger one
+      // is. Two months of 100 clicks each give about ±28, which is why a small
+      // site's 30-day compare usually shows no change even when the fix landed.
+      if (ta.clicks + tb.clicks > 0 && sameLength) {
+        const band = Math.round(2 * Math.sqrt(ta.clicks + tb.clicks));
         const inside = Math.abs(tb.clicks - ta.clicks) <= band;
-        say(paint(`  chance alone  ±${band} clicks (2√${ta.clicks}); ${inside ? "this move is inside it: no measurable change yet" : "this move is outside it"}`, C.dim));
+        say(paint(`  chance alone  ±${band} clicks (2√(${ta.clicks}+${tb.clicks})); ${inside ? "this move is inside it: no measurable change yet" : "this move is outside it"}`, C.dim));
       }
       say(`  impressions   ${String(ta.impressions).padStart(7)} → ${String(tb.impressions).padStart(7)}   ${delta(ta.impressions, tb.impressions)}`);
       say(`  ctr           ${(ta.ctr * 100).toFixed(2).padStart(6)}% → ${(tb.ctr * 100).toFixed(2).padStart(6)}%   ${delta(ta.ctr * 100, tb.ctr * 100, { digits: 2 })}`);
       say(`  avg position  ${ta.position?.toFixed(2).padStart(7)} → ${tb.position?.toFixed(2).padStart(7)}   ${delta(ta.position, tb.position, { digits: 2, invert: true })} ${paint("(lower is better)", C.dim)}`);
+    }
+    // AI Overviews and AI Mode on their own. Older snapshots lack the cut, and
+    // a missing series is not a zero.
+    const aa = a.aiTotals, ab = b.aiTotals;
+    if (aa && ab) {
+      say(`  AI features   ${String(aa.clicks).padStart(7)} → ${String(ab.clicks).padStart(7)} clicks   ${delta(aa.clicks, ab.clicks)}`);
+      say(`                ${String(aa.impressions).padStart(7)} → ${String(ab.impressions).padStart(7)} impressions   ${delta(aa.impressions, ab.impressions)}`);
+    } else if (aa || ab) {
+      say(paint("  AI features   only one snapshot has the generative AI cut; not compared", C.dim));
     }
 
     // Per-query movement, ranked by impression volume in the later snapshot.
@@ -2675,8 +2838,8 @@ function init(cfg, flags) {
     site,
     searchConsole: {
       // Both property kinds are worth keeping: a domain property sees every
-      // subdomain and protocol, a URL-prefix property usually holds the longer
-      // history. `doctor` prints the exact strings once a key is in place.
+      // subdomain and protocol, and whichever was added to Search Console
+      // first holds the longer history. `doctor` prints the exact strings once a key is in place.
       properties: site ? [`sc-domain:${site.replace(/^https?:\/\//, "").replace(/^www\./, "")}`, `${site}/`] : [],
       keyFile: "~/.config/seo-audit/gsc-service-account.json",
     },
@@ -2714,17 +2877,22 @@ function init(cfg, flags) {
 
 // Which bot governs which claim. Getting this wrong is the difference between
 // a correct audit and a confidently wrong one: GPTBot is training, and blocking
-// it says nothing about whether ChatGPT Search can cite the site — that is
-// OAI-SearchBot. The same split exists for Anthropic and for Google.
+// it says nothing about whether ChatGPT search can show the site — that is
+// OAI-SearchBot. Anthropic splits the same way. Google splits differently:
+// Google-Extended covers Gemini training and grounding outside Search, and
+// AI Overviews and AI Mode are Search, so they follow Googlebot. A training
+// token only states a preference about future pages; it cannot say what is
+// already in a corpus.
 const CLAIM_MAP = [
-  ["Can ChatGPT cite this site in Search?", "OAI-SearchBot"],
+  ["Can ChatGPT search show this site?", "OAI-SearchBot"],
   ["Can ChatGPT fetch a link a user pasted?", "ChatGPT-User"],
-  ["Is this site in OpenAI's training corpus?", "GPTBot"],
-  ["Can Claude cite this site in Search?", "Claude-SearchBot"],
+  ["May OpenAI train on this site's pages?", "GPTBot"],
+  ["Can Claude's search show this site?", "Claude-SearchBot"],
   ["Can Claude fetch a link a user pasted?", "Claude-User"],
-  ["Is this site in Anthropic's training corpus?", "ClaudeBot"],
-  ["Can Perplexity cite this site?", "PerplexityBot"],
-  ["Can Google use this site in AI Overviews / Gemini?", "Google-Extended"],
+  ["May Anthropic train on this site's pages?", "ClaudeBot"],
+  ["Can Perplexity's search index this site?", "PerplexityBot"],
+  ["Can Google Search, AI Overviews and AI Mode crawl this site?", "Googlebot"],
+  ["May Google use this site for Gemini training and grounding?", "Google-Extended"],
 ];
 
 async function robots(cfg, flags) {
@@ -2753,7 +2921,12 @@ async function robots(cfg, flags) {
         ? paint(`  except ${entry.paths.join(" ")}`, C.dim)
         : "";
       console.log(`  ${padVisible(label, 18)} ${claim} ${paint(`(${bot})`, C.dim)}${except}`);
+      if (entry.advisory) console.log(`  ${" ".repeat(18)} ${paint(`↳ ${entry.advisory}`, C.dim)}`);
     }
+    console.log(paint(
+      "\n  AI Overviews and AI Mode also follow each page's snippet controls (nosnippet,\n" +
+      "  max-snippet, data-nosnippet; the crawl reports them) and the Search generative AI\n" +
+      "  setting in Search Console, which robots.txt cannot show.", C.dim));
   }
 
   // robots.txt states an intention; an edge rule can contradict it silently.
@@ -2795,8 +2968,9 @@ async function canary(cfg, flags) {
   const add = (source, question, expected, state, detail) =>
     checks.push({ source, question, expected, state, detail });
 
-  // 1. The extractor itself. If it cannot read a page whose contents have been
-  //    the same for twenty years, nothing it says about your pages is evidence.
+  // 1. The extractor itself. IANA keeps this page titled "Example Domain"
+  //    (its body can change without notice, so only the title is checked). If
+  //    the crawler cannot read that, nothing it says about your pages is evidence.
   try {
     const page = await crawlPage(CANARY_CONTROL_PAGE, "https://example.com");
     const gotTitle = (page.title || "").toLowerCase().includes("example domain");
@@ -2865,7 +3039,7 @@ async function canary(cfg, flags) {
         props.length ? (missing.length ? "UNKNOWN" : "PASS") : "FAIL",
         props.length
           ? (missing.length ? `visible: ${names.join(", ")}; configured but NOT visible: ${missing.join(", ")}` : `${props.length} visible`)
-          : "the key works but sees no properties — it has not been added as an Owner yet");
+          : "the key works but sees no properties — it has not been added as a user on any property yet");
     } catch (err) {
       add("search-console", "list properties", "at least one property", "FAIL", String(err.message || err));
     }
@@ -2958,8 +3132,8 @@ async function doctor(cfg) {
     console.log(`             ${warn("missing — Search Console is locked")}\n`);
     console.log(paint("  Everything below is optional. The audit already works without it.", C.dim));
     console.log(paint("  Connecting Search Console adds index state, Google's chosen canonical, and query", C.dim));
-    console.log(paint("  history — up to 16 months of it if this property is already verified. Verifying it", C.dim));
-    console.log(paint("  today starts the history at zero: Search Console does not backfill.\n", C.dim));
+    console.log(paint("  history — up to 16 months of it if anyone already added this property, verified or", C.dim));
+    console.log(paint("  not. A property nobody ever added starts at zero today: Search Console does not backfill.\n", C.dim));
     console.log(paint("  About 10 minutes of clicking, once:", C.bold));
     console.log(`
   1. console.cloud.google.com → create a project (any name).
@@ -2977,9 +3151,10 @@ async function doctor(cfg) {
      ${CONFIG_NAME}:
        Settings → Users and permissions → Add user
        → paste the email, Permission: Owner → Add.
-     Owner, not Full: the URL Inspection API refuses anything less.
+     Owner is the safe choice. Google's permission table also gives Full users
+     URL Inspection, so if Owner is not on offer, try Full and run doctor.
 
-  Optional, and it removes the PageSpeed throttling that otherwise leaves gaps:
+  Optional, and it gives PageSpeed your own quota instead of the shared one:
   7. Same Cloud project → enable "PageSpeed Insights API" → Credentials →
      Create credentials → API key. Then put it in the keychain:
        security add-generic-password -U -a "$USER" -s PSI_API_KEY -w
@@ -2992,7 +3167,7 @@ async function doctor(cfg) {
   }
 
   console.log(`             ${ok("present")}`);
-  console.log(`  psi key    ${secret("PSI_API_KEY") ? ok("in keychain") : warn("not set — PageSpeed is capped and may be throttled")}`);
+  console.log(`  psi key    ${secret("PSI_API_KEY") ? ok("in keychain") : warn("not set — PageSpeed shares Google's keyless quota and may be throttled")}`);
   console.log(`  bing key   ${secret("BING_WMT_API_KEY") ? ok("in keychain") : warn("not set — Bing skipped")}`);
 
   try {
@@ -3033,7 +3208,8 @@ async function doctor(cfg) {
   } catch (err) {
     console.log(`  properties ${bad(err.message)}`);
   }
-  console.log(paint("\n  Presence is not liveness: every key above was exercised, not just found.\n", C.dim));
+  console.log(paint("\n  Presence is not liveness: the Search Console key above was exercised, not just found.\n" +
+    "  PageSpeed and Bing were only found here; `node seo.mjs canary` exercises those two.\n", C.dim));
 }
 
 // Parsed once, here, so an out-of-range value cannot quietly become NaN and

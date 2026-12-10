@@ -61,6 +61,28 @@ test("robots.txt: a locked site with one open path is not reported as open", () 
   assert.deepEqual(open.paths, ["/admin/"]);
 });
 
+test("robots.txt: a blank line does not end a group (RFC 9309)", () => {
+  const groups = seo.parseRobots("User-agent: GPTBot\n\nDisallow: /\n");
+  assert.equal(groups.length, 1);
+  assert.equal(seo.robotsVerdict(groups, "GPTBot").state, "blocked");
+});
+
+test("robots.txt: every group naming a bot counts, not only the first", () => {
+  const groups = seo.parseRobots("User-agent: GPTBot\nDisallow: /admin/\n\nUser-agent: GPTBot\nDisallow: /\n");
+  assert.equal(seo.robotsVerdict(groups, "GPTBot").state, "blocked");
+});
+
+test("robots.txt: Disallow: /* closes the site; an equal Allow: / reopens it", () => {
+  assert.equal(seo.robotsVerdict(seo.parseRobots("User-agent: *\nDisallow: /*\n"), "GPTBot").state, "blocked");
+  assert.equal(seo.robotsVerdict(seo.parseRobots("User-agent: *\nAllow: /\nDisallow: /\n"), "GPTBot").state, "allowed");
+});
+
+test("robots.txt: Applebot follows the Googlebot group when it has none", () => {
+  const groups = seo.parseRobots("User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nAllow: /\n");
+  assert.equal(seo.robotsVerdict(groups, "Applebot", "googlebot").state, "blocked");
+  assert.equal(seo.robotsVerdict(groups, "Applebot").state, "allowed");
+});
+
 test("robots.txt: every Sitemap line is found, whatever its case", () => {
   const text = "sitemap: https://example.com/a.xml\nUser-agent: *\n  Sitemap:https://example.com/b.xml\n";
   assert.deepEqual(seo.sitemapLinesFrom(text), ["https://example.com/a.xml", "https://example.com/b.xml"]);

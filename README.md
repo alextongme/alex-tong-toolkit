@@ -32,7 +32,7 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `/plugin update <tool>@alex-tong-toolkit`.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 

@@ -8,7 +8,7 @@ From the video [Your auto-generated CLAUDE.md is worse than no file at all](http
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/claude-md-audit](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
-**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install claude-md-audit@alex-tong-toolkit`. Update with `/plugin update claude-md-audit@alex-tong-toolkit`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install claude-md-audit@alex-tong-toolkit`. Update with `claude plugin update claude-md-audit@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
