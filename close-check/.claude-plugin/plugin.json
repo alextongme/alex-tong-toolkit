@@ -1,0 +1,18 @@
+{
+  "name": "close-check",
+  "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alex Tong",
+    "url": "https://alextong.me"
+  },
+  "homepage": "https://github.com/alextongme/alex-tong-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "session",
+    "git",
+    "commit",
+    "push",
+    "merge"
+  ]
+}
