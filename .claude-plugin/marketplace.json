@@ -36,6 +36,20 @@
       ]
     },
     {
+      "name": "done",
+      "source": "./done",
+      "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
+      "version": "1.0.0",
+      "category": "session-tools",
+      "keywords": [
+        "session",
+        "git",
+        "commit",
+        "push",
+        "merge"
+      ]
+    },
+    {
       "name": "fresh",
       "source": "./fresh",
       "description": "The restart for when context is running low, polluted, or the session went sideways: writes a short resume prompt from the conversation and live git state and puts it on your clipboard; you type /clear and paste it. Writes one file under ~/.claude/fresh/ and nothing else.",
