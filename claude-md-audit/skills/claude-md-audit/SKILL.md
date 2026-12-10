@@ -59,7 +59,7 @@ $ARGUMENTS
 ### Scoring `.claude/rules/` files
 
 Rules files are modular by design — they cover one topic, not the whole repo. Adjust the rubric:
-- **T3 (right-sized):** 5–80 lines instead of 10–150. Under 3 lines is likely too thin.
+- **T3 (right-sized):** 5–80 lines instead of 10–200. Under 3 lines is likely too thin.
 - **Signal items:** Only score signal categories relevant to the file's topic. A `testing.md` rules file doesn't need S1 (system names) — mark irrelevant signals as "N/A" instead of "MISSING." Adjust the signal denominator in the score line to reflect only applicable items (e.g., `Signal: +2/4` if only S2, S3, S4, S5 apply).
 - **All noise checks still apply** — a rules file can still be a Wishlist or a Railroader.
 

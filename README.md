@@ -34,6 +34,16 @@ This repo is the source of truth for the code. [The AI Kitchen](https://alextong
 
 If one of these saved you time, a star tells me which ones to make more of.
 
+## Tests
+
+```
+node --test tests/*.test.js
+```
+
+No dependencies; CI runs them on Node 22. The tests check that every version number agrees, that each page follows the page contract, that the audit rubric's numbers agree with each other, that the safety scanner blocks what it says it blocks, and the pure helpers in `seo-audit`. They run on every push.
+
+What they can't check is the model's judgment. `node scripts/run-audit-fixtures.js` runs the real `claude-md-audit` skill on the files in `tests/fixtures/` and compares each score with the one written down for it. It needs Claude Code and costs one run per fixture, so it runs by hand, not in CI.
+
 ## What these don't do
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact

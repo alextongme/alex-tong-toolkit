@@ -3146,7 +3146,14 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+// The tests import this file for its parsers. Nothing else changes: unless
+// SEO_AUDIT_IMPORT_ONLY is set, loading the file runs the command as before.
+export {
+  attr, crawlDelayFor, decodeEntities, isPublicAddress, normalizeLink,
+  parseRobots, robotsVerdict, sitemapLinesFrom, stripTags,
+};
+
+if (!process.env.SEO_AUDIT_IMPORT_ONLY) main().catch((err) => {
   // A stack trace is for a bug in this script. Most failures here are a wrong
   // label or an unreachable site, and burying that under ten frames of node
   // internals teaches the reader to stop reading the error.

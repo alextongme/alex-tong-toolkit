@@ -12,7 +12,7 @@
       "name": "claude-md-audit",
       "source": "./claude-md-audit",
       "description": "Scores every CLAUDE.md and .claude/rules file in a repo out of 11 and names the exact lines to cut. Read-only during the audit.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "category": "audits",
       "keywords": [
         "claude-md",

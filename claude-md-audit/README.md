@@ -1,6 +1,6 @@
 # CLAUDE.md Audit
 
-**Version 1.0.3** · a Claude Code skill · read-only · MIT
+**Version 1.0.4** · a Claude Code skill · read-only · MIT
 
 Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each one out of 11, and names the exact lines to cut. It never rewrites your file.
 
@@ -14,6 +14,7 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Versions
 
+- **1.0.4** (2026-12-09) — The section on rules files said a CLAUDE.md is right-sized at 10 to 150 lines; the main rule says 10 to 200. Both now say 200, and a test checks that they agree.
 - **1.0.3** (2026-09-15) — Every rule checked against Anthropic's docs and the ETH Zurich study. Read-only is now enforced, not just described. Right-sized is 200 lines, matching Anthropic's target. The Duplicate no longer penalizes a block of build and test commands. Hierarchy mode no longer claims a more specific file wins a conflict; Claude Code concatenates every file and picks arbitrarily, so every contradiction is flagged. Model pin removed. Installs move to the marketplace.
 - **1.0.2** (2026-09-09) — Pinned Claude Opus 5.
 - **1.0.1** (2026-09-08) — Right-sized accepts files from 10 lines up.
