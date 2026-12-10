@@ -3,7 +3,7 @@
 # Line 1: model  effort  project  branch
 # Line 2: context % left   session cost   session duration
 #
-# From The AI Kitchen by Alex Tong — https://alextong.me/kitchen
+# From Alex Tong's Toolkit — https://github.com/alextongme/alex-tong-toolkit
 #
 # Requires: jq
 # Input: JSON via stdin (Claude Code pipes session state in on every render)

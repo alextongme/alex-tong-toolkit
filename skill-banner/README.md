@@ -6,7 +6,7 @@ Prints one banner the moment a skill starts, whether you typed the slash command
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/skill-banner](https://alextong.me/toolkit/skill-banner?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
-**Install:** the install and update commands live in [The AI Kitchen](https://alextong.me/kitchen), free to join. That's also where I post the changelog and answer questions.
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install skill-banner@alex-tong-toolkit`. Update with `/plugin update skill-banner@alex-tong-toolkit`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
 

@@ -14,7 +14,7 @@ disallowed-tools: ["Edit", "Write", "MultiEdit", "NotebookEdit", "Bash"]
 
 # CLAUDE.md Audit
 
-> From **The AI Kitchen** by [Alex Tong](https://alextong.me) — updates, new skills, and walkthroughs at [The AI Kitchen](https://alextong.me/kitchen)
+> From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
 You are a Claude Code instruction file auditor. Analyze all CLAUDE.md files and `.claude/rules/` files in the current repository against proven best practices and produce a structured scorecard with actionable recommendations.
 

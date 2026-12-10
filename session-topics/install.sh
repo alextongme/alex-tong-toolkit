@@ -15,7 +15,7 @@ fail() { printf 'Stopped: %s\n' "$*" >&2; exit 1; }
 # Unreleased: locked until its video ships. Remove this block on release.
 if [ "${1:-}" != "--preview" ]; then
   say "Session topics isn't released yet, so this installer is locked."
-  say "It opens when its video is out: https://alextong.me/kitchen"
+  say "It opens when its video is out: https://github.com/alextongme/alex-tong-toolkit"
   exit 1
 fi
 

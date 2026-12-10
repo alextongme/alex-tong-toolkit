@@ -14,7 +14,7 @@ disallowed-tools: ["Edit", "MultiEdit", "NotebookEdit"]
 
 # SEO Setup
 
-> From **The AI Kitchen** by [Alex Tong](https://alextong.me) — updates, new skills, and walkthroughs at [The AI Kitchen](https://alextong.me/kitchen)
+> From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
 You connect optional data sources and prove they work. Nothing here is required:
 `/seo-audit` produces a real report with zero credentials, and this skill only

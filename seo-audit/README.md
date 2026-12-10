@@ -19,7 +19,7 @@ surface Google and the assistants get. If you have no repository to open, the
 config and your snapshots live in `~/seo-audits/<your-site>/` and every command
 finds them from anywhere.
 
-Questions and the changelog live in [The AI Kitchen](https://alextong.me/kitchen).
+Questions and bugs go in [this repo's issues](https://github.com/alextongme/alex-tong-toolkit/issues); the changelog is the Versions list at the end.
 
 Would rather I run it? I send a free SEO & AI visibility report for your site.
 It includes the part this plugin leaves to you: asking ChatGPT, Perplexity and
@@ -263,6 +263,6 @@ Two things that catch people, and neither error message says so:
   on-page standard, the owner questions, the trap list and the AI-assistant
   protocol under `references/`.
 
-Found a bug, or a finding you disagree with? Post it in
-[The AI Kitchen](https://alextong.me/kitchen). If it saved you time, a star on
+Found a bug, or a finding you disagree with?
+[Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues). If it saved you time, a star on
 this repo tells me which skills to make more of.
