@@ -1,5 +1,5 @@
 {
-  "name": "close-check",
+  "name": "done",
   "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
   "version": "1.0.0",
   "author": {

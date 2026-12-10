@@ -1,15 +1,15 @@
 ---
-name: close-check
+name: done
 description: >
-  Alex Tong's close check — answers "can I close this conversation?" by checking that every change
+  Alex Tong's /done — answers "can I close this conversation?" by checking that every change
   this session made is committed, pushed and merged, and that nothing it started is still running.
-  Use when the user asks "can I close this?", "is everything saved?", "is everything merged?",
+  Use when the user asks "can I close this?", "am I done?", "is everything saved?", "is everything merged?",
   "safe to close?", "are we done here?", or says they are about to end the session. Reads git
   state only; changes nothing unless the user says yes to the one fix it offers.
 model: inherit
 ---
 
-# Close check
+# /done
 
 > From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
