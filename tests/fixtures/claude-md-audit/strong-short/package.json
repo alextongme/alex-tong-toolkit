@@ -1,0 +1,6 @@
+{
+  "name": "larder",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "scripts": { "dev": "tsx watch src/server.ts", "test": "vitest run" }
+}

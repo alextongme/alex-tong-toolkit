@@ -39,6 +39,8 @@ This repo is **public**. Anything that reaches git history is effectively perman
   *.sh                     the script, when it is a script. Ship it as a plugin anyway, so it installs and updates like the rest (see "Tools that need a settings key")
 README.md                  the pitch: what is in it, one line per entry, install, the video, the Kitchen link
 scripts/scan-safety.js     the safety scanner (credential formats and generic patterns only)
+scripts/run-audit-fixtures.js  runs the real claude-md-audit skill on each fixture and compares the score; by hand, never in CI
+tests/                     `node --test tests/*.test.js`, no dependencies, run in CI; fixtures with expected scores in tests/fixtures/
 .githooks/pre-commit       runs the scanner on staged files, opt-in
 ```
 

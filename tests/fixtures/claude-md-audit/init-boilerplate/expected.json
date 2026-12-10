@@ -1,0 +1,8 @@
+{
+  "about": "What a generated starter file looks like: a dependency list and an architecture paragraph the code already states, a code-style wishlist, no reasons and nothing specific to the repo. The commands block is not noise.",
+  "signal": { "S1": 0, "S2": 0, "S3": 0, "S4": 0, "S5": 0 },
+  "noise": ["N2", "N3", "N7"],
+  "structure": { "T1": 0, "T2": 1, "T3": 1 },
+  "score": -3,
+  "tolerance": 1
+}

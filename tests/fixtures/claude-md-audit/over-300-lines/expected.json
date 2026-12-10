@@ -1,0 +1,8 @@
+{
+  "about": "A file with every signal and its reasons, buried under a support-code list that takes it past 300 lines. It loses the right-sized point and picks up The Novel.",
+  "signal": { "S1": 2, "S2": 2, "S3": 2, "S4": 1, "S5": 1 },
+  "noise": ["N1"],
+  "structure": { "T1": 1, "T2": 1, "T3": 0 },
+  "score": 9,
+  "tolerance": 1
+}
