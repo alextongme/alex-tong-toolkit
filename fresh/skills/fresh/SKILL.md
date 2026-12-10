@@ -1,6 +1,6 @@
 ---
 name: fresh
-description: Alex Tong's fresh — restart this session cleanly when context is running low, has gone polluted, or the session went sideways. Writes a short resume prompt from the conversation and live git state and puts it on your clipboard; you type /clear and paste it, and the next session starts lean.
+description: Alex Tong's fresh — restart this session cleanly when context is running low, has gone polluted, or the session went sideways. Finishes the step it is on and commits the session's work first, then saves a short resume prompt that carries only what the next step needs, and prints one line to continue from it; you type /clear and paste that line, and the next session starts lean.
 argument-hint: "(optional) what the next session should focus on"
 disable-model-invocation: true
 model: inherit
@@ -8,9 +8,25 @@ model: inherit
 
 # /fresh
 
-You are ending this session and seeding a clean one. Do all of this in **one turn**. Do not ask questions. Do not print the resume prompt — it goes to a file and the clipboard, never to the screen.
+You are ending this session and seeding a clean one. Do all of this in **one turn**. Do not ask questions. Do not print the resume prompt — it goes to a file, never to the screen.
 
-## 1. Gather facts — never from memory
+## 1. Reach a good pausing point first
+
+Low context is a reason to wrap up, not to drop what you are holding. Do not stop mid-step, and do not rush the step either: half-finished work costs the next session far more than the few tool calls it takes to land it.
+
+- **Mid-change** (a file half edited, a change applied to some files but not the rest, a build or test you just broke): finish that one unit until nothing is broken. Same care as if context were plentiful.
+- **Do not start anything new.** The next item on the list goes in `## Next`, not into this turn.
+- **Too big to finish well in the room left:** stop at the last point where nothing is broken, and write exactly what is half done, file by file, into `## Next`. A clean stop beats a rushed finish.
+- **Between steps already:** nothing to finish. Go straight to committing.
+
+Then **commit the session's work**, so nothing is lost:
+
+- Only inside a git repo, and only files this session changed. Stage them by name; never `git add -A` or `git add .`. Files you did not touch stay exactly as they are.
+- Never stage anything that looks like a secret: env files, private keys, credential files.
+- Commit on the current branch. The message says what the work is, and says plainly if it is partial. Never push, merge, rebase, or switch branches.
+- If the repo's own instructions say not to commit, do not commit. If a hook rejects the commit, fix it only if the fix is small and inside your own change; never use `--no-verify`. Otherwise leave the files uncommitted and name them under `## Where you are`.
+
+## 2. Gather facts — never from memory
 
 One Bash call:
 
@@ -25,73 +41,64 @@ git worktree list 2>/dev/null
 
 If `pwd` is under a `.claude/worktrees/` path, or `git worktree list` shows it as a linked worktree, the prompt **must** say so in its first lines and forbid `git checkout`. This is the mistake a fresh session makes most.
 
-## 2. Compose the resume prompt
+## 3. Compose the resume prompt
 
-Second person, imperative. It is a prompt the next session **acts on**, not a document it reads. **300–600 words, hard cap.** Reference files by path; never paste their contents. If something is already written down — a plan, a STATUS file, a commit — point at it instead of restating it.
+Second person, imperative. It is a prompt the next session **acts on**, not a document it reads. **600 words at most; shorter is better.** Reference files by path; never paste their contents. If something is already written down — a plan, a STATUS file, a commit — point at it instead of restating it.
 
-The point is a lean restart. Carry forward what the next session needs to act; leave behind the dead ends, abandoned approaches, and back-and-forth that got you here. If a dead end matters, it goes in as one line under *Decided* or *Corrected*, never as history.
+The point is a lean restart. Every line must pass one test: **would the next session do the next step worse without it?** If not, cut it.
+
+- **Finished work stays out** unless the next step builds on it. Then it is one line where it is needed ("the route is in `src/api/orders.ts`; build the form against it"), never a recap of the session.
+- **Dead ends, abandoned approaches, and the back-and-forth that got you here stay out.** If one matters, it goes in as one line under *Decided* or *Corrected*.
+- **Decisions** that only governed finished work stay out too.
 
 The first line, before any heading, is exactly:
 
 ```
-Resume from this prompt, written <the date from step 1>. Act on it directly; do not summarise it back to me.
+Resume from this prompt, written <the date from step 2>. Act on it directly; do not summarise it back to me.
 ```
 
-Then eight sections, headings verbatim, in this order:
+Then these sections, headings verbatim, in this order:
 
-1. `## Where you are` — cwd, worktree path if any, branch, ahead/behind, dirty files, open PR, a dev server if you know one is running. The worktree warning goes here.
+1. `## Where you are` — cwd, worktree path if any, branch, ahead/behind, last commit, dirty files, open PR, a dev server if you know one is running. The worktree warning goes here.
 2. `## What we're doing` — the goal and why. Three sentences at most.
-3. `## Done this session` — bullets, with commit hashes where they exist.
-4. `## Decided — do not reopen` — each decision with its one-line reason.
-5. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
-6. `## Next` — ordered. Step 1 concrete enough to start without asking anything.
-7. `## Read first` — the source-of-truth files. Paths only.
-8. `## Skills` — slash commands the next session should invoke, if any. Omit the section if none.
+3. `## Decided — do not reopen` — each decision the remaining work depends on, with its one-line reason.
+4. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
+5. `## Next` — ordered. Step 1 concrete enough to start without asking anything.
+6. `## Read first` — the source-of-truth files. Paths only.
+7. `## Skills` — slash commands the next session should invoke, if any. Omit the section if none.
 
-If the user passed an argument, it overrides your inference for sections 6–8.
+If the user passed an argument, it overrides your inference for sections 5–7.
 
-**Redaction.** This text goes to the clipboard and may be on screen in a recording. No API keys, tokens, passwords, or private URLs — including any that appeared earlier in this conversation. Say "the key in the keychain", never the key.
+**Redaction.** This text is saved to a file the next session reads, and may end up on screen in a recording. No API keys, tokens, passwords, or private URLs — including any that appeared earlier in this conversation. Say "the key in the keychain", never the key.
 
-## 3. Save it
+## 4. Save it
 
-One Bash call. It writes the file, then copies it to the clipboard with whichever tool the machine has.
+One Bash call. Each run gets its own file, named by date and time, so two sessions never overwrite each other's prompt.
 
 ```bash
 dir="$HOME/.claude/fresh"; mkdir -p "$dir"; umask 077
-cat > "$dir/last.md" <<'FRESH'
+f="$dir/$(date +%Y-%m-%d-%H%M%S).md"
+cat > "$f" <<'FRESH'
 ...the composed prompt, verbatim...
 FRESH
-f="$dir/last.md"
-if   command -v pbcopy   >/dev/null 2>&1; then pbcopy < "$f"; echo copied
-elif command -v wl-copy  >/dev/null 2>&1; then wl-copy < "$f"; echo copied
-elif command -v xclip    >/dev/null 2>&1; then xclip -selection clipboard < "$f"; echo copied
-elif command -v clip.exe >/dev/null 2>&1; then clip.exe < "$f"; echo copied
-else echo "no clipboard tool"; fi
 echo "saved $(wc -w < "$f") words"
+echo "Read $f and continue from it."
 ```
 
 **If this step fails, stop here.** Print the error. Do not tell the user to clear a session whose prompt did not save.
 
-## 4. Print the receipt — nothing else
+## 5. Print the receipt — nothing else
 
-If step 3 printed `copied`:
-
-```
-Resume prompt ready. It is on your clipboard.
-  1. Type /clear
-  2. Paste it and press Enter
-A copy is saved at ~/.claude/fresh/last.md
-```
-
-If step 3 printed `no clipboard tool`:
+Copy the last line step 4 printed into the receipt exactly, full path included:
 
 ```
-Resume prompt ready. It is saved at ~/.claude/fresh/last.md
-  1. Open that file and copy everything in it
-  2. Type /clear
-  3. Paste it and press Enter
+Resume prompt saved. Copy this line:
+
+Read <the full path step 4 printed> and continue from it.
+
+Then type /clear, paste the line, and press Enter.
 ```
 
-## 5. Stop
+## 6. Stop
 
-**End your turn immediately.** Say nothing after the receipt. Never type `/clear` for the user, paste for them, or send keystrokes to the terminal — the user types `/clear`, pastes, and the next session continues from the prompt.
+**End your turn immediately.** Say nothing after the receipt. Never type `/clear` for the user, paste for them, or send keystrokes to the terminal — the user types `/clear`, pastes the line, and the next session reads the file and continues from it.

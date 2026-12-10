@@ -1,7 +1,7 @@
 {
   "name": "fresh",
-  "description": "The restart for when context is running low, polluted, or the session went sideways: writes a short resume prompt from the conversation and live git state and puts it on your clipboard; you type /clear and paste it. Writes one file under ~/.claude/fresh/ and nothing else.",
-  "version": "2.0.0",
+  "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs and prints one line to continue from it; you type /clear and paste that line. Never pushes.",
+  "version": "2.1.0",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"
