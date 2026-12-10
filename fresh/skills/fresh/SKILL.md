@@ -1,6 +1,6 @@
 ---
 name: fresh
-description: Alex Tong's fresh — restart this session cleanly when context is running low, has gone polluted, or the session went sideways. Finishes the step it is on and commits the session's work first, then saves a short resume prompt that carries only what the next step needs, and prints one line to continue from it; you type /clear and paste that line, and the next session starts lean.
+description: Alex Tong's fresh — restart this session cleanly when context is running low, has gone polluted, or the session went sideways. Finishes the step it is on and commits the session's work first, then saves a short resume prompt that carries only what the next step needs, and prints one line to continue from it and copies it to your clipboard; you type /clear and paste that line, and the next session starts lean.
 argument-hint: "(optional) what the next session should focus on"
 disable-model-invocation: true
 model: inherit
@@ -82,14 +82,34 @@ cat > "$f" <<'FRESH'
 ...the composed prompt, verbatim...
 FRESH
 echo "saved $(wc -w < "$f") words"
-echo "Read $f and continue from it."
+line="Read $f and continue from it."
+copied=no
+if command -v pbcopy >/dev/null 2>&1; then printf '%s' "$line" | pbcopy 2>/dev/null && copied=yes
+elif command -v wl-copy >/dev/null 2>&1; then printf '%s' "$line" | wl-copy 2>/dev/null && copied=yes
+elif command -v xclip >/dev/null 2>&1; then printf '%s' "$line" | xclip -selection clipboard 2>/dev/null && copied=yes
+elif command -v clip.exe >/dev/null 2>&1; then printf '%s' "$line" | clip.exe 2>/dev/null && copied=yes
+fi
+echo "copied=$copied"
+echo "$line"
 ```
 
-**If this step fails, stop here.** Print the error. Do not tell the user to clear a session whose prompt did not save.
+**If the file did not save, stop here.** Print the error. Do not tell the user to clear a session whose prompt did not save. A failed copy is not a failure: the line is still printed in the receipt.
 
 ## 5. Print the receipt — nothing else
 
-Copy the last line step 4 printed into the receipt exactly, full path included. Print the receipt as markdown, never inside a code block, so `/clear` renders bold and in code color and stands apart from the line to copy:
+Copy the last line step 4 printed into the receipt exactly, full path included. Print the receipt as markdown, never inside a code block, so `/clear` renders bold and in code color and stands apart from the line to copy.
+
+If step 4 printed `copied=yes`:
+
+```markdown
+Resume prompt saved. This line is on your clipboard:
+
+Read <the full path step 4 printed> and continue from it.
+
+Type **`/clear`**, paste, and press Enter.
+```
+
+If it printed `copied=no`:
 
 ```markdown
 Resume prompt saved. Copy this line:
