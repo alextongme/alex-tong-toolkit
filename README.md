@@ -37,6 +37,10 @@ Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `done`,
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
+## How it works
+
+This repo is a Claude Code plugin marketplace. [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists the tools, and each folder is its own plugin with its own version. That is why you install one tool at a time and never get the rest, and why an update reaches you only when that tool's version number changes. It is public, so every push and pull request runs [`scripts/scan-safety.js`](./scripts/scan-safety.js), which blocks API keys, credential files and personal paths before they land.
+
 ## Updates, changelog, questions
 
 This repo is the source of truth for the code, and its commit history is the full changelog; most tools' readmes also end with a short Versions list. Questions, bugs, or a finding you disagree with: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
@@ -65,6 +69,14 @@ they do not do the work, and they cannot come back in thirty days to tell you wh
 That part is me. If you would rather have this done than diagnosed, that is the work I take on:
 [alextong.me](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body).
 
+## Status
+
+Active. Every tool listed above is released and installable, and fixes land here first.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+---
+
+Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer).
