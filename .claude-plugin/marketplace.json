@@ -88,6 +88,20 @@
         "cost",
         "worktree"
       ]
+    },
+    {
+      "name": "cz",
+      "source": "./cz",
+      "description": "One command to jump to a project folder and start Claude Code there: type cz and a few letters of the folder name, or cz alone for a fuzzy picker. Uses zoxide. Add one line to your shell config after installing.",
+      "version": "1.0.0",
+      "category": "session-tools",
+      "keywords": [
+        "cz",
+        "zoxide",
+        "launch",
+        "shell",
+        "worktree"
+      ]
     }
   ]
 }

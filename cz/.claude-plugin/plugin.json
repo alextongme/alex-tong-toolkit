@@ -1,0 +1,18 @@
+{
+  "name": "cz",
+  "description": "One command to jump to a project folder and start Claude Code there: type cz and a few letters of the folder name, or cz alone for a fuzzy picker. Uses zoxide. Add one line to your shell config after installing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alex Tong",
+    "url": "https://alextong.me"
+  },
+  "homepage": "https://github.com/alextongme/alex-tong-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "cz",
+    "zoxide",
+    "launch",
+    "shell",
+    "worktree"
+  ]
+}
