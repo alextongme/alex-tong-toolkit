@@ -1,7 +1,7 @@
 {
   "name": "cz",
-  "description": "One command to jump to a project folder and start Claude Code there: type cz and a few letters of the folder name, or cz alone for a fuzzy picker. Uses zoxide. Add one line to your shell config after installing.",
-  "version": "1.0.0",
+  "description": "One command to pick a project folder and start Claude Code there: type cz and a few letters of the folder name to choose from the matching folders, or cz alone to choose from all of them. Uses zoxide. Add one line to your shell config after installing.",
+  "version": "1.1.0",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"

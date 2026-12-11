@@ -1,11 +1,12 @@
-# cz  —  v1.0.0
+# cz  —  v1.1.0
 
-One command to jump to a project folder and start Claude Code there.
+One command to pick a project folder and start Claude Code there.
 
 ```
-cz brain             jump to the folder that best matches "brain", start Claude there
-cz                   pick a folder from a fuzzy list, start Claude there
-cz site -w fix-nav   anything after the name goes to claude (here: a new worktree)
+cz brain                  pick from the folders matching "brain", start Claude there
+cz                        pick from all your folders, start Claude there
+cz site -w fix-nav        everything from the first option on goes to claude (here: a new worktree)
+cz site -- "fix the nav"  put -- before a first prompt for claude
 ```
 
 Full page: [alextong.me/toolkit/cz](https://alextong.me/toolkit/cz?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
@@ -30,4 +31,5 @@ Full page: [alextong.me/toolkit/cz](https://alextong.me/toolkit/cz?utm_source=gi
 
 ## Versions
 
+- **1.1.0** (2026-12-10): `cz <name>` opens the picker filtered to `<name>` instead of jumping to the top match. Use `--` before a first prompt.
 - **1.0.0** (2026-12-10): first release.
