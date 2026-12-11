@@ -1,0 +1,18 @@
+{
+  "name": "ui-ideas",
+  "description": "Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alex Tong",
+    "url": "https://alextong.me"
+  },
+  "homepage": "https://github.com/alextongme/alex-tong-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "css",
+    "components",
+    "design",
+    "frontend"
+  ]
+}

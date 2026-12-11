@@ -1,0 +1,21 @@
+# UI Ideas
+
+**Version 1.0.0** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
+
+Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
+
+**Not released yet.** This tool is not in the marketplace, so the install command and the page link below start working the day it is listed. The code is all here to read.
+
+**How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/ui-ideas](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
+
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install ui-ideas@alex-tong-toolkit`. Update with `claude plugin update ui-ideas@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
+
+**Network:** it reads public pages on seven sites and sends them nothing about your project: `uiverse.io`, `21st.dev`, `reactbits.dev`, `magicui.design`, `ui.aceternity.com`, `ui.shadcn.com` and `daisyui.com`. It also loads your own site from your local dev server, if you have one. Nothing else leaves your machine.
+
+It works best with a browser tool such as Playwright, so it can take screenshots. Without one it works from the code and says so.
+
+Everything it runs is in this folder, so you can read every line before you install it.
+
+## Versions
+
+- **1.0.0** (2026-12-10) — First release.
