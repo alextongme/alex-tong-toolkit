@@ -102,7 +102,7 @@ The placement rules matter more than the count, because a wall of questions befo
 
 Default is inline questions, multiple choice plus free text. When a skill genuinely needs a lot at once, **write a local markdown intake file with blanks and recommended defaults pre-filled, let the user edit it, and read it back.** Local, no network, no account, versionable, survives sessions and machines.
 
-🔴 **Never a hosted form, a Google Form, or anything that sends the user's answers off their machine** — that violates hard rule 4 above. A generated HTML form has the same problem the moment it needs to send results anywhere.
+🔴 **Never a hosted form, a Google Form, or anything that sends the user's answers off their machine** — that violates hard rule 3 above. A generated HTML form has the same problem the moment it needs to send results anywhere.
 
 ### What a gated skill looks like in practice
 
