@@ -1,0 +1,18 @@
+{
+  "name": "context-diet",
+  "description": "Measures what a new Claude Code session loads before you type anything, ranks it by token cost next to how often you used each item, and turns the big unused ones into a cut list you choose from. It never changes your setup; it hands you each command to run.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alex Tong",
+    "url": "https://alextong.me"
+  },
+  "homepage": "https://github.com/alextongme/alex-tong-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "context",
+    "tokens",
+    "startup",
+    "mcp",
+    "audit"
+  ]
+}
