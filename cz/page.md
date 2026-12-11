@@ -5,16 +5,16 @@ kind: script
 
 ## What it does
 
-It turns two steps into one. Instead of typing a long `cd` path and then `claude`, you type a few letters of the folder name:
+It turns two steps into one. Instead of typing a long `cd` path and then `claude`, you type a few letters of the folder name, pick the folder from a short list, and press Enter:
 
 ```
-cz brain                    jump to the folder that best matches "brain", start Claude there
-cz                          pick a folder from a fuzzy list, start Claude there
-cz site -w fix-nav          jump, then start Claude in a new git worktree called fix-nav
-cz site "fix the nav bar"   jump, then start Claude with that as the first prompt
+cz brain                       pick from the folders matching "brain", start Claude there
+cz                             pick from all your folders, start Claude there
+cz site -w fix-nav             pick, then start Claude in a new git worktree called fix-nav
+cz site -- "fix the nav bar"   pick, then start Claude with that as the first prompt
 ```
 
-Finding the folder is done by [zoxide](https://github.com/ajeetdsouza/zoxide). It remembers every folder you visit and ranks them by how often and how recently you go there, so a few letters is enough. Anything you type after the folder name goes straight to `claude`.
+Finding the folder is done by [zoxide](https://github.com/ajeetdsouza/zoxide). It remembers every folder you visit and ranks them by how often and how recently you go there, so the folder you want is usually at the top. The list always opens, even with one match, so you see where Claude is about to start. Words before the first option are the folder search; everything from the first option on goes to `claude`, and `--` marks the start of a first prompt.
 
 ## When to reach for it
 
@@ -49,8 +49,8 @@ zoxide only knows folders you have visited since you turned it on, so `cd` into 
 ## It's working if
 
 - `cz` with nothing after it opens a list of your folders, and picking one starts Claude there.
-- `cz` and part of a folder name you have visited starts Claude in that folder.
-- A name with no match prints `zoxide: no match found` and starts nothing.
+- `cz` and part of a folder name you have visited opens the same list, cut down to the folders that match, and Enter starts Claude in the one you picked.
+- Pressing Esc in the list, or a name with no match, starts nothing.
 - `cz` prints `cz: needs zoxide` when zoxide is not turned on in your shell.
 
 ## References
