@@ -1,7 +1,7 @@
 {
   "name": "ui-ideas",
   "description": "Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"

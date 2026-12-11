@@ -1,6 +1,6 @@
 # UI Ideas
 
-**Version 1.0.0** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
+**Version 1.0.1** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
 
 Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
 
@@ -18,4 +18,5 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Versions
 
+- **1.0.1** (2026-12-10) — The motion limit counts only motion that catches the eye (entrances, draw-ons, pings), not slow background loops.
 - **1.0.0** (2026-12-10) — First release.
