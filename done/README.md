@@ -1,6 +1,6 @@
 # Done
 
-**Version 1.0.0** · a Claude Code skill · reads git state, changes nothing until you say yes · MIT
+**Version 1.0.1** · a Claude Code skill · reads git state, changes nothing until you say yes · MIT
 
 Answers "can I close this conversation?" It checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running, then gives a one-line verdict. If something is left, it offers one fix and waits for your yes.
 
@@ -12,4 +12,5 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Versions
 
+- **1.0.1** (2026-12-11) — No longer reports screenshots and logs that tools write on their own, such as browser-test output.
 - **1.0.0** (2026-12-10) — First release.

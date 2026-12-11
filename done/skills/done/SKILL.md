@@ -58,7 +58,7 @@ If commits show as not on the default branch but the branch has an upstream, a p
 
 - A repo with no remote: commits stay on this computer, by design.
 - A leftover worktree whose work is already merged. It can be removed.
-- Changes in a folder that is not a git repo: saved on disk, not in git.
+- Changes in a folder that is not a git repo: saved on disk, not in git. Skip files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like): they are throwaway, and a note about them is noise.
 - Changes that were already there before this session started.
 
 ## 4. Answer
