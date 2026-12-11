@@ -65,7 +65,7 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
 
-You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. It behaves the same in every terminal, on every OS, and in every permission mode.
+You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. Apart from the clipboard copy, which uses whichever clipboard tool your system has, it behaves the same in every terminal, on every OS, and in every permission mode.
 
 ## It's working if
 
@@ -84,7 +84,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 ## References
 
 - [Matt Pocock's /handoff](https://www.aihero.dev/skills-handoff): writing the session down and starting a new one from it
-- [yacb2/claude-session-handoff](https://github.com/yacb2/claude-session-handoff): the same idea, but it relaunches Claude Code instead of restarting in place
-- [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): open request to let a skill trigger /clear, which is why you still type it
-- [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): open request to let a skill trigger /clear
-- [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): open request to let a skill trigger /clear
+- yacb2/claude-session-handoff, a GitHub repo that is no longer public: the same idea, but it relaunched Claude Code instead of restarting in place
+- [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
+- [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
+- [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned

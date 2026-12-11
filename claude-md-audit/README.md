@@ -2,7 +2,7 @@
 
 **Version 1.0.4** · a Claude Code skill · read-only · MIT
 
-Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each one out of 11, and names the exact lines to cut. It never rewrites your file.
+Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each `CLAUDE.md` out of 11 and each rules file on a shorter scale, and names the exact lines to cut. It never rewrites your file.
 
 From the video [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ).
 

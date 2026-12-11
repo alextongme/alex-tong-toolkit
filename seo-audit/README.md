@@ -14,8 +14,9 @@ Connecting Search Console later adds index state, Google's chosen canonical per
 URL, and query history — it is an upgrade, not a prerequisite.
 
 **No code project required.** Squarespace, Wix, Shopify, hosted WordPress,
-anything: every check is an HTTP request to your public site, reading the raw
-HTML that crawlers fetch first (Google also runs JavaScript; this does not). If
+anything: almost every check is an HTTP request to your public site, reading the
+raw HTML that crawlers fetch first (Google also runs JavaScript; this does not).
+The rest are listed under *Every outbound request this plugin makes*. If
 you have no repository to open, the
 config and your snapshots live in `~/seo-audits/<your-site>/` and every command
 finds them from anywhere.

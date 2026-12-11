@@ -56,4 +56,4 @@ zoxide only knows folders you have visited since you turned it on, so `cd` into 
 ## References
 
 - [zoxide](https://github.com/ajeetdsouza/zoxide): does all of the folder finding and ranking.
-- [fzf](https://github.com/junegunn/fzf): draws the picker when you type `cz` alone.
+- [fzf](https://github.com/junegunn/fzf): draws the picker every time `cz` runs.

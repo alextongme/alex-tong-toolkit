@@ -29,7 +29,12 @@ The branch is the other reason. If you run more than one session, or work in wor
 - **Writes** one file: at every session start, a hook copies the script to `~/.claude/plugins/data/statusline-alex-tong-toolkit/statusline-command.sh`. That folder survives plugin updates, which is how an update reaches your status line. The hook never touches your `settings.json`. No network calls.
 - **Needs** bash and `jq`. Recent macOS already ships `jq`.
 - **Changes** one key in `~/.claude/settings.json`, `statusLine`, and only when you run `/statusline:setup` and say yes. A plugin can't set your status line itself, so this command does it. It backs up the file first, never prints it, and `/statusline:setup remove` takes the key out again.
-- It's one bash script with the colors in a block at the top, so every color, threshold and piece of it is yours to change.
+- It's one bash script with the colors in a block at the top, so every color, threshold and piece of it is yours to change. Change a copy, not the plugin's file: the hook overwrites that one at every session start. Copy it to `~/.claude/statusline-command.sh`, point the `statusLine` command at your copy, and edit that. Your copy won't get plugin updates.
+
+## Install
+
+1. Inside Claude Code: `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install statusline@alex-tong-toolkit`.
+2. Run `/statusline:setup` and say yes. Nothing shows until you do, because a plugin can't set your status line itself.
 
 ## It's working if
 

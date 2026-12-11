@@ -12,7 +12,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 
 | Tool | Type | What it does |
 |---|---|---|
-| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` and `.claude/rules` file in a repo out of 11 and names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
 | [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
 
 ### Session tools
@@ -38,7 +38,7 @@ Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
-`cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
+`cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
 
 ## How it works
 
