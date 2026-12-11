@@ -19,6 +19,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 
 | Tool | Type | What it does |
 |---|---|---|
+| [`cz`](https://alextong.me/toolkit/cz?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./cz)) | script | One command to jump to a project folder and start Claude Code there: `cz` and a few letters of the folder name, or `cz` alone for a fuzzy picker. Built on [zoxide](https://github.com/ajeetdsouza/zoxide). |
 | [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
 | [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
 | [`skill-banner`](https://alextong.me/toolkit/skill-banner?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./skill-banner)) | hook | Prints a `RUNNING SKILL` banner with the skill's name the moment a skill starts, whether you typed the command or Claude picked the skill on its own. Two hooks, one script, writes nothing. |
@@ -33,9 +34,11 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `done`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `done`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
+
+`cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
 
 ## How it works
 
@@ -62,7 +65,8 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
 lines to cut, and it never rewrites the file. `skill-banner` only prints. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
-`/statusline:setup` sets one key in your `settings.json` after you say yes. Otherwise the rule holds: these tools tell
+`/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
+script the same way and only runs when you type it. Otherwise the rule holds: these tools tell
 you what is wrong. They do not decide which of those findings actually matter for your situation,
 they do not do the work, and they cannot come back in thirty days to tell you what moved.
 
