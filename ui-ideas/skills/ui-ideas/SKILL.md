@@ -59,7 +59,7 @@ Drop it if any of these is true:
 - It is on a paid tier, or its licence does not allow this use. Several of these sites sell a paid tier beside the free one.
 - The site already has its own version of it. Say so in a Leave row.
 
-Keep at most one moving thing per screen, and at most one animation source per project.
+Keep at most one eye-catching motion per screen: anything that plays on load or on scroll, such as an entrance, a draw-on or a ping. Slow, small background loops (a drift, a sway) don't count. If a screen already has an eye-catcher, drop the new one or have it wait until the first has finished. Use at most one animation source per project.
 
 ## 4. Report (in chat, no file)
 
