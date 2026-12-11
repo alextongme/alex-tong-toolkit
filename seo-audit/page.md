@@ -7,12 +7,12 @@ kind: skill
 
 It audits what search engines and AI assistants can actually read on your site, then saves a dated snapshot, so the same command in 30 or 90 days gives you a real before and after instead of a feeling.
 
-The first run needs no account, no API key and no code project. Every check is a request to your public site, reading the raw HTML that crawlers fetch first (Google also runs JavaScript, and this does not), so it works on Squarespace, Wix, Shopify, hosted WordPress or your own build.
+The first run needs no account, no API key and no code project. Almost every check is a request to your public site, reading the raw HTML that crawlers fetch first (Google also runs JavaScript, and this does not), so it works on Squarespace, Wix, Shopify, hosted WordPress or your own build. The rest of that first run goes to Google PageSpeed and to two control pages, `example.com` and Google's own robots.txt, that test the tool itself.
 
 Open Claude Code in any folder, then type one of these:
 
 - **`/seo-audit`** runs the full audit: which AI crawlers are allowed in, a crawl of every page in your sitemap, the structured data that says who the site belongs to, the sitemap checked against what is live, and a dated baseline.
-- **`/seo-audit quick`** runs the same checks without the baseline or the owner questions.
+- **`/seo-audit quick`** runs the same checks and still saves the baseline, without asking first and without the owner questions.
 - **`/seo-audit compare baseline t1`** diffs two snapshots like for like.
 - **`/seo-setup`** connects Search Console, PageSpeed and Bing, then proves each key works. It is optional. Search Console adds index state and query history, including clicks and impressions from AI Overviews and AI Mode, but nothing needs it on day one.
 
