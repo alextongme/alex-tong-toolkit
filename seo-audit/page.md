@@ -39,6 +39,8 @@ A crawler table that answers nine separate questions, each tied to the one bot t
 
 Google's AI Overviews and AI Mode also obey each page's snippet controls (`nosnippet`, `max-snippet`, `data-nosnippet`), so the crawl lists every page that uses one to limit what they can quote.
 
+The crawl also maps which of your pages link to which. A page nothing links to is a finding. Pages that look like they are about one subject and do not link to each other, such as a guide, the tool that goes with it and its case study, come back as suggested links for you to accept or drop. Google asks you to link related pages in context and sets no number, so these are never counted as errors.
+
 Then a check of its own instruments before any result is believed. A source that cannot answer is reported as a gap, never as "nothing found." Then the findings, ranked, each with the URL and the value that failed; what could not be checked and why; and one thing to do this week.
 
 ## What it refuses to do

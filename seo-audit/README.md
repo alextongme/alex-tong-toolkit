@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.7.0** · two Claude Code skills · no account required · MIT
+**Version 1.8.0** · two Claude Code skills · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -193,6 +193,17 @@ Three things that catch people:
 
 ## Versions
 
+- **1.8.0**: the crawl lists pages on one subject that do not link to each
+  other. `summary.relatedNotLinked` groups up to 12 pages whose addresses share
+  a run of two or more words (`/pricing-guide`, `/tools/pricing-guide-checker`)
+  or one folder, and names each pair where neither page links the other. Before
+  this the only link check was the orphan check, which a page passes with one
+  inbound link, so a guide, its tool and its case study could each be linked
+  from somewhere and still not from each other. These are suggestions, not
+  findings: Google says to link related pages "in context" and asks for no
+  number and no link in both directions (read 2026-12-11), and the skill asks
+  the owner which pages really belong together. `null` on a sample. New item
+  50a in `references/checks.md`.
 - **1.7.0**: a fact-check of every claim in the plugin against Google, Bing,
   RFC 9309 and each AI company's own crawler pages, read 2026-12-10. The
   robots.txt parser now follows RFC 9309: a blank line no longer ends a group
