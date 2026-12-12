@@ -19,7 +19,10 @@ When everything is saved:
 
 ```
 ✅ Yes, close it. Everything from this session is committed, pushed and merged.
+📝 Note: notes-app has no remote, so its commits stay on this computer by design.
 ```
+
+Anything worth knowing that does not block closing gets its own line, marked 📝. Worktrees and branches that another session owns are left out.
 
 When it is not:
 
@@ -53,4 +56,5 @@ You do not need the full command. Asking "can I close this?" or "is everything m
 - The first line is a verdict: yes or not yet.
 - Each problem names the repo and the files, and says what the state means in plain words.
 - It never commits or pushes before you say yes.
+- It says nothing about worktrees or branches that another session owns.
 - After a fix, it runs the check again and the verdict turns to yes.
