@@ -61,6 +61,8 @@ If commits show as not on the default branch but the branch has an upstream, a p
 - Changes in a folder that is not a git repo: saved on disk, not in git. Skip files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like): they are throwaway, and a note about them is noise.
 - Changes that were already there before this session started.
 
+**Say nothing** about worktrees and branches this session did not create or work in, even if they hold unmerged work or changed during the session. Another session owns them.
+
 ## 4. Answer
 
 The verdict is the first line. Then one line per item, no more. Name repos by folder name and files by name (three at most, then "and N more"). Say what each state means: "committed but not pushed, so it is only on this computer".
@@ -71,7 +73,7 @@ When it is safe:
 ✅ Yes, close it. Everything from this session is committed, pushed and merged.
 ```
 
-Add a `Note:` line below it for each non-blocking item, if any.
+Add a `📝 Note:` line below it for each non-blocking item, if any. Always start it with the 📝, so a note stands out from the verdict at a glance.
 
 When it is not:
 
