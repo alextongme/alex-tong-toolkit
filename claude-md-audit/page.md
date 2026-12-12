@@ -9,6 +9,8 @@ video_title: Your auto-generated CLAUDE.md is worse than no file at all
 
 It reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each `CLAUDE.md` out of 11 and each rules file on a shorter scale, and names the exact lines to cut. It never rewrites your file. It tells you what's carrying its weight and what isn't, and you decide.
 
+**Want a quick read first, with nothing to install?** Paste your file into the [free CLAUDE.md checker](https://alextong.me/claude-md/check). It runs this skill's checklist in your browser, without a model, and the file is never uploaded. Some checks need judgment, so the checker says which results it can't judge. The skill below reads every line with that judgment.
+
 Open Claude Code inside the repo you want to check, then type one of these:
 
 - **`/claude-md-audit`** finds every in-scope file and scores each one. It ends with a summary if there's more than one file.
