@@ -24,6 +24,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
 | [`skill-banner`](https://alextong.me/toolkit/skill-banner?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./skill-banner)) | hook | Prints a `RUNNING SKILL` banner with the skill's name the moment a skill starts, whether you typed the command or Claude picked the skill on its own. Two hooks, one script, writes nothing. |
 | [`statusline`](https://alextong.me/toolkit/statusline?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./statusline)) | script | A two-line status line: model, effort, folder and branch on top; context left, session cost and elapsed time below. Turns red before Claude starts forgetting. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`what`](https://alextong.me/toolkit/what?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./what)) | skill | Type `/what` deep into a long session: it says in a sentence what the conversation is for, then where it is in the plan, with what is done, in progress, next, and waiting on you. Reads the conversation only; changes nothing. |
 
 ## Install
 
@@ -34,7 +35,7 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `done`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `done`, `fresh`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
@@ -63,7 +64,7 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 ## What these don't do
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
-lines to cut, and it never rewrites the file. `skill-banner` only prints. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
+lines to cut, and it never rewrites the file. `skill-banner` only prints, and `what` only reads the conversation. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
 script the same way and only runs when you type it. Otherwise the rule holds: these tools tell

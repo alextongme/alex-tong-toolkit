@@ -4,7 +4,9 @@
 
 Says in a sentence what a long conversation is for, then where it is in its plan: what is done, what is in progress, what is next, and what is waiting on you. Type `/what` in any session, or ask "what are we doing?" or "where are we?". It prints inside the session you ask in, so it works the same in split panes, tabs or separate windows.
 
-Not listed in the marketplace yet.
+**How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/what](https://alextong.me/toolkit/what?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
+
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install what@alex-tong-toolkit`. Update with `claude plugin update what@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
 

@@ -102,6 +102,20 @@
         "shell",
         "worktree"
       ]
+    },
+    {
+      "name": "what",
+      "source": "./what",
+      "description": "Says in a sentence what a long conversation is for, then where it is in its plan: what is done, what is in progress, what is next, and what is waiting on you. Reads the conversation only; changes nothing.",
+      "version": "0.2.0",
+      "category": "session-tools",
+      "keywords": [
+        "session",
+        "plan",
+        "goal",
+        "progress",
+        "status"
+      ]
     }
   ]
 }
