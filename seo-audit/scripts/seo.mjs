@@ -783,6 +783,77 @@ function normalizeLink(href, from) {
   } catch { return null; }
 }
 
+// Pages that look like they are about one subject, with each pair where neither
+// page links the other. Google's link guidance says to think about which other
+// pages would help a reader of this one "and link to those pages in context";
+// it names no number and no both-directions rule, so this is a list of
+// candidates to read, never a count of defects. Two guesses at "one subject",
+// both from the address, because that is all a crawl can know without reading
+// for meaning:
+//   - shared words: a run of two or more words in a path segment that appears
+//     in another page's segment too (`/pricing-guide`, `/tools/pricing-guide-checker`)
+//   - same folder: pages directly under one folder (`/guides/a`, `/guides/b`)
+// A group of more than RELATED_GROUP_MAX pages is a section, not a subject (300
+// posts under /blog), and is left out. A pair counts as linked when either page
+// links the other anywhere in its HTML, a site-wide menu included: the crawl
+// cannot tell a menu link from one in the text, so a group joined only by a
+// menu does not show up here.
+const RELATED_GROUP_MAX = 12;
+const RELATED_STOP_WORDS = new Set(("a an and are as at be by for from how in is it my of on or our the to vs "
+  + "what when where which who why with you your").split(" "));
+function relatedNotLinked(pages) {
+  // pages: [{ url, targets }], both already normalized with normalizeLink.
+  const links = new Map(pages.map((p) => [p.url, new Set(p.targets || [])]));
+  const segmentsOf = (url) => {
+    try { return new URL(url).pathname.toLowerCase().split("/").filter(Boolean); } catch { return []; }
+  };
+  const meaningful = (w) => w.length > 1 && !/^\d+$/.test(w) && !RELATED_STOP_WORDS.has(w);
+  const groups = new Map();
+  const add = (id, url) => {
+    if (!groups.has(id)) groups.set(id, new Set());
+    groups.get(id).add(url);
+  };
+  for (const [url] of links) {
+    const segments = segmentsOf(url);
+    if (segments.length > 1) add(`same-folder /${segments.slice(0, -1).join("/")}`, url);
+    for (const segment of segments) {
+      const words = segment.replace(/\.[a-z0-9]+$/, "").split("-").filter(Boolean);
+      for (let n = 2; n <= Math.min(4, words.length); n += 1) {
+        for (let i = 0; i + n <= words.length; i += 1) {
+          const run = words.slice(i, i + n);
+          if (run.filter(meaningful).length >= 2) add(`shared-words ${run.join("-")}`, url);
+        }
+      }
+    }
+  }
+  const sized = [...groups.entries()]
+    .map(([id, urls]) => ({ kind: id.slice(0, id.indexOf(" ")), topic: id.slice(id.indexOf(" ") + 1), pages: [...urls].sort() }))
+    .filter((g) => g.pages.length >= 2 && g.pages.length <= RELATED_GROUP_MAX)
+    // Widest group first; on a tie, the longer name says more.
+    .sort((a, b) => b.pages.length - a.pages.length || b.topic.length - a.topic.length);
+  // `pricing-guide-checker` names two of the five `pricing-guide` pages: one
+  // group, not two.
+  const kept = [];
+  for (const g of sized) {
+    if (kept.some((k) => g.pages.every((u) => k.pages.includes(u)))) continue;
+    kept.push(g);
+  }
+  const out = [];
+  for (const g of kept) {
+    const unlinkedPairs = [];
+    for (let i = 0; i < g.pages.length; i += 1) {
+      for (let j = i + 1; j < g.pages.length; j += 1) {
+        const [a, b] = [g.pages[i], g.pages[j]];
+        if (!links.get(a).has(b) && !links.get(b).has(a)) unlinkedPairs.push([a, b]);
+      }
+    }
+    if (unlinkedPairs.length) {
+      out.push({ ...g, pairs: (g.pages.length * (g.pages.length - 1)) / 2, unlinkedPairs });
+    }
+  }
+  return out.sort((a, b) => b.unlinkedPairs.length - a.unlinkedPairs.length).slice(0, 50);
+}
+
 // A link to a later page of a list: `/blog/page/2`, `?page=3`, `?offset=20`.
 // normalizeLink drops the query string, so `?page=3` would collapse into the
 // list's first page and vanish; this keeps the paging parameter and nothing
@@ -1783,6 +1854,12 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
     .filter((p) => p.inboundLinks === 0 && !p.canonicalAlias && (p.finalUrl || p.url) !== base && (p.finalUrl || p.url) !== `${base}/`)
     .map((p) => p.finalUrl || p.url))];
 
+  // Pages on one subject that do not link to each other. See relatedNotLinked.
+  // Unknown on a sample, like every other fact that needs the whole link graph.
+  const related = sampled ? null : relatedNotLinked(fetched
+    .filter((p) => !p.canonicalAlias)
+    .map((p) => ({ url: normalizeLink(p.finalUrl || p.url, base), targets: p.internalTargets || [] })));
+
   // The inverse of an orphan: linked from the site's own pages, absent from the
   // sitemap. The crawl only fetches sitemap URLs, so these are pages it never
   // saw — a header-nav catalog page nobody added to the sitemap
@@ -1933,6 +2010,10 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
         cap: MAX_ARCHIVE_PAGES,
         urls: archiveFetched.map((p) => p.finalUrl || p.url).slice(0, 100),
       },
+      // Groups of pages that look like one subject (shared words in the address,
+      // or one folder), with each pair where neither page links the other.
+      // Candidates to read, not defects. Null on a sample.
+      relatedNotLinked: related,
       // The inverse: linked from the site's own pages, missing from the sitemap.
       // See the note above the computation.
       linkedNotInSitemap,
@@ -3326,7 +3407,7 @@ async function main() {
 // SEO_AUDIT_IMPORT_ONLY is set, loading the file runs the command as before.
 export {
   attr, crawlDelayFor, decodeEntities, isPublicAddress, normalizeLink,
-  parseRobots, robotsVerdict, sitemapLinesFrom, stripTags,
+  parseRobots, relatedNotLinked, robotsVerdict, sitemapLinesFrom, stripTags,
 };
 
 if (!process.env.SEO_AUDIT_IMPORT_ONLY) main().catch((err) => {

@@ -25,7 +25,7 @@
       "name": "seo-audit",
       "source": "./seo-audit",
       "description": "Audits a site's search and AI-assistant visibility with no credentials on the first turn, freezes a dated baseline you can diff later, and reports which AI crawlers can actually read the site.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "category": "audits",
       "keywords": [
         "seo",
