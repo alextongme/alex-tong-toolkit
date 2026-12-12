@@ -61,9 +61,13 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 ## Releasing a version
 
 1. Edit the skill. Bump the version in **three places, all the same string**: `<package>/VERSION`, `<package>/.claude-plugin/plugin.json`, and the plugin's entry in `.claude-plugin/marketplace.json`. Users only receive an update when the version field changes.
-2. Update the version in the package's `README.md` header and its Versions list. If the change alters what the package does, touches or prints, update its `page.md` in the same commit, because the site shows that file.
+2. **Update every doc about the package in the same release** (hard rule, Alex, 2026-12-12: *"anytime we updated any plugin in toolkit, all docs need to be updated"*). Read each one and fix whatever the change made wrong or incomplete, including example output:
+   - the package's `README.md` (or `INSTALL.md`): the version line, the Versions list, and the install steps;
+   - the root `README.md`: the package's row, its Install section, and any other text that names the package;
+   - the package's `page.md`, and each listed skill's `page.md`: this is its page on alextong.me;
+   - the case study on alextong.me, if one covers the package: `src/app/(day)/work/<slug>/` in the `alextong.me` repo, committed in that repo.
+   *Why:* `done` 1.0.2 changed what `/done` prints and shipped with the old example on its `page.md`.
 3. Commit on a branch in a worktree under `.claude/worktrees/`, merge to `main`, remove the worktree.
-4. If the install steps changed, update the package's README (or INSTALL.md) and the root README's Install section.
 
 ## Adding the next video's package
 
