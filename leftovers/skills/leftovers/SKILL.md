@@ -53,6 +53,8 @@ Each line under a `REPO` starts with a kind:
 
 **By design:** `NO-REMOTE-REPO` is a repo with no remote at all, so everything in it lives only here. Mention it once, as a note, not as a problem.
 
+**Not checked:** `UNCHECKED` is a repo whose own git config names a command for git to run on its files (a filter driver). The sweep does not run `git status` there, because that would run the command. Say so in one line; the user can check that repo themselves if they trust it.
+
 ## 3. Answer
 
 The verdict is the first line:
@@ -90,17 +92,23 @@ Want me to open 1 (my-app, fix-nav) and show what's in it? (recommended)
 
 Then stop and wait. The user knows which of these matter; the sweep does not.
 
-On a yes, look without changing anything:
+On a yes, look without changing anything. Start every git command with the same safety flags the script uses, so a repo's own config cannot run a command, and git writes nothing:
 
-- Changed files: `git -C <folder> status --short` and `git -C <folder> diff --stat`. Names and line counts only. Show the content of a file only if the user asks for it.
-- Commits: `git -C <repo> log --oneline <branch> --not --remotes | head -20`.
-- A stash: `git -C <repo> stash list` and `git -C <repo> stash show --stat stash@{N}`.
-- A paused operation: `git -C <folder> status`, which names it and says how to continue or abort.
+```bash
+git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null -C <folder> ...
+```
+
+- Changed files: `status --short --ignore-submodules=all` and `diff --stat --no-ext-diff --no-textconv`. Names and line counts only. Show the content of a file only if the user asks for it.
+- Commits: `log --oneline <branch> --not --remotes | head -20`.
+- A stash: `stash list` and `stash show --stat stash@{N}`.
+- A paused operation: `status`, which names it and says how to continue or abort.
+
+Never open an `UNCHECKED` repo this way: its status and diff run its filter command.
 
 Then recommend one next step in plain words: commit and push it, merge it, finish or abort the rebase, or, for work the user says is dead, delete it after a last look. Say how, and that it happens in that folder: the user runs it, or opens Claude Code there and asks. Never do it from this skill.
 
 ## Rules
 
-- Run only the script and the read-only git commands above. Never `git fetch`, which changes what this computer knows about the remote, and nothing that writes.
+- Run only the script and the read-only git commands above, with the safety flags. Never `git fetch`, which changes what this computer knows about the remote, and nothing that writes.
 - Never read the saved sessions beyond what the script reads.
 - Never print the content of changed files, stashes or commits unless the user asks for that one.

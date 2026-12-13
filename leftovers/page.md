@@ -36,6 +36,7 @@ Also before you wipe, replace or hand back a computer.
 - **Reads** the folder each past Claude Code session started in, from the first lines of the sessions saved in `~/.claude/projects/`. Nothing else from your conversations.
 - **Reads** git state in the repos it finds there, in the repos inside those folders, and in the repos next to each one: status, branches, stashes and worktrees. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code manages.
 - **Writes** nothing, and never runs `git fetch`.
+- **Runs** no command a repo's own git config names. A repo's config can tell git to run a program on every status (`core.fsmonitor`) or on its files (a filter driver), and a folder unpacked from an archive can carry that config. The sweep switches the first off for every git call, and does not run `git status` at all in a repo whose own config sets a filter. It lists that repo as not checked.
 - **Shows** file names and line counts, never what changed inside a file, unless you ask for one.
 - No network calls.
 
