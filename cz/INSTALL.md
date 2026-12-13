@@ -1,4 +1,4 @@
-# cz  —  v1.1.0
+# cz  —  v1.2.0
 
 One command to pick a project folder and start Claude Code there.
 
@@ -25,11 +25,14 @@ Full page: [alextong.me/toolkit/cz](https://alextong.me/toolkit/cz?utm_source=gi
 
 **Already have a wrapper around `claude`?** Add `export CZ_CMD=<your function>` to your shell config and `cz` starts that instead.
 
+**Already have a `cz`, such as commitizen's?** Put `CZ_NAME=cx` (or any name) on the line before the source line, and the picker loads as `cx` while your `cz` keeps working.
+
 **Update:** `claude plugin update cz@alex-tong-toolkit`, then restart Claude Code.
 
 **Uninstall:** remove the line from your shell config, then uninstall the plugin.
 
 ## Versions
 
+- **1.2.0** (2026-12-13): `CZ_NAME` loads it under another name, for anyone with commitizen's `cz`, which this used to hide at the prompt. An existing `cz` alias no longer stops it loading (zsh printed a parse error in every new terminal). Works under `set -u`.
 - **1.1.0** (2026-12-10): `cz <name>` opens the picker filtered to `<name>` instead of jumping to the top match. Use `--` before a first prompt.
 - **1.0.0** (2026-12-10): first release.

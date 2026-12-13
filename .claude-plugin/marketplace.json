@@ -93,7 +93,7 @@
       "name": "cz",
       "source": "./cz",
       "description": "One command to pick a project folder and start Claude Code there: type cz and a few letters of the folder name to choose from the matching folders, or cz alone to choose from all of them. Uses zoxide. Add one line to your shell config after installing.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "session-tools",
       "keywords": [
         "cz",
