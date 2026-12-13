@@ -47,7 +47,7 @@ You do not need the full command. Asking "can I close this?" or "is everything m
 ## What it touches
 
 - **Reads** your conversation, to list the folders this session changed.
-- **Reads** git state in those folders: status, unpushed commits, commits not on the default branch, worktrees.
+- **Reads** git state in those folders: status, commits no remote has yet, commits not on the default branch, worktrees.
 - **Calls GitHub** through your own `gh` login only when a branch looks unmerged and may have been merged by a pull request. Nothing else leaves your machine.
 - **Writes nothing** until you say yes to the fix it offers. Then it commits, pushes or merges only what it named, in the repos it named.
 
