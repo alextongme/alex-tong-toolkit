@@ -350,12 +350,31 @@ function classifyResponse(res, body = "") {
   if (res.status === 503 && /cloudflare|just a moment|attention required|checking your browser/i.test(body)) {
     return "blocked";
   }
+  // AWS WAF documents both of its interstitials by a header: a challenge is a
+  // 202 with `x-amzn-waf-action: challenge`, a CAPTCHA a 405 with
+  // `x-amzn-waf-action: captcha`. The 202 fell through to "ok" below and was
+  // read as a healthy page with no title, description or canonical.
+  if (/^(challenge|captcha)$/i.test(res.headers?.get?.("x-amzn-waf-action") || "")) return "blocked";
   // A 5xx that is not a challenge is the server failing, not a page to read.
   // It only became reachable here once fetchWithRetry stopped throwing on the
   // last attempt; before that it arrived as a caught exception and was classed
   // `error` on the way past.
   if (res.status >= 500) return "error";
   return "ok";
+}
+
+// Whether a page was actually read. A page whose fetch threw carries `error`;
+// a page the site answered with a 403, a 429, a 5xx or a challenge carries no
+// `error` but a fetchClass other than "ok", and its HTML is the refusal, not
+// the page. Counting those as fetched graded a fully blocked crawl "100%" and
+// reported every page as missing its title and description.
+function wasRead(page) {
+  return !page.error && (page.fetchClass || "ok") === "ok";
+}
+
+// Why a page was not read, for the failed-URL list.
+function unreadReason(page) {
+  return page.error || `HTTP ${page.status} (${page.fetchClass})`;
 }
 
 const MAX_REDIRECTS = 5;
@@ -1727,7 +1746,7 @@ async function crawlArchivePages(seeds, { known, concurrency, crawlDelay, base, 
     const round = queue.splice(0, room);
     const got = await crawlAll(round, { concurrency, crawlDelay, base, site, label: "archive pages" });
     for (const page of got) {
-      if (page.error) { failed.push(page); continue; }
+      if (!wasRead(page)) { failed.push(page); continue; }
       pages.push(page);
       enqueue(page);
     }
@@ -1790,8 +1809,8 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
   // measured, and it says nothing about the site's health. Counting it as
   // "missing a title" turns "I could not look" into "your page is broken",
   // which is the single most common way an audit tool lies.
-  const fetched = pages.filter((p) => !p.error);
-  const failed = pages.filter((p) => p.error);
+  const fetched = pages.filter(wasRead);
+  const failed = pages.filter((p) => !wasRead(p));
 
   // The later pages of every list the site has: `/blog/page/2` through
   // `/blog/page/22`. A sitemap is right to leave them out, so the crawl above
@@ -1925,7 +1944,7 @@ async function crawlSite(base, { concurrency = 8, site = base, maxPages } = {}) 
       attempted: pages.length,
       fetched: fetched.length,
       failed: failed.length,
-      failedUrls: failed.map((p) => ({ url: p.url, error: p.error })),
+      failedUrls: failed.map((p) => ({ url: p.url, error: unreadReason(p) })),
       pct: pages.length ? Math.round((fetched.length / pages.length) * 100) : 0,
       // 80+ is a graded report, 60-79 is provisional and must say so on every
       // figure, below 60 no summary verdict may be presented at all.
@@ -3406,8 +3425,8 @@ async function main() {
 // The tests import this file for its parsers. Nothing else changes: unless
 // SEO_AUDIT_IMPORT_ONLY is set, loading the file runs the command as before.
 export {
-  attr, crawlDelayFor, decodeEntities, isPublicAddress, normalizeLink,
-  parseRobots, relatedNotLinked, robotsVerdict, sitemapLinesFrom, stripTags,
+  attr, classifyResponse, crawlDelayFor, decodeEntities, isPublicAddress, normalizeLink,
+  parseRobots, relatedNotLinked, robotsVerdict, sitemapLinesFrom, stripTags, wasRead,
 };
 
 if (!process.env.SEO_AUDIT_IMPORT_ONLY) main().catch((err) => {
