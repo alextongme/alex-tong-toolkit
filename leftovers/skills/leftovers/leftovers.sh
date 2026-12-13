@@ -25,6 +25,24 @@ ago() {
 # "1 file", "2 files".
 count() { if [ "$1" -eq 1 ]; then echo "1 $2"; else echo "$1 ${3:-$2s}"; fi; }
 
+# Every git call goes through gt. A repo's own config can name commands for
+# git to run, and this script checks repos nobody opened in a while, or ever:
+# a folder unpacked from an archive can carry its own .git/config.
+# core.fsmonitor would run on every status, so it is switched off here;
+# --no-optional-locks keeps status from writing the index; submodules are
+# never entered. Filter drivers are the other way status runs a command, and
+# a repo whose own config sets one is not run through status at all
+# (runs_commands below).
+gt() {
+  git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null "$@"
+}
+
+runs_commands() {
+  { gt -C "$1" config --local --includes --get-regexp '^filter\..*\.(clean|smudge|process)$'
+    gt -C "$1" config --worktree --includes --get-regexp '^filter\..*\.(clean|smudge|process)$'
+  } 2>/dev/null | grep -q .
+}
+
 mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }
 
 # Folders that are never scanned: temp and scratch folders, the trash, the
@@ -53,7 +71,7 @@ history_folders() {
 # every worktree of one repo, so each repo is checked once.
 repo_of() {
   local common
-  common=$(git -C "$1" rev-parse --git-common-dir 2>/dev/null) || return 1
+  common=$(gt -C "$1" rev-parse --git-common-dir 2>/dev/null) || return 1
   (cd "$1" && cd "$common" && pwd -P)
 }
 
@@ -101,12 +119,12 @@ short() { case "$1" in "$HOME"/*) echo "~${1#"$HOME"}" ;; *) echo "$1" ;; esac; 
 
 while IFS= read -r common; do
   [ -n "$common" ] || continue
-  [ "$(git --git-dir="$common" rev-parse --is-bare-repository 2>/dev/null)" = true ] && continue
+  [ "$(gt --git-dir="$common" rev-parse --is-bare-repository 2>/dev/null)" = true ] && continue
   nrepos=$((nrepos + 1))
 
-  wts=$(git --git-dir="$common" worktree list --porcelain 2>/dev/null)
+  wts=$(gt --git-dir="$common" worktree list --porcelain 2>/dev/null)
   main=$(printf '%s\n' "$wts" | sed -n 's/^worktree //p' | head -1)
-  g() { git -C "$main" "$@"; }
+  g() { gt -C "$main" "$@"; }
   remotes=$(g remote 2>/dev/null | tr '\n' ' ' | sed 's/ $//')
   default=$(g symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
   for c in origin/main origin/master main master; do
@@ -132,30 +150,36 @@ while IFS= read -r common; do
           add "  MISSING-WORKTREE $label: the folder is gone but git still lists it (git worktree prune clears it)"
           path=""; continue
         fi
-        dirty=$(git -C "$path" status --porcelain -z 2>/dev/null | {
-          n=0 newest=0
-          while IFS= read -r -d '' e; do
-            n=$((n + 1))
-            case "${e:0:2}" in (R* | C*) IFS= read -r -d '' _ ;; esac
-            t=$(mtime "$path/${e:3}") && [ "${t:-0}" -gt "$newest" ] && newest=$t
-          done
-          echo "$n $newest"
-        })
+        if runs_commands "$path"; then
+          add "  UNCHECKED $label: its own git config names commands for git to run (a filter driver), so its files were not checked"
+          dirty="0 0" unchecked=1
+        else
+          unchecked=""
+          dirty=$(gt -C "$path" status --porcelain -z --ignore-submodules=all 2>/dev/null | {
+            n=0 newest=0
+            while IFS= read -r -d '' e; do
+              n=$((n + 1))
+              case "${e:0:2}" in (R* | C*) IFS= read -r -d '' _ ;; esac
+              t=$(mtime "$path/${e:3}") && [ "${t:-0}" -gt "$newest" ] && newest=$t
+            done
+            echo "$n $newest"
+          })
+        fi
         n=${dirty% *} newest=${dirty#* }
         if [ "$n" -gt 0 ]; then
           when=""; [ "$newest" -gt 0 ] && when=", newest change $(ago "$newest")"
           add "  UNCOMMITTED $label: $(count "$n" file)$when"
         fi
-        gd=$(git -C "$path" rev-parse --absolute-git-dir 2>/dev/null)
+        gd=$(gt -C "$path" rev-parse --absolute-git-dir 2>/dev/null)
         for x in rebase-merge:rebase rebase-apply:rebase MERGE_HEAD:merge CHERRY_PICK_HEAD:cherry-pick REVERT_HEAD:revert BISECT_LOG:bisect; do
           [ -e "$gd/${x%%:*}" ] && add "  PAUSED $label: a ${x#*:} was started and never finished"
         done
         if [ -z "$branch" ] && [ -n "$remotes" ]; then
-          k=$(git -C "$path" rev-list --count HEAD --not --remotes --branches 2>/dev/null || echo 0)
+          k=$(gt -C "$path" rev-list --count HEAD --not --remotes --branches 2>/dev/null || echo 0)
           [ "$k" -gt 0 ] && add "  DETACHED $label: $(count "$k" commit) on no branch and no remote"
         fi
-        if [ "$path" != "$main" ] && [ "$n" -eq 0 ] && [ -n "$default" ] &&
-          git -C "$path" merge-base --is-ancestor HEAD "$default" 2>/dev/null; then
+        if [ "$path" != "$main" ] && [ "$n" -eq 0 ] && [ -z "$unchecked" ] && [ -n "$default" ] &&
+          gt -C "$path" merge-base --is-ancestor HEAD "$default" 2>/dev/null; then
           add "  MERGED-WORKTREE $label: clean, and everything in it is in $default, so it can be removed"
         fi
         path=""
