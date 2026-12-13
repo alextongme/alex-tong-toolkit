@@ -26,10 +26,16 @@ If you already have your own wrapper around `claude`, set `CZ_CMD` to its name i
 export CZ_CMD=my-claude-wrapper
 ```
 
+If you already use a command called `cz`, such as the one commitizen installs, give this one another name. Put `CZ_NAME` on the line before the one that loads it, and `cx` starts the picker while `cz` stays commitizen's:
+
+```
+CZ_NAME=cx
+```
+
 ## What it touches
 
 - **Writes** one file: at every session start, a hook copies the script to `~/.claude/plugins/data/cz-alex-tong-toolkit/cz.sh`. That folder survives plugin updates, which is how an update reaches your shell.
-- **Changes** nothing in your shell config. You add the one line that loads it yourself (see Install below).
+- **Changes** nothing in your shell config. You add the one line that loads it yourself (see Install below). Loading it defines one alias, `cz` (or your `CZ_NAME`), which replaces any alias you had with that name.
 - **Reads** zoxide's list of folders you have visited, through zoxide itself.
 - **Runs** `cd` into the folder you picked, then `claude` (or your `CZ_CMD`) with the rest of what you typed.
 - No network calls.
@@ -55,5 +61,5 @@ zoxide only knows folders you have visited since you turned it on, so `cd` into 
 
 ## References
 
-- [zoxide](https://github.com/ajeetdsouza/zoxide): does all of the folder finding and ranking.
+- [zoxide](https://github.com/ajeetdsouza/zoxide): does all of the folder finding and ranking. Its `--cmd` option, which renames its own command, is where the `CZ_NAME` idea came from.
 - [fzf](https://github.com/junegunn/fzf): draws the picker every time `cz` runs.
