@@ -183,3 +183,31 @@ test("related pages: a narrower group inside a wider one is not listed twice", (
   assert.equal(out.length, 1);
   assert.equal(out[0].topic, "pricing-guide");
 });
+
+// A fetch result as the crawler sees it: a status and a header lookup.
+const response = (status, headers = {}) => ({
+  status,
+  headers: { get: (name) => headers[name.toLowerCase()] ?? null },
+});
+
+test("fetch classes: refusals and challenges are blocked, not pages", () => {
+  assert.equal(seo.classifyResponse(response(200)), "ok");
+  assert.equal(seo.classifyResponse(response(404)), "ok");
+  assert.equal(seo.classifyResponse(response(403)), "blocked");
+  assert.equal(seo.classifyResponse(response(401)), "blocked");
+  assert.equal(seo.classifyResponse(response(429)), "rate_limited");
+  assert.equal(seo.classifyResponse(response(500)), "error");
+  assert.equal(seo.classifyResponse(response(200, { "cf-mitigated": "challenge" })), "blocked");
+  // AWS WAF: a challenge is a 202, a CAPTCHA a 405, both named by one header.
+  assert.equal(seo.classifyResponse(response(202, { "x-amzn-waf-action": "challenge" })), "blocked");
+  assert.equal(seo.classifyResponse(response(405, { "x-amzn-waf-action": "captcha" })), "blocked");
+});
+
+test("coverage: only a page the site actually served counts as read", () => {
+  assert.equal(seo.wasRead({ url: "a", status: 200, fetchClass: "ok" }), true);
+  assert.equal(seo.wasRead({ url: "a", status: 404, fetchClass: "ok" }), true);
+  assert.equal(seo.wasRead({ url: "a", status: 403, fetchClass: "blocked" }), false);
+  assert.equal(seo.wasRead({ url: "a", status: 429, fetchClass: "rate_limited" }), false);
+  assert.equal(seo.wasRead({ url: "a", status: 503, fetchClass: "error" }), false);
+  assert.equal(seo.wasRead({ url: "a", error: "fetch failed", fetchClass: "error" }), false);
+});

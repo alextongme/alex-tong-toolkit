@@ -67,7 +67,7 @@ The full list of hosts it calls is in the [README](./README.md).
 
 ## If something looks off
 
-- **Coverage came back `insufficient`.** Fewer than 60% of your sitemap pages loaded, so it gives no overall verdict. The failed pages are listed in the snapshot. It is usually rate limiting or a sitemap pointing at dead pages.
+- **Coverage came back `insufficient`.** Fewer than 60% of your sitemap pages loaded, so it gives no overall verdict. The failed pages are listed in the snapshot with the reason for each. It is usually rate limiting, a firewall turning the crawler away, or a sitemap pointing at dead pages.
 - **A source says `UNKN`.** It answered, but not with anything a working source would return. Check the key with `/seo-setup`.
 - **A finding you disagree with.** [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues) with the site and the finding, and I will look at it.
 

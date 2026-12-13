@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.0** · two Claude Code skills · no account required · MIT
+**Version 1.8.1** · two Claude Code skills · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -183,7 +183,8 @@ Three things that catch people:
   `public/CNAME` before giving up.
 - **Coverage came back `insufficient`.** Under 60% of your sitemap URLs were
   fetched, so no summary verdict is given at all. The failing URLs are listed in
-  the snapshot; usually it is rate limiting or a sitemap pointing at dead paths.
+  the snapshot with the reason for each; usually it is rate limiting, a firewall
+  turning the crawler away, or a sitemap pointing at dead paths.
 - **A source says `UNKN`.** It answered, but not with something only a working
   source could return. Treat it as unavailable and check the credential with
   `/seo-setup`.
@@ -193,6 +194,16 @@ Three things that catch people:
 
 ## Versions
 
+- **1.8.1**: a page counts as fetched only when the site actually served it.
+  A page answered with a 403, a 429, a 5xx or a bot challenge used to count as
+  fetched, because only a fetch that failed outright was left out. On a site
+  whose firewall turned the crawler away, every page answered 403, the crawl
+  was graded "100%", and the summary listed every page as missing its title,
+  description and canonical: the refusal page read as the site. Those pages
+  now lower coverage, are listed under `failedUrls` with their status, and
+  stay out of every health figure. Also: an AWS WAF challenge (a 202 with
+  `x-amzn-waf-action: challenge`) and CAPTCHA (a 405) are classed `blocked`;
+  the 202 used to read as a healthy empty page.
 - **1.8.0**: the crawl lists pages on one subject that do not link to each
   other. `summary.relatedNotLinked` groups up to 12 pages whose addresses share
   a run of two or more words (`/pricing-guide`, `/tools/pricing-guide-checker`)
