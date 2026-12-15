@@ -58,7 +58,7 @@ If commits show as not on the default branch but the branch has an upstream, a p
 
 - A repo with no remote: commits stay on this computer, by design.
 - A leftover worktree whose work is already merged. It can be removed.
-- Changes in a folder that is not a git repo: saved on disk, not in git. Skip files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like): they are throwaway, and a note about them is noise.
+- Changes in a folder that is not a git repo: saved on disk, not in git. Skip what Claude Code or another tool keeps for itself, outside git on purpose: Claude Code's memory folder (`~/.claude/projects/<project>/memory/`), and files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like). A note about them is noise.
 - Changes that were already there before this session started.
 
 **Say nothing** about worktrees and branches this session did not create or work in, even if they hold unmerged work or changed during the session. Another session owns them.
