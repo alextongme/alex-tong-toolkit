@@ -9,7 +9,7 @@ video_title: Your auto-generated CLAUDE.md is worse than no file at all
 
 It swaps Claude Code's default status line for two short lines at the bottom of your terminal:
 
-![The status line in three sessions: 89% left in green, 34% left in amber inside a worktree, and 11% left in red](statusline.png)
+![The status line in a worktree session: 34% left in amber and the branch in purple, above Claude Code's own mode line](statusline.png)
 
 - **Line 1** is the model, the effort level, the project folder and the git branch. When you're in a worktree, the branch turns purple with a `⌥` in front of it, so you always know which copy of the repo you're editing.
 - **Line 2** is how much of the context window is left, what the session has cost so far, and how long it's been running.
