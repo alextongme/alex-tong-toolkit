@@ -4,8 +4,6 @@
 
 Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
 
-**Not released yet.** This tool is not in the marketplace, so the install command and the page link below start working the day it is listed. The code is all here to read.
-
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/ui-ideas](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
 **Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install ui-ideas@alex-tong-toolkit`. Update with `claude plugin update ui-ideas@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
