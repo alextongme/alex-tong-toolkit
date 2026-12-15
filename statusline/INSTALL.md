@@ -88,7 +88,7 @@ Your version: see `VERSION` in this folder.
 
 ## Credits
 
-The first idea came from the status line Boris Cherny, who created Claude Code, showed in his own setup. I built mine at The New York Times and kept making it my own from there, adding the effort level and more. The first link is where I saw his. The rest is what it is built on.
+The first idea came from the status line Boris Cherny, who created Claude Code, showed in his own setup. I built mine at The New York Times. After I shared it on an internal Slack channel, other engineers at the Times started using it. I kept making it my own from there, adding the effort level and more. The first link is where I saw his. The rest is what it is built on.
 
 - [How Boris Uses Claude Code](https://howborisusesclaudecode.com): where I saw his status line
 - [Claude Code's status line docs](https://code.claude.com/docs/en/statusline): the session data Claude Code hands the script on every refresh, where every number on both lines comes from
