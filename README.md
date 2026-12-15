@@ -15,6 +15,12 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
 | [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
 
+### Design
+
+| Tool | Type | What it does |
+|---|---|---|
+| [`ui-ideas`](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./ui-ideas)) | skill | Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick one. |
+
 ### Session tools
 
 | Tool | Type | What it does |
@@ -35,7 +41,7 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `done`, `fresh`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `ui-ideas`, `cz`, `done`, `fresh`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
@@ -64,7 +70,7 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 ## What these don't do
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
-lines to cut, and it never rewrites the file. `skill-banner` only prints, and `what` only reads the conversation. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
+lines to cut, and it never rewrites the file. `skill-banner` only prints, and `what` only reads the conversation. There are four narrow exceptions. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
 script the same way and only runs when you type it. Otherwise the rule holds: these tools tell
