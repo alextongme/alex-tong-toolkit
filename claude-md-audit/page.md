@@ -104,3 +104,10 @@ It improves how reliably Claude follows your conventions. A controlled study on 
 - **It says "T2 skipped."** That's expected when it can't read your user or workspace `CLAUDE.md`. The hierarchy-duplication check needs them, and it drops that point rather than guessing.
 - **It scored my file lower than I expected.** It scores conservatively on purpose. A heading that says `## Systems` with no actual codename mappings earns nothing, because over-scoring rewards padding, and padding is what makes these files worse over time.
 - **A score you disagree with.** [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues) with the file and the finding, and I will look at it.
+
+## References
+
+It started at The New York Times, when I was asked to give a presentation on CLAUDE.md. I researched it with Claude across many sources, then kept only what I tested and what held up. The rubric, how it scores and what it refuses to do are my own, changed in every version since. These are the sources it was checked against:
+
+- [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988): the ETH Zurich study every rule was checked against in September 2026. Agents follow these files, and repository overviews do not help them
+- [Claude Code's memory docs](https://code.claude.com/docs/en/memory): the 200-line target, the order the files load in, and that they are joined, never overridden

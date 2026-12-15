@@ -10,6 +10,13 @@ Answers "can I close this conversation?" It checks every folder the session touc
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea is mine. I run six Claude Code sessions at once and lose track of which ones still have work in them, so /done tells me when a session is safe to clear. After the first version I read similar end-of-session checks to find what mine got wrong, and the 1.0.3 fix came from that:
+
+- [git log](https://git-scm.com/docs/git-log): `--branches --not --remotes` is the manual's own way to list commits no remote has, and it is the "not pushed" check since 1.0.3
+- [ikuwow/dotfiles wrap-up](https://github.com/ikuwow/dotfiles/blob/main/claude/skills/wrap-up/SKILL.md): a similar end-of-session skill that already ran that check
+
 ## Versions
 
 - **1.0.3** (2026-12-13) — "Not pushed" now means no remote has the commit. It used to compare against the branch's upstream, so a branch merged into main and pushed that way (the usual worktree flow) read as never pushed, and closing was wrongly blocked. It also now catches commits left on a branch the session switched away from.

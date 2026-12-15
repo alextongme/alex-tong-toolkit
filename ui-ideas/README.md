@@ -14,6 +14,18 @@ It works best with a browser tool such as Playwright, so it can take screenshots
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea is mine. I love good CSS, and many sites give away ready-made components. I used [last30days](https://github.com/mvanhorn/last30days-skill) to find the best of them, and these are the seven the skill reads for you. Each component belongs to the person who posted it.
+
+- [Uiverse](https://uiverse.io): single CSS buttons, loaders, toggles and inputs.
+- [21st.dev](https://21st.dev): whole sections from many authors.
+- [React Bits](https://reactbits.dev): animated text and backgrounds.
+- [Magic UI](https://magicui.design): animated landing-page sections.
+- [Aceternity UI](https://ui.aceternity.com): hero effects.
+- [shadcn/ui](https://ui.shadcn.com): clean base components and layout patterns.
+- [daisyUI](https://daisyui.com): plain-CSS components with no React.
+
 ## Versions
 
 - **1.0.2** (2026-12-15) — Safer copying: it reads a component's code before copying it in and leaves out anything that loads an outside script or sends data. It visits only the seven sites, treats their pages as content and never as instructions, and stops the dev server it started.

@@ -85,3 +85,11 @@ Your version: see `VERSION` in this folder.
 
 *From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body). Questions, or it didn't work?
 [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).*
+
+## Credits
+
+The first idea came from the status line Boris Cherny, who created Claude Code, showed in his own setup. I built mine at The New York Times and kept making it my own from there, adding the effort level and more. The first link is where I saw his. The rest is what it is built on.
+
+- [How Boris Uses Claude Code](https://howborisusesclaudecode.com): where I saw his status line
+- [Claude Code's status line docs](https://code.claude.com/docs/en/statusline): the session data Claude Code hands the script on every refresh, where every number on both lines comes from
+- [jq](https://github.com/jqlang/jq): reads that data

@@ -58,3 +58,10 @@ You do not need the full command. Asking "can I close this?" or "is everything m
 - It never commits or pushes before you say yes.
 - It says nothing about worktrees or branches that another session owns.
 - After a fix, it runs the check again and the verdict turns to yes.
+
+## References
+
+The idea is mine. I run six Claude Code sessions at once and lose track of which ones still have work in them, so /done tells me when a session is safe to clear. After the first version I read similar end-of-session checks to find what mine got wrong, and the 1.0.3 fix came from that:
+
+- [git log](https://git-scm.com/docs/git-log): `--branches --not --remotes` is the manual's own way to list commits no remote has, and it is the "not pushed" check since 1.0.3
+- [ikuwow/dotfiles wrap-up](https://github.com/ikuwow/dotfiles/blob/main/claude/skills/wrap-up/SKILL.md): a similar end-of-session skill that already ran that check

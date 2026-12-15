@@ -56,7 +56,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 - **Install commands are allowed** (since 2026-12-09). The page's Install section on the site already links to this repo, so a page only needs them when its install differs from the marketplace commands. A relative link in `page.md` opens that file in this repo on GitHub; a relative image loads from the raw repo.
 - **CommonMark only.** No tables, no raw HTML, no bare URLs. The site renders without GitHub-flavored markdown and strips HTML. Use lists instead of tables and `[text](url)` for links.
 - **Voice:** the site's public copy rules apply. No em dashes, contractions, plain words.
-- **Credit goes in a `## References` section at the end:** one linked line per source with a few words on why it's there, no narrative about the inspiration (Alex, 2026-09-22). This is how hard rule 2's "name public sources" is met on a page.
+- **Credit goes in a `## References` section at the end:** one line first saying what is Alex's own (most ideas started as his and were researched later; say so only where it is true, Alex, 2026-12-15), then one linked line per source with a few words on why it's there, no further narrative (Alex, 2026-09-22). The same section goes in the package's README (or INSTALL.md) as `## Credits`, above `## Versions`, so GitHub shows it too. This is how hard rule 2's "name public sources" is met.
 
 ## Releasing a version
 

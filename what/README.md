@@ -10,6 +10,12 @@ Says in a sentence what a long conversation is for, then where it is in its plan
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea is mine, from the same problem as /done: with six sessions open, I lose track of what each one is doing. This skill does a similar job:
+
+- wkentaro/agent-skills session-status, since removed from [its repo](https://github.com/wkentaro/agent-skills): a similar read-only status report built only from the conversation.
+
 ## Versions
 
 - **0.2.0** (2026-12-11) — Renamed from `/progress` to `/what`. Opens with a one- or two-sentence summary of the conversation's main goal, then the progress report as before. Says plainly that it does not judge whether the conversation is safe to close.
