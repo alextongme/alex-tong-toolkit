@@ -39,9 +39,9 @@ Add a page or a component after the command to scan only that: `/ui-ideas the pr
 ## What it touches
 
 - **Reads** your project's code and any design rules it has.
-- **Starts** your project's own dev server and loads your pages from it to take screenshots, if a browser tool is available.
-- **Reads public pages** on seven sites: uiverse.io, 21st.dev, reactbits.dev, magicui.design, ui.aceternity.com, ui.shadcn.com and daisyui.com. It does not sign in, and it sends them nothing about your project.
-- **Writes nothing** during the scan. After you pick, it edits only the files that one change needs, on a branch.
+- **Starts** your project's own dev server and loads your pages from it to take screenshots, if a browser tool is available, and stops it when done.
+- **Reads public pages** on seven sites: uiverse.io, 21st.dev, reactbits.dev, magicui.design, ui.aceternity.com, ui.shadcn.com and daisyui.com. It visits no other site, does not sign in, and sends them nothing about your project.
+- **Writes nothing** during the scan. After you pick, it edits only the files that one change needs, on a branch. It reads any code it copies in first and leaves out anything that loads an outside script or sends data.
 - **Never commits or pushes** until you say so.
 
 ## It's working if
