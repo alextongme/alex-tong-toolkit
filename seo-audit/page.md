@@ -73,6 +73,14 @@ The full list of hosts it calls is in the [README](./README.md).
 
 ## References
 
+It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then the documentation the checks are built on.
+
+- [Claude Code SEO: How I Got 50,000 Clicks Per Month](https://www.youtube.com/watch?v=4IyJm1i__ag), by Jono Catliff
+- [How Claude Code Ranked Me FIRST on Google](https://www.youtube.com/watch?v=gWNFna6fgS8), by Greg Isenberg
+- [How I Use Claude Skills For SEO To Rank #1 On Google](https://www.youtube.com/watch?v=ysME1hVcN58), by Nico, AI Ranking
+- [Learn 80% of AEO in 19 Minutes](https://www.youtube.com/watch?v=58MR03s0ev8), by Ahrefs
+- [The Complete SEO and AI SEO Course for 2026](https://www.youtube.com/watch?v=7DRO4rEIHDk), by Surfer Academy
+- [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills): its SEO audit gives a first answer with no account or key, and its advertising skill counts a check it could not run against coverage, never against health, with lines at 80% and 60%
 - [Google's robots meta tag documentation](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag): the snippet controls the crawl reports
 - [RFC 9309, the Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html): how robots.txt groups and rules are read
 - [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended): why Google-Extended covers Gemini and not AI Overviews
@@ -84,3 +92,5 @@ The full list of hosts it calls is in the [README](./README.md).
 - [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): the dated Google-side changes that compare warns about
 - [Whitespark's Local Search Ranking Factors](https://whitespark.ca/local-search-ranking-factors/): an expert survey of what moves a local business in Google Maps
 - [A survey of generative engine optimization, arXiv 2607.14035](https://arxiv.org/html/2607.14035v1): why AI visibility is checked engine by engine, never as one score
+- [AWS WAF's CAPTCHA and Challenge actions](https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha-and-challenge-actions.html): the header that marks an AWS challenge page, so it counts as blocked and not as a page that was read
+- [Cloudflare's guide to detecting a challenge](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/): the `cf-mitigated` header, read the same way

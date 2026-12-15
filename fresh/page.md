@@ -83,8 +83,8 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 
 ## References
 
-- [Matt Pocock's /handoff](https://www.aihero.dev/skills-handoff): writing the session down and starting a new one from it
-- yacb2/claude-session-handoff, a GitHub repo that is no longer public: the same idea, but it relaunched Claude Code instead of restarting in place
+The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The links below are requests to let a skill run /clear for you, which is why you still type it yourself.
+
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
 - [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
 - [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned

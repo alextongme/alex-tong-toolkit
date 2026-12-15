@@ -10,6 +10,14 @@ The restart for when context is running low, has gone polluted, or the session w
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The links below are requests to let a skill run /clear for you, which is why you still type it yourself.
+
+- [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
+- [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
+- [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned
+
 ## Versions
 
 - **2.1.2** (2026-12-10) — The continue line goes on your clipboard as well as in the receipt, so after `/clear` you only paste. It uses whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have; with none, the line is only printed. Only the one line is copied, never the prompt.

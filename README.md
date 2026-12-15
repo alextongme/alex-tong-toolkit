@@ -84,6 +84,10 @@ That part is me. If you would rather have this done than diagnosed, that is the 
 
 Active. Every tool listed above is released and installable, and fixes land here first.
 
+## Credits
+
+Each tool's page and its folder's readme say where the idea came from and name the sources it drew on. Two tools help me build some of them: Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which helps write a good skill, and [last30days](https://github.com/mvanhorn/last30days-skill), which I run to see whether something similar already exists and how other people approach the same problem.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE).

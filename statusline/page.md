@@ -41,3 +41,11 @@ The branch is the other reason. If you run more than one session, or work in wor
 - Two lines show at the bottom of Claude Code a few seconds after `/statusline:setup` finishes.
 - The context percentage drops as the session goes on, and changes color at 50% and 20%.
 - You see the folder and branch but no model and an empty second line: that means `jq` is missing.
+
+## References
+
+The first idea came from the status line Boris Cherny, who created Claude Code, showed in his own setup. I built mine at The New York Times and kept making it my own from there, adding the effort level and more. The first link is where I saw his. The rest is what it is built on.
+
+- [How Boris Uses Claude Code](https://howborisusesclaudecode.com): where I saw his status line
+- [Claude Code's status line docs](https://code.claude.com/docs/en/statusline): the session data Claude Code hands the script on every refresh, where every number on both lines comes from
+- [jq](https://github.com/jqlang/jq): reads that data

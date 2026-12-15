@@ -54,6 +54,8 @@ Add a page or a component after the command to scan only that: `/ui-ideas the pr
 
 ## References
 
+The idea is mine. I love good CSS, and many sites give away ready-made components. I used [last30days](https://github.com/mvanhorn/last30days-skill) to find the best of them, and these are the seven the skill reads for you. Each component belongs to the person who posted it.
+
 - [Uiverse](https://uiverse.io): single CSS buttons, loaders, toggles and inputs.
 - [21st.dev](https://21st.dev): whole sections from many authors.
 - [React Bits](https://reactbits.dev): animated text and backgrounds.

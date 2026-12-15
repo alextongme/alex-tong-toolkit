@@ -61,5 +61,7 @@ zoxide only knows folders you have visited since you turned it on, so `cd` into 
 
 ## References
 
+The idea is mine. I used zoxide's `zi` to jump between repos, and noticed I only ever jumped somewhere to start Claude, so `cz` does both in one command. It is a thin layer over two tools that do the hard parts:
+
 - [zoxide](https://github.com/ajeetdsouza/zoxide): does all of the folder finding and ranking. Its `--cmd` option, which renames its own command, is where the `CZ_NAME` idea came from.
 - [fzf](https://github.com/junegunn/fzf): draws the picker every time `cz` runs.

@@ -31,6 +31,13 @@ Full page: [alextong.me/toolkit/cz](https://alextong.me/toolkit/cz?utm_source=gi
 
 **Uninstall:** remove the line from your shell config, then uninstall the plugin.
 
+## Credits
+
+The idea is mine. I used zoxide's `zi` to jump between repos, and noticed I only ever jumped somewhere to start Claude, so `cz` does both in one command. It is a thin layer over two tools that do the hard parts:
+
+- [zoxide](https://github.com/ajeetdsouza/zoxide): does all of the folder finding and ranking. Its `--cmd` option, which renames its own command, is where the `CZ_NAME` idea came from.
+- [fzf](https://github.com/junegunn/fzf): draws the picker every time `cz` runs.
+
 ## Versions
 
 - **1.2.0** (2026-12-13): `CZ_NAME` loads it under another name, for anyone with commitizen's `cz`, which this used to hide at the prompt. An existing `cz` alias no longer stops it loading (zsh printed a parse error in every new terminal). Works under `set -u`.

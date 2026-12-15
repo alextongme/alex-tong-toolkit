@@ -50,4 +50,6 @@ It answers two questions in a long conversation: what is this for, and where are
 
 ## References
 
-- [wkentaro/agent-skills session-status](https://skills.sh/wkentaro/agent-skills/session-status): a similar read-only, conversation-only status report.
+The idea is mine, from the same problem as /done: with six sessions open, I lose track of what each one is doing. This skill does a similar job:
+
+- wkentaro/agent-skills session-status, since removed from [its repo](https://github.com/wkentaro/agent-skills): a similar read-only status report built only from the conversation.
