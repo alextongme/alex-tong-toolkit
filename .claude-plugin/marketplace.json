@@ -50,6 +50,20 @@
       ]
     },
     {
+      "name": "leftovers",
+      "source": "./leftovers",
+      "description": "Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase never finished, and worktrees that are gone or already merged. Reads git state only; changes nothing.",
+      "version": "0.1.1",
+      "category": "session-tools",
+      "keywords": [
+        "git",
+        "worktree",
+        "uncommitted",
+        "unpushed",
+        "stash"
+      ]
+    },
+    {
       "name": "fresh",
       "source": "./fresh",
       "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it and copies it to your clipboard; you type /clear and paste that line. Never pushes.",

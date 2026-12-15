@@ -49,6 +49,8 @@ Also before you wipe, replace or hand back a computer.
 
 ## References
 
+The idea came out of research for /done, not from me. /done checks only the session you are in, and a report on similar tools suggested a separate sweep of every repo, so I built it from there. It borrows from these:
+
 - [multi-git-status](https://github.com/fboender/multi-git-status): checks many repos at once for unpushed, uncommitted and stashed work; the per-repo list here follows the same idea.
 - [git-prompt.sh](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh): git's own list of the files that mark a rebase, merge or cherry-pick in progress.
 - [git log](https://git-scm.com/docs/git-log): `--branches --not --remotes` is the manual's own way to list what you have that no remote has.
