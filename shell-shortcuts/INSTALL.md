@@ -1,11 +1,10 @@
-# shell-shortcuts  —  v1.0.0
+# shell-shortcuts  —  v2.0.0
 
 Short commands for the terminal you run Claude Code in.
 
 ```
 c                 start claude
 c -w fix-nav      start claude in a new git worktree called fix-nav
-wt                pick a worktree of this repo and cd into it (needs fzf)
 ports             show what is listening on TCP ports
 killports 3000    kill whatever is listening on port 3000
 killports         list your listening processes, ask, then kill them
@@ -27,8 +26,6 @@ Full page: [alextong.me/toolkit/shell-shortcuts](https://alextong.me/toolkit/she
 [ -f ~/.claude/plugins/data/shell-shortcuts-alex-tong-toolkit/shortcuts.sh ] && . ~/.claude/plugins/data/shell-shortcuts-alex-tong-toolkit/shortcuts.sh
 ```
 
-3. **fzf, for `wt`.** On a Mac: `brew install fzf`.
-
 **Test it:** open a new terminal and run `cheatsheet`. It prints the shortcuts that are on.
 
 **Only want some of them?** Put the names to leave out on the line before the source line. The double Ctrl+C is `ctrlc`:
@@ -49,9 +46,9 @@ SHORTCUTS_SKIP="clr ctrlc"
 
 The shortcuts are mine: I built them up in my own `~/.zshrc` over time, around how I run Claude Code. Two public sources shaped them:
 
-- [fzf](https://github.com/junegunn/fzf): draws the worktree picker in `wt`.
 - [The zsh manual on functions](https://zsh.sourceforge.io/Doc/Release/Functions.html): its trap functions section is why the double Ctrl+C is a `TRAPINT`. The terminal turns Ctrl+C into an interrupt before a key binding can see it.
 
 ## Versions
 
+- **2.0.0** (2026-12-17): removed `wt`, the worktree picker. I never used it, because Claude makes and switches worktrees for me. The plugin no longer needs fzf. If you used `wt`, copy `__shortcuts_wt` from version 1.0.0 of `shortcuts.sh` into your own config.
 - **1.0.0** (2026-12-17): first release. Differs from my own copy in two ways: `killports` with no port asks before it kills, and the double Ctrl+C is a `TRAPINT`, since a key binding on Ctrl+C never runs.

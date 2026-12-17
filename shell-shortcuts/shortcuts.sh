@@ -2,7 +2,6 @@
 # From Alex Tong's Toolkit by Alex Tong. Updates at github.com/alextongme/alex-tong-toolkit
 #
 #   c [-w name] [args]  start claude; -w name starts it in a new git worktree
-#   wt [query]          pick a git worktree of this repo and cd into it (needs fzf)
 #   ports               list the processes listening on TCP ports
 #   killports 3000      kill whatever is listening on port 3000
 #   killports           list everything of yours that is listening, ask, then kill it
@@ -29,25 +28,6 @@ __shortcuts_c() {
   else
     command claude "$@"
   fi
-}
-
-__shortcuts_wt() {
-  if ! git rev-parse --git-dir >/dev/null 2>&1; then
-    echo "wt: not a git repo" >&2
-    return 1
-  fi
-  if ! command -v fzf >/dev/null 2>&1; then
-    echo "wt: needs fzf" >&2
-    return 1
-  fi
-  local worktrees selected
-  worktrees=$(git worktree list | tail -n +2)
-  if [ -z "$worktrees" ]; then
-    echo "wt: no worktrees in this repo" >&2
-    return 1
-  fi
-  selected=$(printf '%s\n' "$worktrees" | awk '{print $1}' | fzf --prompt="worktree> " --query="${1-}" --select-1 --exit-0 --delimiter=/ --with-nth=-1)
-  [ -n "$selected" ] && cd "$selected"
 }
 
 __shortcuts_ports() {
@@ -103,7 +83,7 @@ __shortcuts_sz() {
 
 __shortcuts_cheatsheet() {
   local name
-  for name in c wt ports killports caf clr sz ctrlc; do
+  for name in c ports killports caf clr sz ctrlc; do
     case " $__shortcuts_on " in
       *" $name "*) ;;
       *) continue ;;
@@ -111,8 +91,6 @@ __shortcuts_cheatsheet() {
     case "$name" in
       c)          printf '%s\n' "  c                 start claude" \
                                 "  c -w X            start claude in a new git worktree called X" ;;
-      wt)         printf '%s\n' "  wt                pick a worktree of this repo and cd into it" \
-                                "  wt <query>        same, with the list cut down to <query>" ;;
       ports)      printf '%s\n' "  ports             show what is listening on TCP ports" ;;
       killports)  printf '%s\n' "  killports 3000    kill whatever is listening on :3000" \
                                 "  killports         list your listening processes, ask, then kill them" ;;
@@ -136,7 +114,7 @@ case "$(alias c 2>/dev/null)" in
   *) command -v c >/dev/null 2>&1 && __shortcuts_c_taken=1 ;;
 esac
 
-for __shortcuts_name in c wt ports killports caf clr sz cheatsheet; do
+for __shortcuts_name in c ports killports caf clr sz cheatsheet; do
   case " ${SHORTCUTS_SKIP-} " in
     *" $__shortcuts_name "*) continue ;;
   esac
