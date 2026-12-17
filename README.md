@@ -27,7 +27,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | Tool | Type | What it does |
 |---|---|---|
 | [`cz`](https://alextong.me/toolkit/cz?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./cz)) | script | One command to pick a project folder and start Claude Code there: `cz` and a few letters of the folder name opens a picker of the matching folders, and Enter starts Claude in the one you pick. Built on [zoxide](https://github.com/ajeetdsouza/zoxide). |
-| [`shell-shortcuts`](https://alextong.me/toolkit/shell-shortcuts?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./shell-shortcuts)) | script | Short commands for the terminal you run Claude Code in: `c` starts Claude (`c -w name` in a new git worktree), `wt` jumps between worktrees, `ports` and `killports` find and free busy ports, `caf` keeps the Mac awake, plus `clr`, `sz`, `cheatsheet` and a double Ctrl+C that clears the screen. Turn off any you don't want. |
+| [`shell-shortcuts`](https://alextong.me/toolkit/shell-shortcuts?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./shell-shortcuts)) | script | Short commands for the terminal you run Claude Code in: `c` starts Claude (`c -w name` in a new git worktree), `ports` and `killports` find and free busy ports, `caf` keeps the Mac awake, plus `clr`, `sz`, `cheatsheet` and a double Ctrl+C that clears the screen. Turn off any you don't want. |
 | [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
 | [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
 | [`leftovers`](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./leftovers)) | skill | Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, forgotten stashes, a rebase never finished, and worktrees that are gone or already merged. `done` checks one session; this checks every repo. Reads git state only; changes nothing. |
@@ -50,7 +50,7 @@ The status line installs like the rest, plus one command: a plugin can't set you
 
 `cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
 
-`shell-shortcuts` needs the same kind of line in your shell config, and fzf for `wt`: [`shell-shortcuts/INSTALL.md`](./shell-shortcuts/INSTALL.md).
+`shell-shortcuts` needs the same kind of line in your shell config: [`shell-shortcuts/INSTALL.md`](./shell-shortcuts/INSTALL.md).
 
 ## How it works
 

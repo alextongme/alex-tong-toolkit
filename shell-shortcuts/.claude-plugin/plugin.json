@@ -1,7 +1,7 @@
 {
   "name": "shell-shortcuts",
-  "description": "Short commands for the terminal you run Claude Code in: c starts Claude (c -w name in a new git worktree), wt jumps between worktrees, ports and killports find and free busy ports, caf keeps the Mac awake, plus clr, sz, cheatsheet and a double Ctrl+C that clears the screen. Turn off any you do not want. Add one line to your shell config after installing.",
-  "version": "1.0.0",
+  "description": "Short commands for the terminal you run Claude Code in: c starts Claude (c -w name in a new git worktree), ports and killports find and free busy ports, caf keeps the Mac awake, plus clr, sz, cheatsheet and a double Ctrl+C that clears the screen. Turn off any you do not want. Add one line to your shell config after installing.",
+  "version": "2.0.0",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"
