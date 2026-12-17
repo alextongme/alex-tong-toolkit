@@ -76,7 +76,7 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
 lines to cut, and it never rewrites the file. `skill-banner` only prints, `what` only reads the conversation, and `leftovers` only reads git state. There are four narrow exceptions. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
-the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
+the session changed, never pushing, then writes a resume prompt, and a plan file when more than one task is left, under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
 script the same way and only runs when you type it. `shell-shortcuts` keeps a copy the same way, and its `killports` stops processes: only the ones on the port you name, or, with no port, the ones it lists after you say yes. Otherwise the rule holds: these tools tell
 you what is wrong. They do not decide which of those findings actually matter for your situation,
