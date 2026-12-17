@@ -1,6 +1,6 @@
 # Fresh
 
-**Version 2.1.2** · a Claude Code skill · commits your work, writes one file · MIT
+**Version 2.2.0** · a Claude Code skill · commits your work, writes one file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
 
@@ -20,6 +20,7 @@ The idea is mine, from my own work at The New York Times. Before every /clear I 
 
 ## Versions
 
+- **2.2.0** (2026-12-16) — Shorter prompts: 400 words at most, down from 600. Each thing is said once: the prompt never copies what a file it points to already says, and never repeats one section in another, which was most of the extra length in real prompts. Over the limit, it cuts repeats first and keeps short warnings (a stale build, a port that is not yours) until last. A section with nothing in it is left out instead of saying "none". `## Next` names the plan file when one holds the rest of the work; when the plan lives only in the conversation, it lists every step left, so a long plan survives several restarts.
 - **2.1.2** (2026-12-10) — The continue line goes on your clipboard as well as in the receipt, so after `/clear` you only paste. It uses whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have; with none, the line is only printed. Only the one line is copied, never the prompt.
 - **2.1.1** (2026-12-10) — In the receipt, `/clear` is printed bold and in code color, so it stands apart from the line you copy.
 - **2.1.0** (2026-12-10) — Finds a good pausing point before writing the prompt. If Claude is mid-change, it finishes that change, or stops at the last clean point when the change is too big to finish well, then commits the files the session changed on the current branch. It never pushes. Earlier versions wrote the prompt wherever the session happened to be, so half-done work could be left uncommitted. The prompt no longer goes on your clipboard: each run saves its own file in `~/.claude/fresh/`, so two sessions never overwrite each other's, and prints one line to paste after `/clear`. The Done this session section is gone, so finished work only comes forward when the next step builds on it.

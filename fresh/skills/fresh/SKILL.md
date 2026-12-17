@@ -43,13 +43,16 @@ If `pwd` is under a `.claude/worktrees/` path, or `git worktree list` shows it a
 
 ## 3. Compose the resume prompt
 
-Second person, imperative. It is a prompt the next session **acts on**, not a document it reads. **600 words at most; shorter is better.** Reference files by path; never paste their contents. If something is already written down — a plan, a STATUS file, a commit — point at it instead of restating it.
+Second person, imperative. It is a prompt the next session **acts on**, not a document it reads. **400 words at most; shorter is better.** Reference files by path; never paste their contents. If something is already written down — a plan, a STATUS file, a commit — point at it instead of restating it.
 
 The point is a lean restart. Every line must pass one test: **would the next session do the next step worse without it?** If not, cut it.
 
 - **Finished work stays out** unless the next step builds on it. Then it is one line where it is needed ("the route is in `src/api/orders.ts`; build the form against it"), never a recap of the session.
 - **Dead ends, abandoned approaches, and the back-and-forth that got you here stay out.** If one matters, it goes in as one line under *Decided* or *Corrected*.
 - **Decisions** that only governed finished work stay out too.
+- **Say each thing once.** Never copy what a file the prompt points to already says, and never repeat one section in another. If `## Read first` names a spec, `## Next` says which part of it to act on, not what it says.
+
+Over the limit, cut in this order: repeats first, then finished work, then detail the next session can read from a file or from `git`. Short warnings that stop a wrong move (a stale build, a port that is not yours, a command not to run) are cut last.
 
 The first line, before any heading, is exactly:
 
@@ -57,15 +60,15 @@ The first line, before any heading, is exactly:
 Resume from this prompt, written <the date from step 2>. Act on it directly; do not summarise it back to me.
 ```
 
-Then these sections, headings verbatim, in this order:
+Then these sections, headings verbatim, in this order. Leave out a section with nothing in it; never fill one with "none".
 
 1. `## Where you are` — cwd, worktree path if any, branch, ahead/behind, last commit, dirty files, open PR, a dev server if you know one is running. The worktree warning goes here.
 2. `## What we're doing` — the goal and why. Three sentences at most.
 3. `## Decided — do not reopen` — each decision the remaining work depends on, with its one-line reason.
 4. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
-5. `## Next` — ordered. Step 1 concrete enough to start without asking anything.
+5. `## Next` — ordered. Step 1 concrete enough to start without asking anything. If a plan file holds the rest of the work, name it; never write "follow the plan" without its path. If the plan exists only in this conversation, list every remaining step, one line each, so none is lost across restarts.
 6. `## Read first` — the source-of-truth files. Paths only.
-7. `## Skills` — slash commands the next session should invoke, if any. Omit the section if none.
+7. `## Skills` — slash commands the next session should invoke, if any.
 
 If the user passed an argument, it overrides your inference for sections 5–7.
 
