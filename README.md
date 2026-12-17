@@ -14,6 +14,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 |---|---|---|
 | [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
 | [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
+| [`context-diet`](https://alextong.me/toolkit/context-diet?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./context-diet)) | skill | Measures what a new Claude Code session loads before you type anything, ranks it by token cost next to how often you used each item, and turns the big unused ones into a cut list you choose from. It hands you each command; you run it. |
 
 ### Design
 
@@ -42,7 +43,7 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `ui-ideas`, `cz`, `done`, `fresh`, `leftovers`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `context-diet`, `ui-ideas`, `cz`, `done`, `fresh`, `leftovers`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
