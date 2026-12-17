@@ -11,7 +11,7 @@
     {
       "name": "claude-md-audit",
       "source": "./claude-md-audit",
-      "description": "Scores every CLAUDE.md and .claude/rules file in a repo out of 11 and names the exact lines to cut. Read-only during the audit.",
+      "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Read-only during the audit.",
       "version": "1.0.4",
       "category": "audits",
       "keywords": [
@@ -25,7 +25,7 @@
       "name": "seo-audit",
       "source": "./seo-audit",
       "description": "Audits a site's search and AI-assistant visibility with no credentials on the first turn, freezes a dated baseline you can diff later, and reports which AI crawlers can actually read the site.",
-      "version": "1.7.0",
+      "version": "1.8.1",
       "category": "audits",
       "keywords": [
         "seo",
@@ -39,7 +39,7 @@
       "name": "done",
       "source": "./done",
       "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
-      "version": "1.0.0",
+      "version": "1.0.4",
       "category": "session-tools",
       "keywords": [
         "session",
@@ -50,10 +50,24 @@
       ]
     },
     {
+      "name": "leftovers",
+      "source": "./leftovers",
+      "description": "Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase never finished, and worktrees that are gone or already merged. Reads git state only; changes nothing.",
+      "version": "0.1.1",
+      "category": "session-tools",
+      "keywords": [
+        "git",
+        "worktree",
+        "uncommitted",
+        "unpushed",
+        "stash"
+      ]
+    },
+    {
       "name": "fresh",
       "source": "./fresh",
       "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it and copies it to your clipboard; you type /clear and paste that line. Never pushes.",
-      "version": "2.1.2",
+      "version": "2.2.0",
       "category": "session-tools",
       "keywords": [
         "fresh",
@@ -93,7 +107,7 @@
       "name": "cz",
       "source": "./cz",
       "description": "One command to pick a project folder and start Claude Code there: type cz and a few letters of the folder name to choose from the matching folders, or cz alone to choose from all of them. Uses zoxide. Add one line to your shell config after installing.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "session-tools",
       "keywords": [
         "cz",
@@ -101,6 +115,34 @@
         "launch",
         "shell",
         "worktree"
+      ]
+    },
+    {
+      "name": "what",
+      "source": "./what",
+      "description": "Says in a sentence what a long conversation is for, then where it is in its plan: what is done, what is in progress, what is next, and what is waiting on you. Reads the conversation only; changes nothing.",
+      "version": "0.2.0",
+      "category": "session-tools",
+      "keywords": [
+        "session",
+        "plan",
+        "goal",
+        "progress",
+        "status"
+      ]
+    },
+    {
+      "name": "ui-ideas",
+      "source": "./ui-ideas",
+      "description": "Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick.",
+      "version": "1.0.2",
+      "category": "design",
+      "keywords": [
+        "ui",
+        "css",
+        "components",
+        "design",
+        "frontend"
       ]
     }
   ]

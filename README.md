@@ -12,8 +12,14 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 
 | Tool | Type | What it does |
 |---|---|---|
-| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` and `.claude/rules` file in a repo out of 11 and names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
 | [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
+
+### Design
+
+| Tool | Type | What it does |
+|---|---|---|
+| [`ui-ideas`](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./ui-ideas)) | skill | Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick one. |
 
 ### Session tools
 
@@ -22,8 +28,10 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | [`cz`](https://alextong.me/toolkit/cz?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./cz)) | script | One command to pick a project folder and start Claude Code there: `cz` and a few letters of the folder name opens a picker of the matching folders, and Enter starts Claude in the one you pick. Built on [zoxide](https://github.com/ajeetdsouza/zoxide). |
 | [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
 | [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
+| [`leftovers`](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./leftovers)) | skill | Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, forgotten stashes, a rebase never finished, and worktrees that are gone or already merged. `done` checks one session; this checks every repo. Reads git state only; changes nothing. |
 | [`skill-banner`](https://alextong.me/toolkit/skill-banner?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./skill-banner)) | hook | Prints a `RUNNING SKILL` banner with the skill's name the moment a skill starts, whether you typed the command or Claude picked the skill on its own. Two hooks, one script, writes nothing. |
 | [`statusline`](https://alextong.me/toolkit/statusline?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./statusline)) | script | A two-line status line: model, effort, folder and branch on top; context left, session cost and elapsed time below. Turns red before Claude starts forgetting. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`what`](https://alextong.me/toolkit/what?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./what)) | skill | Type `/what` deep into a long session: it says in a sentence what the conversation is for, then where it is in the plan, with what is done, in progress, next, and waiting on you. Reads the conversation only; changes nothing. |
 
 ## Install
 
@@ -34,11 +42,11 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `cz`, `done`, `fresh`, `skill-banner` or `statusline` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `ui-ideas`, `cz`, `done`, `fresh`, `leftovers`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
-`cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
+`cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
 
 ## How it works
 
@@ -63,7 +71,7 @@ What they can't check is the model's judgment. `node scripts/run-audit-fixtures.
 ## What these don't do
 
 Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
-lines to cut, and it never rewrites the file. `skill-banner` only prints. There are three narrow exceptions. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
+lines to cut, and it never rewrites the file. `skill-banner` only prints, `what` only reads the conversation, and `leftovers` only reads git state. There are four narrow exceptions. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
 script the same way and only runs when you type it. Otherwise the rule holds: these tools tell
@@ -76,6 +84,10 @@ That part is me. If you would rather have this done than diagnosed, that is the 
 ## Status
 
 Active. Every tool listed above is released and installable, and fixes land here first.
+
+## Credits
+
+Each tool's page and its folder's readme say where the idea came from and name the sources it drew on. Two tools help me build some of them: Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which helps write a good skill, and [last30days](https://github.com/mvanhorn/last30days-skill), which I run to see whether something similar already exists and how other people approach the same problem.
 
 ## License
 

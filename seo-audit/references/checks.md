@@ -156,6 +156,7 @@ is the same failure as an unavailable source reported as a zero.
 | 48 | Anchor text is descriptive, not "click here" | `manual` |
 | 49 | **Inbound internal links exist from a real page, not only the sitemap** | `auto` — the orphan check, counted per URL from the link graph, which since 1.5.0 includes the later pages of any list (`/blog/page/2` …) the crawled pages link to |
 | 50 | The link runs both directions between the hub and the page — *house heuristic* for readers moving around a topic; no search rule asks for it, and Google asks only for one inbound link (item 49) | `manual` |
+| 50a | **Pages on one subject link to each other** — `summary.relatedNotLinked`, since 1.8.0. Groups of up to 12 pages whose addresses look like one subject: a run of two or more words shared between path segments (`/pricing-guide`, `/tools/pricing-guide-checker`), or one folder (`/guides/a`, `/guides/b`). Each group lists the pairs where neither page links the other. *House heuristic*: Google says to think about which other pages would help a reader "and link to those pages in context", and asks for no number and no link in both directions. An address is a guess at a subject, and a link in a site-wide menu counts the same as one in the text, so every pair is a suggestion to read, never a defect to count | `auto` (candidates) — which pairs deserve a link is `manual`, and the owner's call |
 | 51 | No orphan pages in the sitemap | `auto` — zero inbound links from any other crawled page, archive pages included. On a Wix blog, verify a remaining orphan by hand first: see the archive-page entry in `traps.md` |
 | 51c | **Pages linked only from page N of a list** — `summary.linkedFromArchiveOnly`. Not orphans; Google's rule is a link from at least one page, and an archive page is one. Reported apart because the advice differs: an orphan needs a link, a buried post needs a reason to be read. `summary.archivePages.truncated` means the walk hit its cap and the orphan count is an upper bound | `auto` |
 | 51a | **Every page the site links to is in the sitemap** — `summary.linkedNotInSitemap`, the inverse of an orphan. The crawl only fetches sitemap URLs, so a nav or CTA page nobody added to the sitemap (a booking page linked from every page on the site) only shows up here | `auto` — assets, date archives and pagination excluded |
@@ -178,6 +179,14 @@ is the same failure as an unavailable source reported as a zero.
 > powers items 49 and 51 — inbound internal links and orphan pages — and those two are the most
 > valuable checks in this file. A page with two internal links out is not a finding. A page with
 > **zero inbound** links still is. Verified 2026-09-20.
+>
+> Item 50a rests on the same page of Google's guidance, read again 2026-12-11
+> ([Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable),
+> "Internal links: cross-reference your own content"). It says three things about a site's own
+> links: every page you care about should have a link from at least one other page; think about
+> what else on the site would help a reader of a page, and link to it in context; and there is
+> "no magical ideal number of links". It says nothing about links running in both directions.
+> So 50a suggests links between related pages and stops there: it never fails a page.
 
 ## 11. Structured data
 

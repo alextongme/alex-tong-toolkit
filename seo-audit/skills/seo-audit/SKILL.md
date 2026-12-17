@@ -232,7 +232,8 @@ how many were drawn from each section; put that table in the report. On a sample
 three things are **unknown, not zero**: `summary.orphanPages` is `null`, every
 page's `inboundLinks` is `null` (the link graph only covers the sampled pages),
 and `compare` diffs only the pages both samples hold and never reports "page
-gone". Say that orphans were not measured, and why.
+gone". `summary.relatedNotLinked` is `null` for the same reason. Say that
+orphans and links between related pages were not measured, and why.
 
 **Then read `coverage.byClass` before you explain the number.** Every fetch is
 classed `ok`, `blocked`, `rate_limited` or `error`, and low coverage means
@@ -317,6 +318,22 @@ Order, top to bottom:
    of an orphan) and **`sitemapRedirects`** (sitemap URLs that 301, each one a
    URL to replace with its destination). Per page, `datePublished`,
    `dateModified` and `author` carry the same facts.
+   Last, read **`summary.relatedNotLinked`**: groups of pages whose addresses
+   look like one subject (shared words such as `/pricing-guide` and
+   `/tools/pricing-guide-checker`, or one folder), each with the pairs where
+   neither page links the other. Report these as **suggested links, below the
+   findings, never as a count of errors**: Google says to link related pages
+   "in context" and asks for no number and no link in both directions, an
+   address is only a guess at a subject, and a menu link counts as a link here.
+   Open the pages of a group before suggesting anything, drop the pairs a
+   reader would not want (two unrelated services in one `/services` folder),
+   and for each pair that is left name the page, the page it should link to and
+   the sentence or section where the link would sit. Then ask the owner which
+   of them are really about the same thing, with your pick marked (in `quick`,
+   list your picks and skip the question): they know
+   which pages belong together, and the crawl does not. An orphan is still the
+   stronger finding; a page with one inbound link and several unlinked
+   relatives is the usual next one.
 4. **What could not be checked, and why.** Anything needing a keyword→URL map,
    anything needing a credential, anything the crawler does not measure.
 5. **One action for this week.** Exactly one. The most valuable finding, the

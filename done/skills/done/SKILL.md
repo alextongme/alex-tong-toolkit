@@ -34,7 +34,7 @@ for d in "<folder>" "<folder>"; do
   echo "repo: $top | branch: $(git -C "$d" branch --show-current) | default: ${main:-none}"
   echo "upstream: $(git -C "$d" rev-parse --abbrev-ref '@{u}' 2>/dev/null || echo none) | remotes: $(git -C "$d" remote | tr '\n' ' ')"
   echo "--- not committed";  git -C "$d" status --short
-  echo "--- not pushed";     git -C "$d" log --oneline '@{u}..HEAD' 2>/dev/null
+  [ -n "$(git -C "$d" remote)" ] && { echo "--- on no remote"; git -C "$d" log --oneline --source --branches HEAD --not --remotes | head -30; }
   [ -n "$main" ] && { echo "--- not on $main"; git -C "$d" log --oneline "$main..HEAD" | head -20; }
   echo "--- worktrees";      git -C "$d" worktree list
 done
@@ -47,7 +47,7 @@ If commits show as not on the default branch but the branch has an upstream, a p
 **Blocking.** Closing now loses work or leaves it half done:
 
 - Files this session changed that are not committed.
-- Commits that are not pushed, so they exist only on this computer. `upstream: none` in a repo that has a remote means the branch was never pushed.
+- Commits listed under `on no remote`: no remote has them, so they exist only on this computer. Each line names the branch it was found on; count only branches this session worked on. Commits already on a remote never show here, so a branch with `upstream: none` whose work was merged into the default branch and pushed is not blocking.
 - Commits on a branch that is not merged, when this session meant to merge them. A branch pushed for a pull request on purpose is not blocking: say where it is.
 - A worktree that holds work not yet merged.
 - Something this session started that has not finished: a background command, a subagent, a long build. Closing stops it or loses its result.
@@ -58,8 +58,10 @@ If commits show as not on the default branch but the branch has an upstream, a p
 
 - A repo with no remote: commits stay on this computer, by design.
 - A leftover worktree whose work is already merged. It can be removed.
-- Changes in a folder that is not a git repo: saved on disk, not in git.
+- Changes in a folder that is not a git repo: saved on disk, not in git. Skip what Claude Code or another tool keeps for itself, outside git on purpose: Claude Code's memory folder (`~/.claude/projects/<project>/memory/`), and files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like). A note about them is noise.
 - Changes that were already there before this session started.
+
+**Say nothing** about worktrees and branches this session did not create or work in, even if they hold unmerged work or changed during the session. Another session owns them.
 
 ## 4. Answer
 
@@ -71,7 +73,7 @@ When it is safe:
 ✅ Yes, close it. Everything from this session is committed, pushed and merged.
 ```
 
-Add a `Note:` line below it for each non-blocking item, if any.
+Add a `📝 Note:` line below it for each non-blocking item, if any. Always start it with the 📝, so a note stands out from the verdict at a glance.
 
 When it is not:
 

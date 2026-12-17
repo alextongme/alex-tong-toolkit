@@ -39,9 +39,9 @@ Add a page or a component after the command to scan only that: `/ui-ideas the pr
 ## What it touches
 
 - **Reads** your project's code and any design rules it has.
-- **Starts** your project's own dev server and loads your pages from it to take screenshots, if a browser tool is available.
-- **Reads public pages** on seven sites: uiverse.io, 21st.dev, reactbits.dev, magicui.design, ui.aceternity.com, ui.shadcn.com and daisyui.com. It does not sign in, and it sends them nothing about your project.
-- **Writes nothing** during the scan. After you pick, it edits only the files that one change needs, on a branch.
+- **Starts** your project's own dev server and loads your pages from it to take screenshots, if a browser tool is available, and stops it when done.
+- **Reads public pages** on seven sites: uiverse.io, 21st.dev, reactbits.dev, magicui.design, ui.aceternity.com, ui.shadcn.com and daisyui.com. It visits no other site, does not sign in, and sends them nothing about your project.
+- **Writes nothing** during the scan. After you pick, it edits only the files that one change needs, on a branch. It reads any code it copies in first and leaves out anything that loads an outside script or sends data.
 - **Never commits or pushes** until you say so.
 
 ## It's working if
@@ -53,6 +53,8 @@ Add a page or a component after the command to scan only that: `/ui-ideas the pr
 - After a pick, you get before and after screenshots at two widths, and it has clicked through the change, not only looked at it.
 
 ## References
+
+The idea is mine. I love good CSS, and many sites give away ready-made components. I used [last30days](https://github.com/mvanhorn/last30days-skill) to find the best of them, and these are the seven the skill reads for you. Each component belongs to the person who posted it.
 
 - [Uiverse](https://uiverse.io): single CSS buttons, loaders, toggles and inputs.
 - [21st.dev](https://21st.dev): whole sections from many authors.

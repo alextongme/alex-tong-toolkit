@@ -2,7 +2,7 @@
 
 **Version 1.0.4** · a Claude Code skill · read-only · MIT
 
-Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each one out of 11, and names the exact lines to cut. It never rewrites your file.
+Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each `CLAUDE.md` out of 11 and each rules file on a shorter scale, and names the exact lines to cut. It never rewrites your file.
 
 From the video [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ).
 
@@ -11,6 +11,13 @@ From the video [Your auto-generated CLAUDE.md is worse than no file at all](http
 **Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install claude-md-audit@alex-tong-toolkit`. Update with `claude plugin update claude-md-audit@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
+
+## Credits
+
+It started at The New York Times, when I was asked to give a presentation on CLAUDE.md. I researched it with Claude across many sources, then kept only what I tested and what held up. The rubric, how it scores and what it refuses to do are my own, changed in every version since. These are the sources it was checked against:
+
+- [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988): the ETH Zurich study every rule was checked against in September 2026. Agents follow these files, and repository overviews do not help them
+- [Claude Code's memory docs](https://code.claude.com/docs/en/memory): the 200-line target, the order the files load in, and that they are joined, never overridden
 
 ## Versions
 

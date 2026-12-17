@@ -12,7 +12,7 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> finishes the step it is on, so nothing is left half done
   -> commits the files this session changed, on your current branch
   -> reads pwd, branch, git status, last 8 commits, worktree list
-  -> writes a resume prompt of 600 words at most, never printed
+  -> writes a resume prompt of 400 words at most, never printed
   -> saves it to ~/.claude/fresh/<date-time>.md
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
   -> copies that line to your clipboard
@@ -26,17 +26,17 @@ If another command or skill is also named `fresh`, type the full name, `/fresh:f
 
 ### What the prompt contains
 
-The same sections every time:
+The same sections, in the same order, every time. A section with nothing in it is left out.
 
 1. Where you are: worktree, branch, last commit and dirty files, read from `git`, not from memory
 2. What we're doing
 3. Decided, do not reopen
 4. Corrected, rewritten as rules
-5. Next, in order
+5. Next, in order: every step left, or the plan file that holds them
 6. Files to read first
 7. Skills to invoke
 
-There is no list of what got done. Finished work only comes forward when the next step builds on it, so the next task starts small.
+There is no list of what got done. Finished work only comes forward when the next step builds on it, so the next task starts small. Each thing is said once: when a file already holds a spec or a plan, the prompt names the file instead of copying it.
 
 ## When to reach for it
 
@@ -50,7 +50,7 @@ There is no list of what got done. Finished work only comes forward when the nex
 
 What it gives you that a summary inside the session doesn't:
 
-- **Short on purpose.** 600 words at most, and only what the next step needs.
+- **Short on purpose.** 400 words at most, each thing said once, and only what the next step needs.
 - **Facts from `git`, not memory.** Branch, dirty files, recent commits, and a warning if you're in a worktree.
 - **You can read and edit it before it lands.** It's a file, not something that happens to the session.
 - **It outlives the session.** The file stays, so you can paste the line tomorrow, or hand the file to another tool.
@@ -65,12 +65,12 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
 
-You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. It behaves the same in every terminal, on every OS, and in every permission mode.
+You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. Apart from the clipboard copy, which uses whichever clipboard tool your system has, it behaves the same in every terminal, on every OS, and in every permission mode.
 
 ## It's working if
 
 - The session's work is committed before the prompt is written: `git log` shows the commit, and the prompt names it under Where you are.
-- The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds 600 words at most, in the sections above.
+- The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds 400 words at most, in the sections above.
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 
@@ -83,8 +83,8 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 
 ## References
 
-- [Matt Pocock's /handoff](https://www.aihero.dev/skills-handoff): writing the session down and starting a new one from it
-- [yacb2/claude-session-handoff](https://github.com/yacb2/claude-session-handoff): the same idea, but it relaunches Claude Code instead of restarting in place
-- [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): open request to let a skill trigger /clear, which is why you still type it
-- [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): open request to let a skill trigger /clear
-- [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): open request to let a skill trigger /clear
+The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The links below are requests to let a skill run /clear for you, which is why you still type it yourself.
+
+- [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
+- [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
+- [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned

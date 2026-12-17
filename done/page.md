@@ -19,7 +19,10 @@ When everything is saved:
 
 ```
 ✅ Yes, close it. Everything from this session is committed, pushed and merged.
+📝 Note: notes-app has no remote, so its commits stay on this computer by design.
 ```
+
+Anything worth knowing that does not block closing gets its own line, marked 📝. Worktrees and branches that another session owns are left out.
 
 When it is not:
 
@@ -44,7 +47,7 @@ You do not need the full command. Asking "can I close this?" or "is everything m
 ## What it touches
 
 - **Reads** your conversation, to list the folders this session changed.
-- **Reads** git state in those folders: status, unpushed commits, commits not on the default branch, worktrees.
+- **Reads** git state in those folders: status, commits no remote has yet, commits not on the default branch, worktrees.
 - **Calls GitHub** through your own `gh` login only when a branch looks unmerged and may have been merged by a pull request. Nothing else leaves your machine.
 - **Writes nothing** until you say yes to the fix it offers. Then it commits, pushes or merges only what it named, in the repos it named.
 
@@ -53,4 +56,12 @@ You do not need the full command. Asking "can I close this?" or "is everything m
 - The first line is a verdict: yes or not yet.
 - Each problem names the repo and the files, and says what the state means in plain words.
 - It never commits or pushes before you say yes.
+- It says nothing about worktrees or branches that another session owns.
 - After a fix, it runs the check again and the verdict turns to yes.
+
+## References
+
+The idea is mine. I run six Claude Code sessions at once and lose track of which ones still have work in them, so /done tells me when a session is safe to clear. After the first version I read similar end-of-session checks to find what mine got wrong, and the 1.0.3 fix came from that:
+
+- [git log](https://git-scm.com/docs/git-log): `--branches --not --remotes` is the manual's own way to list commits no remote has, and it is the "not pushed" check since 1.0.3
+- [ikuwow/dotfiles wrap-up](https://github.com/ikuwow/dotfiles/blob/main/claude/skills/wrap-up/SKILL.md): a similar end-of-session skill that already ran that check

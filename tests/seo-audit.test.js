@@ -128,3 +128,86 @@ test("html: attributes and text are decoded the way a browser shows them", () =>
     "Hello there <ok>",
   );
 });
+
+// relatedNotLinked: pages that look like one subject, with each pair where
+// neither page links the other. Candidates for the reader, so the tests pin
+// what makes a group and what counts as linked.
+const site = (path) => `https://example.com${path}`;
+const page = (path, targets = []) => ({ url: site(path), targets: targets.map(site) });
+
+test("related pages: shared words group pages across folders, and a link either way counts", () => {
+  const out = seo.relatedNotLinked([
+    page("/pricing-guide", ["/tools/pricing-guide-checker"]),
+    page("/tools/pricing-guide-checker"),
+    page("/work/pricing-guide-case-study", ["/pricing-guide"]),
+    page("/about"),
+  ]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].kind, "shared-words");
+  assert.equal(out[0].topic, "pricing-guide");
+  assert.equal(out[0].pages.length, 3);
+  assert.equal(out[0].pairs, 3);
+  // Guide and checker are linked one way, guide and case study the other way.
+  assert.deepEqual(out[0].unlinkedPairs, [[site("/tools/pricing-guide-checker"), site("/work/pricing-guide-case-study")]]);
+});
+
+test("related pages: pages in one folder are a group; a fully linked group is not reported", () => {
+  const unlinked = seo.relatedNotLinked([page("/guides/alpha"), page("/guides/beta"), page("/guides/gamma")]);
+  assert.equal(unlinked.length, 1);
+  assert.equal(unlinked[0].kind, "same-folder");
+  assert.equal(unlinked[0].topic, "/guides");
+  assert.equal(unlinked[0].unlinkedPairs.length, 3);
+
+  const linked = seo.relatedNotLinked([
+    page("/guides/alpha", ["/guides/beta", "/guides/gamma"]),
+    page("/guides/beta", ["/guides/gamma"]),
+    page("/guides/gamma"),
+  ]);
+  assert.deepEqual(linked, []);
+});
+
+test("related pages: a big section, top-level pages and filler words are not subjects", () => {
+  // Thirteen posts under /blog are a section, not one subject.
+  const posts = Array.from({ length: 13 }, (_, i) => page(`/blog/post-${i}`));
+  assert.deepEqual(seo.relatedNotLinked(posts), []);
+  // Top-level pages share no folder, and "how-to" is not a subject.
+  assert.deepEqual(seo.relatedNotLinked([page("/how-to-bake"), page("/how-to-swim"), page("/contact")]), []);
+});
+
+test("related pages: a narrower group inside a wider one is not listed twice", () => {
+  const out = seo.relatedNotLinked([
+    page("/pricing-guide"),
+    page("/tools/pricing-guide-checker"),
+    page("/work/pricing-guide-checker"),
+  ]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].topic, "pricing-guide");
+});
+
+// A fetch result as the crawler sees it: a status and a header lookup.
+const response = (status, headers = {}) => ({
+  status,
+  headers: { get: (name) => headers[name.toLowerCase()] ?? null },
+});
+
+test("fetch classes: refusals and challenges are blocked, not pages", () => {
+  assert.equal(seo.classifyResponse(response(200)), "ok");
+  assert.equal(seo.classifyResponse(response(404)), "ok");
+  assert.equal(seo.classifyResponse(response(403)), "blocked");
+  assert.equal(seo.classifyResponse(response(401)), "blocked");
+  assert.equal(seo.classifyResponse(response(429)), "rate_limited");
+  assert.equal(seo.classifyResponse(response(500)), "error");
+  assert.equal(seo.classifyResponse(response(200, { "cf-mitigated": "challenge" })), "blocked");
+  // AWS WAF: a challenge is a 202, a CAPTCHA a 405, both named by one header.
+  assert.equal(seo.classifyResponse(response(202, { "x-amzn-waf-action": "challenge" })), "blocked");
+  assert.equal(seo.classifyResponse(response(405, { "x-amzn-waf-action": "captcha" })), "blocked");
+});
+
+test("coverage: only a page the site actually served counts as read", () => {
+  assert.equal(seo.wasRead({ url: "a", status: 200, fetchClass: "ok" }), true);
+  assert.equal(seo.wasRead({ url: "a", status: 404, fetchClass: "ok" }), true);
+  assert.equal(seo.wasRead({ url: "a", status: 403, fetchClass: "blocked" }), false);
+  assert.equal(seo.wasRead({ url: "a", status: 429, fetchClass: "rate_limited" }), false);
+  assert.equal(seo.wasRead({ url: "a", status: 503, fetchClass: "error" }), false);
+  assert.equal(seo.wasRead({ url: "a", error: "fetch failed", fetchClass: "error" }), false);
+});

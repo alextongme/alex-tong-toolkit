@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.7.0** · two Claude Code skills · no account required · MIT
+**Version 1.8.1** · two Claude Code skills · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -14,8 +14,9 @@ Connecting Search Console later adds index state, Google's chosen canonical per
 URL, and query history — it is an upgrade, not a prerequisite.
 
 **No code project required.** Squarespace, Wix, Shopify, hosted WordPress,
-anything: every check is an HTTP request to your public site, reading the raw
-HTML that crawlers fetch first (Google also runs JavaScript; this does not). If
+anything: almost every check is an HTTP request to your public site, reading the
+raw HTML that crawlers fetch first (Google also runs JavaScript; this does not).
+The rest are listed under *Every outbound request this plugin makes*. If
 you have no repository to open, the
 config and your snapshots live in `~/seo-audits/<your-site>/` and every command
 finds them from anywhere.
@@ -182,7 +183,8 @@ Three things that catch people:
   `public/CNAME` before giving up.
 - **Coverage came back `insufficient`.** Under 60% of your sitemap URLs were
   fetched, so no summary verdict is given at all. The failing URLs are listed in
-  the snapshot; usually it is rate limiting or a sitemap pointing at dead paths.
+  the snapshot with the reason for each; usually it is rate limiting, a firewall
+  turning the crawler away, or a sitemap pointing at dead paths.
 - **A source says `UNKN`.** It answered, but not with something only a working
   source could return. Treat it as unavailable and check the credential with
   `/seo-setup`.
@@ -190,8 +192,53 @@ Three things that catch people:
   snapshots were taken with different credentials connected. The diff still
   runs, and the header names what is missing from which side.
 
+## Credits
+
+It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then the documentation the checks are built on.
+
+- [Claude Code SEO: How I Got 50,000 Clicks Per Month](https://www.youtube.com/watch?v=4IyJm1i__ag), by Jono Catliff
+- [How Claude Code Ranked Me FIRST on Google](https://www.youtube.com/watch?v=gWNFna6fgS8), by Greg Isenberg
+- [How I Use Claude Skills For SEO To Rank #1 On Google](https://www.youtube.com/watch?v=ysME1hVcN58), by Nico, AI Ranking
+- [Learn 80% of AEO in 19 Minutes](https://www.youtube.com/watch?v=58MR03s0ev8), by Ahrefs
+- [The Complete SEO and AI SEO Course for 2026](https://www.youtube.com/watch?v=7DRO4rEIHDk), by Surfer Academy
+- [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills): its SEO audit gives a first answer with no account or key, and its advertising skill counts a check it could not run against coverage, never against health, with lines at 80% and 60%
+- [Google's robots meta tag documentation](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag): the snippet controls the crawl reports
+- [RFC 9309, the Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html): how robots.txt groups and rules are read
+- [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended): why Google-Extended covers Gemini and not AI Overviews
+- [Search Console Help on the Search generative AI control](https://support.google.com/webmasters/answer/16908024): the setting that can keep a site out of AI Overviews and AI Mode
+- [Search Console API, searchanalytics.query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query): the query history and AI Overviews data a capture saves
+- [OpenAI's crawler page](https://developers.openai.com/api/docs/bots): what GPTBot, OAI-SearchBot and ChatGPT-User each do
+- [Anthropic's crawler help article](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler): what ClaudeBot, Claude-SearchBot and Claude-User each do
+- [Perplexity's crawler docs](https://docs.perplexity.ai/guides/bots): what PerplexityBot and Perplexity-User each do
+- [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): the dated Google-side changes that compare warns about
+- [Whitespark's Local Search Ranking Factors](https://whitespark.ca/local-search-ranking-factors/): an expert survey of what moves a local business in Google Maps
+- [A survey of generative engine optimization, arXiv 2607.14035](https://arxiv.org/html/2607.14035v1): why AI visibility is checked engine by engine, never as one score
+- [AWS WAF's CAPTCHA and Challenge actions](https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha-and-challenge-actions.html): the header that marks an AWS challenge page, so it counts as blocked and not as a page that was read
+- [Cloudflare's guide to detecting a challenge](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/): the `cf-mitigated` header, read the same way
+
 ## Versions
 
+- **1.8.1**: a page counts as fetched only when the site actually served it.
+  A page answered with a 403, a 429, a 5xx or a bot challenge used to count as
+  fetched, because only a fetch that failed outright was left out. On a site
+  whose firewall turned the crawler away, every page answered 403, the crawl
+  was graded "100%", and the summary listed every page as missing its title,
+  description and canonical: the refusal page read as the site. Those pages
+  now lower coverage, are listed under `failedUrls` with their status, and
+  stay out of every health figure. Also: an AWS WAF challenge (a 202 with
+  `x-amzn-waf-action: challenge`) and CAPTCHA (a 405) are classed `blocked`;
+  the 202 used to read as a healthy empty page.
+- **1.8.0**: the crawl lists pages on one subject that do not link to each
+  other. `summary.relatedNotLinked` groups up to 12 pages whose addresses share
+  a run of two or more words (`/pricing-guide`, `/tools/pricing-guide-checker`)
+  or one folder, and names each pair where neither page links the other. Before
+  this the only link check was the orphan check, which a page passes with one
+  inbound link, so a guide, its tool and its case study could each be linked
+  from somewhere and still not from each other. These are suggestions, not
+  findings: Google says to link related pages "in context" and asks for no
+  number and no link in both directions (read 2026-12-11), and the skill asks
+  the owner which pages really belong together. `null` on a sample. New item
+  50a in `references/checks.md`.
 - **1.7.0**: a fact-check of every claim in the plugin against Google, Bing,
   RFC 9309 and each AI company's own crawler pages, read 2026-12-10. The
   robots.txt parser now follows RFC 9309: a blank line no longer ends a group

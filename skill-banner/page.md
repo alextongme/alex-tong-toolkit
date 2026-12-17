@@ -44,3 +44,10 @@ I had this as a CLAUDE.md rule first: "print a banner when you run a skill." A r
 - No banner at all means the hooks haven't loaded yet. Hooks load when Claude Code starts, so quit it and start it again.
 
 One known quirk: if a typed command's own instructions make Claude call the `Skill` tool for the same skill, you'll see the banner twice.
+
+## References
+
+The idea is mine, from my own work at The New York Times. Skills often start on their own without you noticing, and seeing which one fired teaches you which skill to reach for next time. It started as a line in my CLAUDE.md and became a hook when the line did not fire every time. It is built from these docs:
+
+- [Claude Code's hooks guide](https://code.claude.com/docs/en/hooks-guide): why a hook runs every time and a CLAUDE.md line may not
+- [Claude Code's hooks reference](https://code.claude.com/docs/en/hooks): the `UserPromptSubmit` and `PreToolUse` events and the `systemMessage` field the banner prints through

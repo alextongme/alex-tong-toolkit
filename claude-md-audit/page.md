@@ -7,7 +7,9 @@ video_title: Your auto-generated CLAUDE.md is worse than no file at all
 
 ## What it does
 
-It reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each one out of 11, and names the exact lines to cut. It never rewrites your file. It tells you what's carrying its weight and what isn't, and you decide.
+It reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each `CLAUDE.md` out of 11 and each rules file on a shorter scale, and names the exact lines to cut. It never rewrites your file. It tells you what's carrying its weight and what isn't, and you decide.
+
+**Want a quick read first, with nothing to install?** Paste your file into the [free CLAUDE.md checker](https://alextong.me/claude-md/check). It runs this skill's checklist in your browser, without a model, and the file is never uploaded. Some checks need judgment, so the checker says which results it can't judge. The skill below reads every line with that judgment.
 
 Open Claude Code inside the repo you want to check, then type one of these:
 
@@ -50,7 +52,7 @@ None detected.
 #### Structure
 - [x] T1 Includes the "why": every rule has its because-clause
 - [x] T2 No hierarchy duplication: zero overlap with the user and workspace files
-- [x] T3 Right-sized: 16 lines, no @ imports
+- [x] T3 Right-sized: 15 lines, no @ imports
 
 #### Top 3 Recommendations
 ...
@@ -89,7 +91,7 @@ It reads. It doesn't write.
 - **Reads:** every `CLAUDE.md` and `.claude/rules/*.md` in the repo, plus the files above it that Claude Code also loads: your user file at `~/.claude/CLAUDE.md`, your user rules, any workspace `CLAUDE.md` in a parent folder, and a managed policy file if your company deployed one.
 - **Writes:** nothing. The skill removes `Edit`, `Write` and `Bash` from Claude's tools while it runs, through `disallowed-tools` in its frontmatter. If you ask Claude to make the cuts in your next message, that's a normal turn with your normal permissions.
 
-It improves how reliably Claude follows your conventions. The one controlled study on context files (ETH Zurich, 2026) found that instructions in them are followed well, while repository overviews don't help and cost about 20% more per task. This skill scores for the first kind of content and flags the second. It doesn't, by itself, make Claude better at your codebase.
+It improves how reliably Claude follows your conventions. A controlled study on context files (ETH Zurich, 2026) found that agents follow the instructions in them, that repository overviews don't help, and that context files raised cost by over 20%. This skill scores for the first kind of content and flags the second. It doesn't, by itself, make Claude better at your codebase.
 
 ## It's working if
 
@@ -102,3 +104,10 @@ It improves how reliably Claude follows your conventions. The one controlled stu
 - **It says "T2 skipped."** That's expected when it can't read your user or workspace `CLAUDE.md`. The hierarchy-duplication check needs them, and it drops that point rather than guessing.
 - **It scored my file lower than I expected.** It scores conservatively on purpose. A heading that says `## Systems` with no actual codename mappings earns nothing, because over-scoring rewards padding, and padding is what makes these files worse over time.
 - **A score you disagree with.** [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues) with the file and the finding, and I will look at it.
+
+## References
+
+It started at The New York Times, when I was asked to give a presentation on CLAUDE.md. I researched it with Claude across many sources, then kept only what I tested and what held up. The rubric, how it scores and what it refuses to do are my own, changed in every version since. These are the sources it was checked against:
+
+- [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988): the ETH Zurich study every rule was checked against in September 2026. Agents follow these files, and repository overviews do not help them
+- [Claude Code's memory docs](https://code.claude.com/docs/en/memory): the 200-line target, the order the files load in, and that they are joined, never overridden

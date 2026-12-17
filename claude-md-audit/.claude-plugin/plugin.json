@@ -1,6 +1,6 @@
 {
   "name": "claude-md-audit",
-  "description": "Scores every CLAUDE.md and .claude/rules file in a repo out of 11 and names the exact lines to cut. Read-only during the audit.",
+  "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Read-only during the audit.",
   "version": "1.0.4",
   "author": {
     "name": "Alex Tong",

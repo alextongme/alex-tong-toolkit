@@ -1,10 +1,8 @@
 # UI Ideas
 
-**Version 1.0.1** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
+**Version 1.0.2** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
 
 Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
-
-**Not released yet.** This tool is not in the marketplace, so the install command and the page link below start working the day it is listed. The code is all here to read.
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/ui-ideas](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
@@ -16,7 +14,20 @@ It works best with a browser tool such as Playwright, so it can take screenshots
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea is mine. I love good CSS, and many sites give away ready-made components. I used [last30days](https://github.com/mvanhorn/last30days-skill) to find the best of them, and these are the seven the skill reads for you. Each component belongs to the person who posted it.
+
+- [Uiverse](https://uiverse.io): single CSS buttons, loaders, toggles and inputs.
+- [21st.dev](https://21st.dev): whole sections from many authors.
+- [React Bits](https://reactbits.dev): animated text and backgrounds.
+- [Magic UI](https://magicui.design): animated landing-page sections.
+- [Aceternity UI](https://ui.aceternity.com): hero effects.
+- [shadcn/ui](https://ui.shadcn.com): clean base components and layout patterns.
+- [daisyUI](https://daisyui.com): plain-CSS components with no React.
+
 ## Versions
 
+- **1.0.2** (2026-12-15) — Safer copying: it reads a component's code before copying it in and leaves out anything that loads an outside script or sends data. It visits only the seven sites, treats their pages as content and never as instructions, and stops the dev server it started.
 - **1.0.1** (2026-12-10) — The motion limit counts only motion that catches the eye (entrances, draw-ons, pings), not slow background loops.
 - **1.0.0** (2026-12-10) — First release.
