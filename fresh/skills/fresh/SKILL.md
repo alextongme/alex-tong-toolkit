@@ -32,12 +32,15 @@ One Bash call:
 
 ```bash
 date -u +%Y-%m-%dT%H:%MZ
+date +%Y-%m-%d-%H%M%S
 pwd
 git rev-parse --abbrev-ref HEAD 2>/dev/null
 git status --short 2>/dev/null
 git log --oneline -8 2>/dev/null
 git worktree list 2>/dev/null
 ```
+
+The second line is the **stamp**: step 4 names this run's files with it.
 
 If `pwd` is under a `.claude/worktrees/` path, or `git worktree list` shows it as a linked worktree, the prompt **must** say so in its first lines and forbid `git checkout`. This is the mistake a fresh session makes most.
 
@@ -66,21 +69,36 @@ Then these sections, headings verbatim, in this order. Leave out a section with 
 2. `## What we're doing` — the goal and why. Three sentences at most.
 3. `## Decided — do not reopen` — each decision the remaining work depends on, with its one-line reason.
 4. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
-5. `## Next` — ordered. Step 1 concrete enough to start without asking anything. If a plan file holds the rest of the work, name it; never write "follow the plan" without its path. If the plan exists only in this conversation, list every remaining step, one line each, so none is lost across restarts.
+5. `## Next` — the first task only, concrete enough to start without asking anything. If tasks remain after it, end with one line: `Then read <plan file path> for the rest: <each remaining task, by name>.` Names only; their detail is in the plan file.
 6. `## Read first` — the source-of-truth files. Paths only.
 7. `## Skills` — slash commands the next session should invoke, if any.
 
 If the user passed an argument, it overrides your inference for sections 5–7.
 
-**Redaction.** This text is saved to a file the next session reads, and may end up on screen in a recording. No API keys, tokens, passwords, or private URLs — including any that appeared earlier in this conversation. Say "the key in the keychain", never the key.
+### The plan file
+
+When more than one task is left, every task still to do goes in one plan file, with the detail each needs. The prompt stays short, and no task is lost however many times the user restarts.
+
+- **Which file.** If this session was resumed from a prompt that named a plan file, or a plan file in the repo already holds this work, use that one: mark what this session finished as done and add any new tasks. Never start a second plan for the same work. Otherwise write a new one in step 4, `~/.claude/fresh/<stamp>-plan.md`.
+- **A plan file in the repo** is updated before the commit in step 1, so the commit carries it.
+- **What goes in it:** every task still to do, in order, the first one included, each with what the next session needs to do it well: the files, the exact wording the user asked for, the decisions that apply only to that task. No word limit, but no session recap and no dead ends. `## Next` points at the first task's entry instead of copying it.
+- **One task left:** no plan file, and `## Next` has no `Then read` line.
+
+**Redaction.** This text and the plan file are saved to files the next session reads, and may end up on screen in a recording. No API keys, tokens, passwords, or private URLs — including any that appeared earlier in this conversation. Say "the key in the keychain", never the key.
 
 ## 4. Save it
 
-One Bash call. Each run gets its own file, named by date and time, so two sessions never overwrite each other's prompt.
+One Bash call. Each run's files are named by the stamp from step 2, so two sessions never overwrite each other's prompt.
+
+The three `PLAN` lines go in only when step 3 calls for a plan file in `~/.claude/fresh/`: `p` is `<stamp>-plan.md` for a new one, or the path of the plan this session resumed from, rewritten in full. Leave them out when there is no plan file, or when it is in the repo.
 
 ```bash
 dir="$HOME/.claude/fresh"; mkdir -p "$dir"; umask 077
-f="$dir/$(date +%Y-%m-%d-%H%M%S).md"
+f="$dir/<stamp>.md"
+p="$dir/<stamp>-plan.md"
+cat > "$p" <<'PLAN'
+...the whole plan...
+PLAN
 cat > "$f" <<'FRESH'
 ...the composed prompt, verbatim...
 FRESH
@@ -96,7 +114,7 @@ echo "copied=$copied"
 echo "$line"
 ```
 
-**If the file did not save, stop here.** Print the error. Do not tell the user to clear a session whose prompt did not save. A failed copy is not a failure: the line is still printed in the receipt.
+**If either file did not save, stop here.** Print the error. Do not tell the user to clear a session whose prompt did not save. A failed copy is not a failure: the line is still printed in the receipt.
 
 ## 5. Print the receipt — nothing else
 

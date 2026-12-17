@@ -14,6 +14,7 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> reads pwd, branch, git status, last 8 commits, worktree list
   -> writes a resume prompt of 400 words at most, never printed
   -> saves it to ~/.claude/fresh/<date-time>.md
+  -> more than one task left: saves every task, with its detail, to a plan file
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
   -> copies that line to your clipboard
 /clear, then paste, then Enter
@@ -32,11 +33,15 @@ The same sections, in the same order, every time. A section with nothing in it i
 2. What we're doing
 3. Decided, do not reopen
 4. Corrected, rewritten as rules
-5. Next, in order: every step left, or the plan file that holds them
+5. Next: the first task only, then one line naming the rest and the plan file that holds them
 6. Files to read first
 7. Skills to invoke
 
 There is no list of what got done. Finished work only comes forward when the next step builds on it, so the next task starts small. Each thing is said once: when a file already holds a spec or a plan, the prompt names the file instead of copying it.
+
+### The plan file
+
+The word limit never squeezes out a task. When more than one is left, `/fresh` writes every task still to do into a plan file, each with the detail it needs: the files, the exact wording you asked for, the decisions that apply only to it. The prompt names only the first task, so the next session starts on one thing and reads the rest when it gets there. Your next `/fresh` updates that same plan, marking what got done and adding anything new, so one plan carries the work across every restart. If your repo already has a plan file for the work, it updates that one instead, before the commit.
 
 ## When to reach for it
 
@@ -59,7 +64,8 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 
 ## What it touches
 
-- **Writes** one file per run in `~/.claude/fresh/`, named by date and time, with `chmod 600`. Each run gets its own name, so two sessions never overwrite each other's prompt.
+- **Writes** one prompt per run in `~/.claude/fresh/`, named by date and time, with `chmod 600`. Each run gets its own name, so two sessions never overwrite each other's prompt. When more than one task is left, it also writes a plan file there, `<date-time>-plan.md`, or rewrites the plan the session was resumed from.
+- **Edits** a plan file in your repo, only when one already holds the work, to mark what got done.
 - **Copies** the one continue line to your clipboard, replacing what was there, with whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have. If none is there, the line is only printed.
 - **Reads** your conversation and the git state of the folder you're in.
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
@@ -72,13 +78,14 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 - The session's work is committed before the prompt is written: `git log` shows the commit, and the prompt names it under Where you are.
 - The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds 400 words at most, in the sections above.
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
+- With more than one task left, `## Next` holds one task and a line naming the rest, and the plan file it points to lists every one of them.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 
 ## If something goes wrong
 
 - **Pasted, and the context looks wrong.** Tell Claude what to fix. The prompt is the file the line names, if you want to read it.
 - **Changed your mind before `/clear`.** Do nothing. Nothing reads the file but you.
-- **You lost the line.** The newest file in `~/.claude/fresh/` is the prompt. Tell Claude to read it.
+- **You lost the line.** The newest file in `~/.claude/fresh/` without `-plan` in its name is the prompt. Tell Claude to read it.
 - **A secret ended up in the prompt.** Rotate it. The file is `chmod 600` and never left your machine, but treat it as exposed.
 
 ## References
