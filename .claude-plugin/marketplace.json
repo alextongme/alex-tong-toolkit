@@ -36,6 +36,20 @@
       ]
     },
     {
+      "name": "context-diet",
+      "source": "./context-diet",
+      "description": "Measures what a new Claude Code session loads before you type anything, ranks it by token cost next to how often you used each item, and turns the big unused ones into a cut list you choose from. It never changes your setup; it hands you each command to run.",
+      "version": "1.0.0",
+      "category": "audits",
+      "keywords": [
+        "context",
+        "tokens",
+        "startup",
+        "mcp",
+        "audit"
+      ]
+    },
+    {
       "name": "done",
       "source": "./done",
       "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
