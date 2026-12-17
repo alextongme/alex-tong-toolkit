@@ -10,6 +10,13 @@ Measures what a new Claude Code session loads before you type anything, ranks it
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
+## Credits
+
+The idea and the method are Alex's own. One rule came from elsewhere.
+
+- [claude-context-optimizer](https://github.com/egorfedorov/claude-context-optimizer) by Egor Fedorov: refuses to call an MCP server unused without enough history, which is where the evidence floor came from.
+- [Claude Code docs, plugin usage](https://code.claude.com/docs/en/plugins/measure.md): the 14 days and 10 sessions bar.
+
 ## Versions
 
 - **1.0.0** — First release.
