@@ -27,6 +27,7 @@ Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit
 | Tool | Type | What it does |
 |---|---|---|
 | [`cz`](https://alextong.me/toolkit/cz?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./cz)) | script | One command to pick a project folder and start Claude Code there: `cz` and a few letters of the folder name opens a picker of the matching folders, and Enter starts Claude in the one you pick. Built on [zoxide](https://github.com/ajeetdsouza/zoxide). |
+| [`shell-shortcuts`](https://alextong.me/toolkit/shell-shortcuts?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./shell-shortcuts)) | script | Short commands for the terminal you run Claude Code in: `c` starts Claude (`c -w name` in a new git worktree), `wt` jumps between worktrees, `ports` and `killports` find and free busy ports, `caf` keeps the Mac awake, plus `clr`, `sz`, `cheatsheet` and a double Ctrl+C that clears the screen. Turn off any you don't want. |
 | [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
 | [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
 | [`leftovers`](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./leftovers)) | skill | Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, forgotten stashes, a rebase never finished, and worktrees that are gone or already merged. `done` checks one session; this checks every repo. Reads git state only; changes nothing. |
@@ -43,11 +44,13 @@ Inside Claude Code, add the marketplace once, then install each tool you want by
 /plugin install claude-md-audit@alex-tong-toolkit
 ```
 
-Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `context-diet`, `ui-ideas`, `cz`, `done`, `fresh`, `leftovers`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
+Adding the marketplace installs nothing on its own. Swap in `seo-audit`, `context-diet`, `ui-ideas`, `cz`, `shell-shortcuts`, `done`, `fresh`, `leftovers`, `skill-banner`, `statusline` or `what` for the tool you want, and update any of them with `claude plugin update <tool>@alex-tong-toolkit` in a terminal (or from `/plugin` inside Claude Code), then restart Claude Code.
 
 The status line installs like the rest, plus one command: a plugin can't set your status line, so after installing, type `/statusline:setup` once. It shows the one change it makes to `~/.claude/settings.json` and waits for your yes. Details: [`statusline/INSTALL.md`](./statusline/INSTALL.md).
 
 `cz` also needs [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf) and one line you add to your shell config, since a plugin can't edit it: [`cz/INSTALL.md`](./cz/INSTALL.md).
+
+`shell-shortcuts` needs the same kind of line in your shell config, and fzf for `wt`: [`shell-shortcuts/INSTALL.md`](./shell-shortcuts/INSTALL.md).
 
 ## How it works
 
@@ -75,7 +78,7 @@ Every tool here is read-only on purpose. `claude-md-audit` scores your file and 
 lines to cut, and it never rewrites the file. `skill-banner` only prints, `what` only reads the conversation, and `leftovers` only reads git state. There are four narrow exceptions. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes one file per run under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
 `/statusline:setup` sets one key in your `settings.json` after you say yes. `cz` keeps a copy of its
-script the same way and only runs when you type it. Otherwise the rule holds: these tools tell
+script the same way and only runs when you type it. `shell-shortcuts` keeps a copy the same way, and its `killports` stops processes: only the ones on the port you name, or, with no port, the ones it lists after you say yes. Otherwise the rule holds: these tools tell
 you what is wrong. They do not decide which of those findings actually matter for your situation,
 they do not do the work, and they cannot come back in thirty days to tell you what moved.
 

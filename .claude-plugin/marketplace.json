@@ -132,6 +132,20 @@
       ]
     },
     {
+      "name": "shell-shortcuts",
+      "source": "./shell-shortcuts",
+      "description": "Short commands for the terminal you run Claude Code in: c starts Claude (c -w name in a new git worktree), wt jumps between worktrees, ports and killports find and free busy ports, caf keeps the Mac awake, plus clr, sz, cheatsheet and a double Ctrl+C that clears the screen. Turn off any you do not want. Add one line to your shell config after installing.",
+      "version": "1.0.0",
+      "category": "session-tools",
+      "keywords": [
+        "shell",
+        "zsh",
+        "aliases",
+        "worktree",
+        "ports"
+      ]
+    },
+    {
       "name": "what",
       "source": "./what",
       "description": "Says in a sentence what a long conversation is for, then where it is in its plan: what is done, what is in progress, what is next, and what is waiting on you. Reads the conversation only; changes nothing.",
