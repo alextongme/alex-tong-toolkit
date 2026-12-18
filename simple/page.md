@@ -7,7 +7,7 @@ kind: style
 
 It changes how Claude Code writes its replies, in every session where you switch it on:
 
-- **Short.** A simple question gets one to three sentences. More than one point becomes a list.
+- **Short.** It asks Claude for one to three sentences on a simple question, and a list once there's more than one point. In a small test, its answers came out about half as long as Explanatory's.
 - **Plain words.** It writes for someone new to the topic: acronyms spelled out the first time, jargon swapped for a plain word or defined in one clause, one name for each thing.
 - **An analogy for each hard idea.** One line that maps the new idea to something you already know. Say "no analogies" and they stop.
 - **A short Insight block about your own code.** Around a code change, at most two points about why this code works the way it does, not general trivia.
@@ -44,7 +44,7 @@ Restart Claude Code after either one.
 
 ## It's working if
 
-- You ask "what is a cache?" and get one or two sentences plus a one-line analogy.
+- You ask "what is a cache?" and get a short answer in plain words, with any acronym spelled out. It won't always fit in one or two sentences. Asked three beginner questions, it wrote about half the words Explanatory did.
 - You ask for a code change and see a `★ Insight` block with no more than two points.
 - You say "simpler" and that one answer has no technical terms and three sentences at most. The answer after it is back to normal.
 - Nothing changed means the style isn't on yet. Check that `/config` shows it under Output style, then restart Claude Code.
