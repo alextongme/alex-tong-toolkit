@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.1** · two Claude Code skills · no account required · MIT
+**Version 1.8.2** · two skills for Claude Code, Codex and the ChatGPT desktop app · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -42,13 +42,26 @@ separately. To update, run `claude plugin update seo-audit@alex-tong-toolkit` in
 a terminal and restart Claude Code, or update it from `/plugin` inside Claude
 Code.
 
+In Codex or the ChatGPT desktop app, run these in a terminal:
+
+```
+codex plugin marketplace add alextongme/alex-tong-toolkit
+codex plugin add seo-audit@alex-tong-toolkit
+```
+
+To update there, run `codex plugin marketplace upgrade alex-tong-toolkit`, then
+the add command again. Codex's sandbox turns network access off by default and
+asks before a command writes outside your project, so expect it to ask when the
+audit crawls your site.
+
 Requires Node 18 or newer, already present if you run any modern JS tooling. The
 script has zero dependencies and never touches your lockfile.
 
 ## Use it
 
 Open Claude Code anywhere — in your site's repo if it has one, or in any folder
-if it does not — then:
+if it does not — then run one of these. In Codex, type `$` in place of `/`
+(`$seo-audit quick`); in the ChatGPT desktop app, type `@` and pick it.
 
 | Command | What you get |
 |---|---|
@@ -218,6 +231,13 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 
 ## Versions
 
+- **1.8.2** (2026-12-18): both skills say where the plugin's files are when
+  `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex: the folder that holds
+  `skills/`, `scripts/` and `references/`, two folders up from each skill's
+  folder. The audit's mode and URL are described as the text typed after the
+  skill name, which Codex does not fill in for `$ARGUMENTS`, and commands named
+  to the user use `$` in Codex in place of `/`. The script, the checks and
+  the report are unchanged, and nothing changes in Claude Code.
 - **1.8.1**: a page counts as fetched only when the site actually served it.
   A page answered with a 403, a 429, a 5xx or a bot challenge used to count as
   fetched, because only a fetch that failed outright was left out. On a site
