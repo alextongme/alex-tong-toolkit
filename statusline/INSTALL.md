@@ -1,5 +1,7 @@
 # Status Line  —  v1.3.0
 
+Claude Code only: Codex has no custom status line.
+
 Replaces the default Claude Code status line with a compact two-line readout:
 
 ```

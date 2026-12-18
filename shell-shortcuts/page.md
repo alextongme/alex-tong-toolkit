@@ -22,6 +22,8 @@ cheatsheet        print the shortcuts that are on
 Ctrl+C Ctrl+C     clear the screen (zsh)
 ```
 
+It is for Claude Code only, because `c` and `cz` start the `claude` command.
+
 Everything after `c` goes to `claude` as it is, so `c --resume` and `c "fix the nav bar"` work too.
 
 `cz` turns two steps into one. Instead of typing a long `cd` path and then `claude`, you type a few letters of the folder name, pick the folder from a short list, and press Enter. Finding the folder is done by [zoxide](https://github.com/ajeetdsouza/zoxide), which remembers every folder you visit and ranks them by how often and how recently you go there. The list always opens, even with one match, so you see where Claude is about to start. Words before the first option are the folder search; everything from the first option on goes to `claude`, and `--` marks the start of a first prompt:

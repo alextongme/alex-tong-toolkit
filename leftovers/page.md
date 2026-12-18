@@ -25,6 +25,8 @@ It also names the clutter: worktrees whose work is already merged, and worktrees
 Want me to open 1 (my-app, fix-nav) and show what's in it? (recommended)
 ```
 
+In Claude Code, type `/leftovers`. In Codex, type `$leftovers`. In the ChatGPT desktop app, type `@` and pick it.
+
 ## When to reach for it
 
 When you run several Claude Code or Codex sessions at once, or close them quickly. Each session can leave a worktree, a branch or a stash behind, and the next session does not know about it. `/done` checks the session you are in before you close it. This checks all of them, whichever session left the work.

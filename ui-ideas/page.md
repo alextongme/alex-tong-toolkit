@@ -30,6 +30,8 @@ Pick a number and it builds that one change on a branch, restyled to your colors
 
 Add a page or a component after the command to scan only that: `/ui-ideas the pricing page`.
 
+In Codex, type `$ui-ideas`. In the ChatGPT desktop app, type `@` and pick it.
+
 ## When to reach for it
 
 - The site works but looks plain, and you do not know where to start.

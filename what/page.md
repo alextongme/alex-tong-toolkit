@@ -28,6 +28,8 @@ It answers two questions in a long conversation: what is this for, and where are
 - Commit it to a branch?
 ```
 
+In Codex, type `$what`. In the ChatGPT desktop app, type `@` and pick it.
+
 ## When to reach for it
 
 - Deep into a long session, when the plan has scrolled out of sight.

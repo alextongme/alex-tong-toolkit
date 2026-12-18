@@ -11,12 +11,14 @@ It reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each 
 
 **Want a quick read first, with nothing to install?** Paste your file into the [free CLAUDE.md checker](https://alextong.me/claude-md/check). It runs this skill's checklist in your browser, without a model, and the file is never uploaded. Some checks need judgment, so the checker says which results it can't judge. The skill below reads every line with that judgment.
 
-Open Claude Code inside the repo you want to check, then type one of these:
+Open Claude Code or Codex inside the repo you want to check, then type one of these:
 
 - **`/claude-md-audit`** finds every in-scope file and scores each one. It ends with a summary if there's more than one file.
 - **`/claude-md-audit CLAUDE.md`** scores one file. Pass any path.
 - **`/claude-md-audit hierarchy`** skips the scorecards and looks at your whole stack instead: managed, user, workspace, repo, rules and local. It finds rules duplicated across levels, contradictions between levels, and topics no file covers.
-- **`/agents-md-audit`** scores your `AGENTS.md` files instead, the ones Codex reads. In Codex, type `$agents-md-audit`. More on it below.
+- **`/agents-md-audit`** scores your `AGENTS.md` files instead, the ones Codex reads. More on it below.
+
+In Codex, type `$` in place of `/`. In the ChatGPT desktop app, type `@` and pick it.
 
 Plain language works too. "Audit my CLAUDE.md" or "why is Claude ignoring my instructions?" triggers it.
 

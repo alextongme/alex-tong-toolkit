@@ -36,6 +36,8 @@ Want me to commit and push both? (recommended)
 
 Say yes and it does that fix, following the repo's own rules, then checks again. Say no and nothing changes.
 
+In Claude Code, type `/done`. In Codex, type `$done`. In the ChatGPT desktop app, type `@` and pick it.
+
 ## When to reach for it
 
 - At the end of any session where Claude changed files, before you close the window.
