@@ -57,6 +57,8 @@ Each line under a `REPO` starts with a kind:
 
 **Not checked:** `UNCHECKED` is a repo whose own git config names a command for git to run on its files (a filter driver). The sweep does not run `git status` there, because that would run the command. Say so in one line; the user can check that repo themselves if they trust it.
 
+**Not read:** an `UNREAD` line after the summary counts older Codex sessions whose files are compressed while `zstd` is not installed, so the folders they ran in were not checked. Say so in one line, as a note, with the fix: install `zstd` (on a Mac, `brew install zstd`) and run this again.
+
 ## 3. Answer
 
 The verdict is the first line:

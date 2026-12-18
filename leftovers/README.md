@@ -20,6 +20,6 @@ The idea came out of research for /done, not from me. /done checks only the sess
 
 ## Versions
 
-- **0.2.0** (2026-12-18) — Also finds the folders past Codex sessions ran in: from each session file in `~/.codex/sessions/` it reads one field, the folder in the first line, and nothing else. Codex compresses older session files, and those are read only when `zstd` is installed. The plugin copies Codex manages are skipped like Claude Code's, and the skill says where its script is when `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex.
+- **0.2.0** (2026-12-18) — Also finds the folders past Codex sessions ran in: from each session file in `~/.codex/sessions/` it reads one field, the folder in the first line, and nothing else. Codex compresses older session files, and those are read only when `zstd` is installed; without it, the summary says how many were not read. The plugin copies Codex manages are skipped like Claude Code's, and the skill says where its script is when `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex.
 - **0.1.1** (2026-12-13) — A repo's own git config can no longer make the sweep run a command. `core.fsmonitor` is off for every git call, status never writes the index or enters submodules, and a repo whose own config sets a filter driver is listed as not checked instead of being run through `git status`. 0.1.0 ran both kinds of command.
 - **0.1.0** (2026-12-13) — First draft, unlisted.

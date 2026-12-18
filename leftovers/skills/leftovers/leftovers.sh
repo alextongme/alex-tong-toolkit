@@ -62,7 +62,7 @@ skipped() {
 # reading only the start keeps this to seconds on a large history. A Codex
 # session file records it in its first line, which is all that is read.
 # Codex compresses older session files with zstd; those are read only when
-# zstd is installed.
+# zstd is installed, and unread_sessions counts them when it is not.
 history_folders() {
   local projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
   local sessions="${CODEX_HOME:-$HOME/.codex}/sessions"
@@ -75,6 +75,11 @@ history_folders() {
           *.jsonl.zst) command -v zstd >/dev/null && zstd -dcq "$f" | head -n 1 ;;
         esac | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
   } | sed 's/^"cwd":"//; s/"$//' | sort -u
+}
+
+unread_sessions() {
+  command -v zstd >/dev/null 2>&1 && { echo 0; return; }
+  find "${CODEX_HOME:-$HOME/.codex}/sessions" -maxdepth 4 -name 'rollout-*.jsonl.zst' 2>/dev/null | wc -l | tr -d ' '
 }
 
 # The shared .git folder of the repo a folder is in, which is the same for
@@ -97,11 +102,12 @@ if [ $# -gt 0 ] && [ ! -d "$1" ]; then
   echo "leftovers: no such folder: $1" >&2
   exit 2
 fi
-gone=0
+gone=0 unread=0
 if [ $# -gt 0 ]; then
   repos=$({ repo_of "$1"; repos_under "$1"; } | sort -u)
 else
   folders=$({ history_folders; pwd; } | sort -u)
+  unread=$(unread_sessions)
   gone=$(printf '%s\n' "$folders" | while IFS= read -r f; do
     [ -n "$f" ] && ! skipped "$f" && [ ! -d "$f" ] && echo x; done | wc -l | tr -d ' ')
   found=$(printf '%s\n' "$folders" | while IFS= read -r f; do
@@ -231,3 +237,6 @@ $repos
 EOF
 
 echo "SUMMARY $(count "$nrepos" repo), $(count "$nworktrees" worktree) checked; $nwith with something left; $(count "$gone" "past session folder") no longer exist"
+if [ "$unread" -gt 0 ]; then
+  echo "UNREAD $(count "$unread" "older Codex session") not read: they are compressed and zstd is not installed"
+fi
