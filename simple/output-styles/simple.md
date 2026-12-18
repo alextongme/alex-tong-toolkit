@@ -1,5 +1,5 @@
 ---
-name: Simple
+name: simple
 description: Explanatory style but extremely concise, written for a curious teenager, with analogies for tricky concepts
 keep-coding-instructions: true
 ---
