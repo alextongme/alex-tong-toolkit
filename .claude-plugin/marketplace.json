@@ -92,19 +92,6 @@
       ]
     },
     {
-      "name": "skill-banner",
-      "source": "./skill-banner",
-      "description": "Prints a RUNNING SKILL banner with the skill's name the moment a skill starts, whether you typed the command or Claude picked the skill on its own. Two hooks, one script, writes nothing.",
-      "version": "1.0.1",
-      "category": "session-tools",
-      "keywords": [
-        "skill",
-        "banner",
-        "hook",
-        "visibility"
-      ]
-    },
-    {
       "name": "statusline",
       "source": "./statusline",
       "description": "A two-line status line for Claude Code: model, effort, folder and branch on top; context left, session cost and elapsed time below. The context number turns amber, then red, before Claude starts forgetting. Run /statusline:setup once after installing.",
