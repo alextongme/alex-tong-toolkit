@@ -4,7 +4,7 @@ description: >
   Alex Tong's CLAUDE.md audit — review and score CLAUDE.md and .claude/rules/ files. Use when asked to
   review, check, improve, rate, or audit Claude instruction files in any repo,
   or when someone asks "is my CLAUDE.md good?" or "why is Claude ignoring my
-  instructions?". Do NOT use for: writing new CLAUDE.md files from scratch,
+  instructions?". Do NOT use for: AGENTS.md files (use agents-md-audit), writing new CLAUDE.md files from scratch,
   generating code documentation, reviewing non-Claude config files, or general
   repository audits unrelated to Claude context quality.
 model: inherit

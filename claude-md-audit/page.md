@@ -16,6 +16,7 @@ Open Claude Code inside the repo you want to check, then type one of these:
 - **`/claude-md-audit`** finds every in-scope file and scores each one. It ends with a summary if there's more than one file.
 - **`/claude-md-audit CLAUDE.md`** scores one file. Pass any path.
 - **`/claude-md-audit hierarchy`** skips the scorecards and looks at your whole stack instead: managed, user, workspace, repo, rules and local. It finds rules duplicated across levels, contradictions between levels, and topics no file covers.
+- **`/agents-md-audit`** scores your `AGENTS.md` files instead, the ones Codex reads. In Codex, type `$agents-md-audit`. More on it below.
 
 Plain language works too. "Audit my CLAUDE.md" or "why is Claude ignoring my instructions?" triggers it.
 
@@ -27,6 +28,7 @@ Run it on Opus or better. The rubric is a judgment call at every line, and a sma
 - You generated the file with `/init` and never really edited it.
 - The file has grown past a couple hundred lines and you're not sure what's still earning its place.
 - You have instruction files at several levels, like your user file, a workspace file and the repo's own, and you want to know where they repeat or contradict each other. That's the `hierarchy` mode.
+- You use Codex too, and want the same check on your `AGENTS.md`. That is `agents-md-audit`.
 
 If you don't have a CLAUDE.md yet, there's nothing to score. Write a short one first, then audit it after a few real sessions.
 
@@ -84,12 +86,24 @@ Most files land between 3 and 7 on a first run, and the fastest jump is almost a
 3. Add the highest-value missing signal, in your own words. One line is usually enough.
 4. Run it again after a real session or two, not right away. The test of a CLAUDE.md is whether Claude's behavior changed.
 
+## The AGENTS.md audit
+
+Codex reads `AGENTS.md`, not `CLAUDE.md`, so the plugin carries a second skill for it. `agents-md-audit` scores every `AGENTS.md` and `AGENTS.override.md` in the repo with the same rubric and the same report. It reads that rubric from `claude-md-audit`, so the two never drift apart, and changes only what is different about how Codex loads these files:
+
+- **Size is counted in bytes, added up.** Codex joins one file per folder, from the root of the repo down to the folder you start it in, and stops adding files once the total reaches a cap: 32 KiB by default, or `project_doc_max_bytes` in your `config.toml`. The Novel fires when a chain of files reaches the cap, because the deepest and most specific guidance is the part that gets lost.
+- **No imports.** Codex has no `@path` imports and no folder of rule files, so each file is counted on its own text.
+- **An override hides its neighbor.** When `AGENTS.override.md` sits beside an `AGENTS.md`, Codex reads only the override. The audit still scores both and says which one Codex skips.
+- **The Settings Leak means `config.toml`.** Sandbox, approval or MCP server settings pasted into the file as text.
+- **`hierarchy` works too.** It reads your global file in `~/.codex/` and one file per folder from the root down, and shows the running byte total against the cap.
+
 ## What it touches
 
 It reads. It doesn't write.
 
 - **Reads:** every `CLAUDE.md` and `.claude/rules/*.md` in the repo, plus the files above it that Claude Code also loads: your user file at `~/.claude/CLAUDE.md`, your user rules, any workspace `CLAUDE.md` in a parent folder, and a managed policy file if your company deployed one.
-- **Writes:** nothing. The skill removes `Edit`, `Write` and `Bash` from Claude's tools while it runs, through `disallowed-tools` in its frontmatter. If you ask Claude to make the cuts in your next message, that's a normal turn with your normal permissions.
+- **Reads, for `agents-md-audit`:** every `AGENTS.md` and `AGENTS.override.md` in the repo, your global file in `~/.codex/`, any `AGENTS.md` in a parent folder, and three settings from Codex's `config.toml`: `project_doc_max_bytes`, `project_doc_fallback_filenames` and `project_root_markers`. It finds those by searching for their names and never opens the whole `config.toml`, which can hold tokens.
+- **Writes:** nothing. The skill removes `Edit`, `Write` and `Bash` from Claude's tools while it runs, through `disallowed-tools` in its frontmatter. If you ask Claude to make the cuts in your next message, that's a normal turn with your normal permissions. Codex does not read that part of a skill, so in Codex the skill tells the model in plain words to change nothing, and Codex's own sandbox and approval prompts still apply.
+- **Network:** none.
 
 It improves how reliably Claude follows your conventions. A controlled study on context files (ETH Zurich, 2026) found that agents follow the instructions in them, that repository overviews don't help, and that context files raised cost by over 20%. This skill scores for the first kind of content and flags the second. It doesn't, by itself, make Claude better at your codebase.
 
@@ -98,11 +112,13 @@ It improves how reliably Claude follows your conventions. A controlled study on 
 - Every finding points at a line number or a quote from your file. A finding that doesn't is worth pushing back on.
 - The score goes up mostly because you deleted lines, not because you added them.
 - The rule Claude kept ignoring gets followed in the next real session or two after you make the cuts.
+- For `AGENTS.md`, every size finding names the byte total and the cap it was measured against.
 
 ## If something looks off
 
 - **It says "T2 skipped."** That's expected when it can't read your user or workspace `CLAUDE.md`. The hierarchy-duplication check needs them, and it drops that point rather than guessing.
 - **It scored my file lower than I expected.** It scores conservatively on purpose. A heading that says `## Systems` with no actual codename mappings earns nothing, because over-scoring rewards padding, and padding is what makes these files worse over time.
+- **A byte count starts with `~`.** In Claude Code the skill runs without a shell, so it estimates bytes from the text. Run it in Codex, or run `wc -c` on the files, for the exact number.
 - **A score you disagree with.** [Open an issue](https://github.com/alextongme/alex-tong-toolkit/issues) with the file and the finding, and I will look at it.
 
 ## References
@@ -111,3 +127,4 @@ It started at The New York Times, when I was asked to give a presentation on CLA
 
 - [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988): the ETH Zurich study every rule was checked against in September 2026. Agents follow these files, and repository overviews do not help them
 - [Claude Code's memory docs](https://code.claude.com/docs/en/memory): the 200-line target, the order the files load in, and that they are joined, never overridden
+- [OpenAI's AGENTS.md docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md): how Codex finds, joins and caps `AGENTS.md` files, which `agents-md-audit` scores against
