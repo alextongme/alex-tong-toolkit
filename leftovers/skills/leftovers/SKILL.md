@@ -34,7 +34,7 @@ If the user named a folder ("check my projects folder"), pass it: the script the
 bash "${CLAUDE_PLUGIN_ROOT}/skills/leftovers/leftovers.sh" "<folder>"
 ```
 
-It takes up to half a minute on a computer with many repos. Where it looks: the folder each past Claude Code or Codex session started in (read from the first lines of the saved sessions, nothing else from them), the repos inside those folders, and the repos next to each repo found. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code and Codex manage.
+It takes up to half a minute on a computer with many repos. Where it looks: the folder each past Claude Code or Codex session started in (read from the first lines of Claude Code's saved sessions, and from the folder column of Codex's session index, nothing else from them), the repos inside those folders, and the repos next to each repo found. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code and Codex manage.
 
 ## 2. Sort what it printed
 
@@ -57,7 +57,7 @@ Each line under a `REPO` starts with a kind:
 
 **Not checked:** `UNCHECKED` is a repo whose own git config names a command for git to run on its files (a filter driver). The sweep does not run `git status` there, because that would run the command. Say so in one line; the user can check that repo themselves if they trust it.
 
-**Not read:** an `UNREAD` line after the summary counts older Codex sessions whose files are compressed while `zstd` is not installed, so the folders they ran in were not checked. Say so in one line, as a note, with the fix: install `zstd` (on a Mac, `brew install zstd`) and run this again.
+**Not read:** an `UNREAD` line after the summary counts older Codex sessions that could not be read: Codex's session index could not be opened (it needs `sqlite3`), their files are compressed, and `zstd` is not installed. The folders they ran in were not checked. Say so in one line, as a note, with the fix: install `zstd` (on a Mac, `brew install zstd`) and run this again.
 
 ## 3. Answer
 
