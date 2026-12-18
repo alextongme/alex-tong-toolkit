@@ -160,6 +160,20 @@
       ]
     },
     {
+      "name": "simple",
+      "source": "./simple",
+      "description": "An output style that keeps Claude Code's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say \"simpler\" or \"go deeper\" to change the depth of one answer. Writes nothing.",
+      "version": "1.0.0",
+      "category": "session-tools",
+      "keywords": [
+        "output-style",
+        "concise",
+        "explanatory",
+        "learning",
+        "beginner"
+      ]
+    },
+    {
       "name": "ui-ideas",
       "source": "./ui-ideas",
       "description": "Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick.",
