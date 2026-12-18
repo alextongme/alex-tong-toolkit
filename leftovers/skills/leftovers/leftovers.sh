@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # leftovers: list work left behind in any git repo on this computer, whichever
-# Claude Code session left it.
+# Claude Code or Codex session left it.
 # From Alex Tong's Toolkit by Alex Tong. Updates at github.com/alextongme/alex-tong-toolkit
 #
-#   leftovers.sh            the repos Claude Code sessions have run in, from its session history
+#   leftovers.sh            the repos Claude Code and Codex sessions have run in, from their session history
 #   leftovers.sh <folder>   the repos inside <folder> instead, up to three levels down
 #
 # Read-only. It runs git commands that only read, and prints what it finds.
@@ -46,25 +46,35 @@ runs_commands() {
 mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }
 
 # Folders that are never scanned: temp and scratch folders, the trash, the
-# Library, photos, and the plugin copies Claude Code manages itself.
+# Library, photos, and the plugin copies Claude Code and Codex manage themselves.
 skipped() {
   case "$1" in
     /tmp | /tmp/* | /private/tmp | /private/tmp/* | /var/folders/* | /private/var/folders/*) return 0 ;;
     "$HOME"/.Trash* | "$HOME"/Library* | "$HOME"/Pictures* | "$HOME"/Photos*) return 0 ;;
     "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/*) return 0 ;;
+    "${CODEX_HOME:-$HOME/.codex}"/plugins/* | "${CODEX_HOME:-$HOME/.codex}"/.tmp/*) return 0 ;;
   esac
   return 1
 }
 
-# The folder each past session started in, one per line. A session's
+# The folder each past session started in, one per line. A Claude Code
 # transcript records its folder on every line; the first one is enough, and
-# reading only the start keeps this to seconds on a large history.
+# reading only the start keeps this to seconds on a large history. A Codex
+# session file records it in its first line, which is all that is read.
+# Codex compresses older session files with zstd; those are read only when
+# zstd is installed.
 history_folders() {
   local projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
-  [ -d "$projects" ] || return 0
-  find "$projects" -maxdepth 2 -name '*.jsonl' -print0 2>/dev/null |
-    xargs -0 -n 100 sh -c 'for f; do head -n 50 "$f" | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null |
-    sed 's/^"cwd":"//; s/"$//' | sort -u
+  local sessions="${CODEX_HOME:-$HOME/.codex}/sessions"
+  {
+    [ -d "$projects" ] && find "$projects" -maxdepth 2 -name '*.jsonl' -print0 2>/dev/null |
+      xargs -0 -n 100 sh -c 'for f; do head -n 50 "$f" | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
+    [ -d "$sessions" ] && find "$sessions" -maxdepth 4 -name 'rollout-*.jsonl*' -print0 2>/dev/null |
+      xargs -0 -n 100 sh -c 'for f; do case "$f" in
+          *.jsonl) head -n 1 "$f" ;;
+          *.jsonl.zst) command -v zstd >/dev/null && zstd -dcq "$f" | head -n 1 ;;
+        esac | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
+  } | sed 's/^"cwd":"//; s/"$//' | sort -u
 }
 
 # The shared .git folder of the repo a folder is in, which is the same for
