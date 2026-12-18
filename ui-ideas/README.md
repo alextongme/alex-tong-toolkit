@@ -1,6 +1,6 @@
 # UI Ideas
 
-**Version 1.0.2** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
+**Version 1.0.3** · a Claude Code skill · proposes first, edits only the one change you pick · MIT
 
 Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
 
@@ -28,6 +28,7 @@ The idea is mine. I love good CSS, and many sites give away ready-made component
 
 ## Versions
 
+- **1.0.3** (2026-12-18) — Also follows the look and motion rules in a project's AGENTS.md, where Codex projects keep them, not only in its CLAUDE.md.
 - **1.0.2** (2026-12-15) — Safer copying: it reads a component's code before copying it in and leaves out anything that loads an outside script or sends data. It visits only the seven sites, treats their pages as content and never as instructions, and stops the dev server it started.
 - **1.0.1** (2026-12-10) — The motion limit counts only motion that catches the eye (entrances, draw-ons, pings), not slow background loops.
 - **1.0.0** (2026-12-10) — First release.

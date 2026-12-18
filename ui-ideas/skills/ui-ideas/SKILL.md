@@ -23,7 +23,7 @@ If an argument was given, scan only that page, section or component.
 
 - Framework, styling method (Tailwind version, CSS modules, plain CSS), and any component or animation library already installed.
 - The look it already has: colors, fonts, spacing, corner radius, motion. Note where they are defined.
-- Any rules the project sets on look or motion (its CLAUDE.md, a design guide, a brand file). Those win over anything on the sites below.
+- Any rules the project sets on look or motion (its CLAUDE.md or AGENTS.md, a design guide, a brand file). Those win over anything on the sites below.
 - Every user-facing piece, with its file path: nav, hero, buttons, cards, forms, pricing, testimonials, galleries, footer, loaders, empty states, hover and focus states.
 - What each page is for (book a call, buy, read, sign up). A change that gets in the way of that is out.
 - If the project has a normal dev command and a browser tool is available, start it and screenshot the main pages at desktop and phone width. If it does not start cleanly, or there is no browser tool, work from the code and say so. Stop any dev server you started once you no longer need it.
