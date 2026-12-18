@@ -1,6 +1,6 @@
 # CLAUDE.md Audit
 
-**Version 1.1.0** · two skills for Claude Code, Codex and the ChatGPT desktop app · read-only · MIT
+**Version 1.1.0** · two skills for Claude Code and Codex · read-only · MIT
 
 Reads every `CLAUDE.md` and `.claude/rules/*.md` file in a repo, scores each `CLAUDE.md` out of 11 and each rules file on a shorter scale, and names the exact lines to cut. It never rewrites your file.
 

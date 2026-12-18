@@ -1,6 +1,6 @@
 # Alex Tong's Toolkit
 
-Claude Code skills and tools I built and use. Most come from my YouTube videos. This is where they live. Seven of them also run in Codex and the ChatGPT desktop app.
+Claude Code skills and tools I built and use. Most come from my YouTube videos. This is where they live. Seven of them also run in Codex.
 
 [![Your auto-generated CLAUDE.md is worse than no file at all](https://img.youtube.com/vi/YD4PVx3ygDQ/maxresdefault.jpg)](https://youtu.be/YD4PVx3ygDQ)
 

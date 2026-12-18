@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.2** · two skills for Claude Code, Codex and the ChatGPT desktop app · no account required · MIT
+**Version 1.8.2** · two skills for Claude Code and Codex · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real

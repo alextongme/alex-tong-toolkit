@@ -1,6 +1,6 @@
 # What
 
-**Version 0.2.0** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads the conversation, changes nothing · MIT
+**Version 0.2.0** · a skill for Claude Code and Codex · reads the conversation, changes nothing · MIT
 
 Says in a sentence what a long conversation is for, then where it is in its plan: what is done, what is in progress, what is next, and what is waiting on you. Type `/what` in any session, or ask "what are we doing?" or "where are we?". It prints inside the session you ask in, so it works the same in split panes, tabs or separate windows.
 
