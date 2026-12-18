@@ -25,6 +25,8 @@ Pass an argument to steer the next session: `/fresh finish the tests then merge`
 
 If another command or skill is also named `fresh`, type the full name, `/fresh:fresh`.
 
+In Codex, type its full name, `$fresh:fresh`, with the same optional text after it. In the ChatGPT desktop app, type `@` and pick it. Codex never starts it on its own, because it commits your work. It saves to the same folder, `~/.claude/fresh/`, and `/clear` starts the new chat there too. Codex keeps `.git` and every folder outside your project read-only unless you approve, so it asks before the commit and before the save. Turn down the commit and your files stay uncommitted, and the prompt names them. The clipboard copy does not work inside Codex's sandbox, so copy the line from the receipt.
+
 ### What the prompt contains
 
 The same sections, in the same order, every time. A section with nothing in it is left out.

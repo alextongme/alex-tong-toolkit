@@ -71,9 +71,9 @@ Then these sections, headings verbatim, in this order. Leave out a section with 
 4. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
 5. `## Next` — the first task only, concrete enough to start without asking anything. If tasks remain after it, end with one line: `Then read <plan file path> for the rest: <each remaining task, by name>.` Names only; their detail is in the plan file.
 6. `## Read first` — the source-of-truth files. Paths only.
-7. `## Skills` — slash commands the next session should invoke, if any.
+7. `## Skills` — skills or commands the next session should invoke, if any, written the way this tool starts them (`/name` in Claude Code, `$name` in Codex).
 
-If the user passed an argument, it overrides your inference for sections 5–7.
+If the user passed an argument (the text typed after the skill name), it overrides your inference for sections 5–7.
 
 ### The plan file
 
@@ -88,7 +88,7 @@ When more than one task is left, every task still to do goes in one plan file, w
 
 ## 4. Save it
 
-One Bash call. Each run's files are named by the stamp from step 2, so two sessions never overwrite each other's prompt.
+One Bash call. Each run's files are named by the stamp from step 2, so two sessions never overwrite each other's prompt. The folder is `~/.claude/fresh/` in every tool, Codex included; never save to `~/.codex/` or anywhere else.
 
 The three `PLAN` lines go in only when step 3 calls for a plan file in `~/.claude/fresh/`: `p` is `<stamp>-plan.md` for a new one, or the path of the plan this session resumed from, rewritten in full. Leave them out when there is no plan file, or when it is in the repo.
 
