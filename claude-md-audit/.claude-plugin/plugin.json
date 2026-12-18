@@ -1,12 +1,12 @@
 {
   "name": "claude-md-audit",
-  "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Read-only during the audit.",
-  "version": "1.0.4",
+  "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Its second skill, agents-md-audit, does the same for the AGENTS.md files Codex reads, and both are read-only during the audit.",
+  "version": "1.1.0",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"
   },
   "homepage": "https://github.com/alextongme/alex-tong-toolkit",
   "license": "MIT",
-  "keywords": ["claude-md", "context", "audit", "rules"]
+  "keywords": ["claude-md", "agents-md", "context", "audit", "rules"]
 }

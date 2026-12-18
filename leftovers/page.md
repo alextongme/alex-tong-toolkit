@@ -5,7 +5,7 @@ kind: skill
 
 ## What it does
 
-It answers one question: is there work anywhere on this computer that exists only here, or that was left half done? It checks every repo Claude Code has worked in, and every worktree of each one, for five kinds of work that can be lost:
+It answers one question: is there work anywhere on this computer that exists only here, or that was left half done? It checks every repo Claude Code or Codex has worked in, and every worktree of each one, for five kinds of work that can be lost:
 
 - files changed and never committed
 - commits that no remote has
@@ -27,14 +27,15 @@ Want me to open 1 (my-app, fix-nav) and show what's in it? (recommended)
 
 ## When to reach for it
 
-When you run several Claude Code sessions at once, or close them quickly. Each session can leave a worktree, a branch or a stash behind, and the next session does not know about it. `/done` checks the session you are in before you close it. This checks all of them, whichever session left the work.
+When you run several Claude Code or Codex sessions at once, or close them quickly. Each session can leave a worktree, a branch or a stash behind, and the next session does not know about it. `/done` checks the session you are in before you close it. This checks all of them, whichever session left the work.
 
 Also before you wipe, replace or hand back a computer.
 
 ## What it touches
 
 - **Reads** the folder each past Claude Code session started in, from the first lines of the sessions saved in `~/.claude/projects/`. Nothing else from your conversations.
-- **Reads** git state in the repos it finds there, in the repos inside those folders, and in the repos next to each one: status, branches, stashes and worktrees. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code manages.
+- **Reads** the folder each past Codex session started in, from the first line of each session file in `~/.codex/sessions/`. It reads only that one field, and nothing else from your conversations. Codex compresses older session files, and the sweep reads those only if `zstd` is installed. If it is not, the summary says how many it could not read.
+- **Reads** git state in the repos it finds there, in the repos inside those folders, and in the repos next to each one: status, branches, stashes and worktrees. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code and Codex manage.
 - **Writes** nothing, and never runs `git fetch`.
 - **Runs** no command a repo's own git config names. A repo's config can tell git to run a program on every status (`core.fsmonitor`) or on its files (a filter driver), and a folder unpacked from an archive can carry that config. The sweep switches the first off for every git call, and does not run `git status` at all in a repo whose own config sets a filter. It lists that repo as not checked.
 - **Shows** file names and line counts, never what changed inside a file, unless you ask for one.

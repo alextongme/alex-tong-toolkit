@@ -1,12 +1,12 @@
 # Fresh
 
-**Version 2.3.0** · a Claude Code skill · commits your work, writes a prompt and a plan file · MIT
+**Version 2.4.0** · a skill for Claude Code, Codex and the ChatGPT desktop app · commits your work, writes a prompt and a plan file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/fresh](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
-**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install fresh@alex-tong-toolkit`. Update with `claude plugin update fresh@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install fresh@alex-tong-toolkit`. Update with `claude plugin update fresh@alex-tong-toolkit` in a terminal, or from `/plugin`. In Codex or the ChatGPT desktop app, run `codex plugin marketplace add alextongme/alex-tong-toolkit` in a terminal, then `codex plugin add fresh@alex-tong-toolkit`, and start it with its full name, `$fresh:fresh` (in the desktop app, type `@` and pick it). Update there with `codex plugin marketplace upgrade alex-tong-toolkit`, then the add command again. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
@@ -20,6 +20,7 @@ The idea is mine, from my own work at The New York Times. Before every /clear I 
 
 ## Versions
 
+- **2.4.0** (2026-12-18) — For Codex: it never starts on its own there either. A new `skills/fresh/agents/openai.yaml` keeps it out of the list Codex's model picks from, the way `disable-model-invocation` does in Claude Code, so it runs only when you type its full name, `$fresh:fresh` (a bare `$fresh` is not found once the model's list leaves it out). It saves to the same folder in Codex, `~/.claude/fresh/`, never `~/.codex/`; Codex asks you to approve that save and the commit, and its sandbox blocks the clipboard copy, so the line is only printed there. The prompt's Skills section names each skill the way the next session starts it, `/name` in Claude Code or `$name` in Codex. Nothing changes in Claude Code.
 - **2.3.0** (2026-12-17) — No task gets squeezed out by the word limit. When more than one task is left, every one goes in a plan file with the detail it needs, and the prompt's `## Next` holds only the first task plus one line naming the rest and pointing at the plan. The next `/fresh` updates that same plan, marking finished tasks done and adding new ones, so one plan carries the work across any number of restarts. A plan file already in the repo is updated in place, before the commit.
 - **2.2.0** (2026-12-16) — Shorter prompts: 400 words at most, down from 600. Each thing is said once: the prompt never copies what a file it points to already says, and never repeats one section in another, which was most of the extra length in real prompts. Over the limit, it cuts repeats first and keeps short warnings (a stale build, a port that is not yours) until last. A section with nothing in it is left out instead of saying "none". `## Next` names the plan file when one holds the rest of the work; when the plan lives only in the conversation, it lists every step left, so a long plan survives several restarts.
 - **2.1.2** (2026-12-10) — The continue line goes on your clipboard as well as in the receipt, so after `/clear` you only paste. It uses whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have; with none, the line is only printed. Only the one line is copied, never the prompt.

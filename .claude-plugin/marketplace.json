@@ -11,11 +11,12 @@
     {
       "name": "claude-md-audit",
       "source": "./claude-md-audit",
-      "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Read-only during the audit.",
-      "version": "1.0.4",
+      "description": "Scores every CLAUDE.md in a repo out of 11 and every .claude/rules file on a shorter scale, then names the exact lines to cut. Its second skill, agents-md-audit, does the same for the AGENTS.md files Codex reads, and both are read-only during the audit.",
+      "version": "1.1.0",
       "category": "audits",
       "keywords": [
         "claude-md",
+        "agents-md",
         "context",
         "audit",
         "rules"
@@ -25,7 +26,7 @@
       "name": "seo-audit",
       "source": "./seo-audit",
       "description": "Audits a site's search and AI-assistant visibility with no credentials on the first turn, freezes a dated baseline you can diff later, and reports which AI crawlers can actually read the site.",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "category": "audits",
       "keywords": [
         "seo",
@@ -53,7 +54,7 @@
       "name": "done",
       "source": "./done",
       "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "category": "session-tools",
       "keywords": [
         "session",
@@ -67,7 +68,7 @@
       "name": "leftovers",
       "source": "./leftovers",
       "description": "Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase never finished, and worktrees that are gone or already merged. Reads git state only; changes nothing.",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "category": "session-tools",
       "keywords": [
         "git",
@@ -81,7 +82,7 @@
       "name": "fresh",
       "source": "./fresh",
       "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it and copies it to your clipboard; you type /clear and paste that line. Never pushes.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "session-tools",
       "keywords": [
         "fresh",
@@ -151,7 +152,7 @@
       "name": "ui-ideas",
       "source": "./ui-ideas",
       "description": "Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "design",
       "keywords": [
         "ui",

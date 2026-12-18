@@ -16,6 +16,8 @@ disallowed-tools: ["Edit", "MultiEdit", "NotebookEdit"]
 
 > From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
+> **Finding this plugin's files.** The commands and file paths below start with `${CLAUDE_PLUGIN_ROOT}`, which Claude Code sets to this plugin's folder. If it is empty (Codex, ChatGPT), the plugin folder is the one that holds `skills/`, `scripts/` and `references/`. This file is `skills/seo-audit/SKILL.md` inside it, so the plugin folder is two folders up from the folder this `SKILL.md` is in. Use that folder's full path wherever `${CLAUDE_PLUGIN_ROOT}` appears: the script is `<plugin folder>/scripts/seo.mjs` and the references are in `<plugin folder>/references/`. Run every command from the user's working folder as usual, never from the plugin folder.
+
 You audit a site's search and AI visibility, freeze a dated baseline, and report
 what is wrong in priority order. You do not fix anything, you do not write page
 content, and you never promise a ranking position.
@@ -75,7 +77,12 @@ clicks (roughly ±2.8√N when they are equal): a move inside it is
 *no measurable change yet*, whatever colour the delta is printed in. Report all
 three in the same words.
 
-`$ARGUMENTS` carries the mode. Empty means full.
+`$ARGUMENTS` (the text the user typed after the skill name) carries the mode.
+Empty means full.
+
+This file writes commands the way Claude Code takes them. In Codex they start
+with `$` in place of `/` (`$seo-audit quick`, `$seo-setup`), so whenever you
+name a command to the user, write it the way their tool takes it.
 
 ## Step 1 — find the site before asking for it
 
@@ -88,7 +95,8 @@ this crawl does not; most AI fetchers do not either.
 
 In order, stopping at the first that answers:
 
-1. `$ARGUMENTS`, if it contains a URL.
+1. `$ARGUMENTS` (the text the user typed after the skill name), if it
+   contains a URL.
 2. `seo.config.json` in the working directory or above it.
 3. If the working directory happens to be the site's own project, the files
    that already name the URL — `package.json` `homepage`,

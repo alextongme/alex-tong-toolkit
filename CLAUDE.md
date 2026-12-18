@@ -22,6 +22,7 @@ This repo is **public**. Anything that reaches git history is effectively perman
 ## What this repo is
 
 - **The source of truth, and a plugin marketplace.** (Decided 2026-09-15; it was a mirror of `skool-artifacts` before that.) Every skill, script, and `VERSION` is edited here. `.claude-plugin/marketplace.json` at the root lists each plugin; each plugin folder carries `.claude-plugin/plugin.json`. Users install with `/plugin marketplace add alextongme/alex-tong-toolkit` and get updates with `claude plugin update <plugin>@alex-tong-toolkit` (a terminal command; there is no in-session `/plugin update`). `~/Documents/webdev/alex-tong/skool-artifacts` is retired for skills; do not sync from it.
+- **Two plugin lists, one marketplace name** (2026-12-18, the `codex-compat` work). Claude Code reads `.claude-plugin/marketplace.json`: every plugin. Codex and the ChatGPT desktop app read `.agents/plugins/marketplace.json` in its place when it exists, so it names only the plugins that work there, and a Codex user is never offered a Claude-only tool. Both point at the same folders and share the name `alex-tong-toolkit`. Codex users install with `codex plugin marketplace add alextongme/alex-tong-toolkit`, then `codex plugin add <plugin>@alex-tong-toolkit`, and start a skill with `$<skill>` (`@` in the ChatGPT desktop app). An installed plugin stays on its cached version until `codex plugin add` runs again (tested 2026-12-18). ChatGPT on the web and phones takes plugins only from OpenAI's public directory: not this repo, and Alex's call.
 - **Alex decides when a package is listed** (since 2026-12-10, when no more videos were planned: *"there are no more videos coming for the meantime"*; `seo-audit` was listed that day without one). Listing means a marketplace entry plus a root README row. *(Was: only video-shipped packages are installable, listed the day the video went live.)* Until then it lives on a branch here, unmerged — or, when Alex says so, on `main` unlisted (`what` until 2026-12-12; `session-topics` sat there with its installer locked behind `--preview` until it was removed the same day). Releasing it means deleting any lock and listing it.
 - **This repo owns the install commands, the changelog and Q&A** (since 2026-12-09, when Alex retired The AI Kitchen: *"just route people to my toolkit on github"*, *"no need to gate it anymore"*). The root README and each package's README or INSTALL.md carry the install and update commands; each package's Versions list is its changelog; questions and bugs go in GitHub Issues. Do not add a separate changelog file, discussions, or issue templates. `alextong.me/kitchen` is now a 307 to this repo, so old links in video descriptions land here. *(Superseded: from 2026-09-22 to 2026-12-09 the Kitchen's Classroom held the install commands and no README or `page.md` could carry them.)*
 - **alextong.me renders each listed package's `page.md` as its page** at `alextong.me/toolkit/<package>` (2026-09-22). The site fetches `.claude-plugin/marketplace.json` and each `page.md` from `main` on GitHub and refreshes within an hour, so a merge here updates the site with no site commit. **Listing a package in the marketplace publishes its page.** The site's loader is `src/lib/toolkit.ts` in the `alextong.me` repo.
@@ -30,6 +31,7 @@ This repo is **public**. Anything that reaches git history is effectively perman
 
 ```
 .claude-plugin/marketplace.json   the marketplace: one entry per plugin, with its version
+.agents/plugins/marketplace.json  the Codex plugin list: only the plugins that work in Codex, no versions (Codex reads plugin.json)
 <package>/                 one folder per published video
   .claude-plugin/plugin.json  plugin manifest; version must match VERSION and the marketplace entry
   page.md                  the package's page on alextong.me/toolkit/<package>; the full explanation lives here, see "page.md contract" below
@@ -67,7 +69,8 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
    - the package's `page.md`, and each listed skill's `page.md`: this is its page on alextong.me;
    - the case study on alextong.me, if one covers the package: `src/app/(day)/work/<slug>/` in the `alextong.me` repo, committed in that repo.
    *Why:* `done` 1.0.2 changed what `/done` prints and shipped with the old example on its `page.md`.
-3. Commit on a branch in a worktree under `.claude/worktrees/`, merge to `main`, remove the worktree.
+3. **Run it in both tools when it is on the Codex list** (`.agents/plugins/marketplace.json`). The Claude Code run is as before. For Codex: point Codex's `alex-tong-toolkit` marketplace at the worktree (`codex plugin marketplace remove alex-tong-toolkit`, then `codex plugin marketplace add <worktree path>`), run `codex plugin add <plugin>@alex-tong-toolkit` so the new version is installed, then `codex exec --ephemeral -s workspace-write '$<skill> ...'` from a scratch git folder (`--ephemeral` keeps the test out of Codex's history). Point it back at `alextongme/alex-tong-toolkit` after the merge. A new plugin goes on the Codex list only after that run passes.
+4. Commit on a branch in a worktree under `.claude/worktrees/`, merge to `main`, remove the worktree.
 
 ## Adding the next video's package
 
@@ -89,10 +92,10 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
   - One `SKILL.md` serves both tools. A second skill only when the subject itself differs (a `CLAUDE.md` audit vs an `AGENTS.md` audit).
   - Never depend on `${CLAUDE_PLUGIN_ROOT}` alone: Codex leaves it empty inside a skill (tested 2026-12-18). Say where the files are relative to the `SKILL.md` too.
   - Wherever the skill names `CLAUDE.md` as a project's rules file, name `AGENTS.md` beside it.
-  - Add it to the Codex plugin list (`.agents/plugins/marketplace.json`, once the `codex-compat` branch creates it), so Codex users are only offered tools that work there.
+  - Add it to the Codex plugin list (`.agents/plugins/marketplace.json`), so Codex users are only offered tools that work there.
   - One real run in Codex before it ships, beside the Claude Code run. README and `page.md` say which tools it works in.
 - **The hard rules bind both versions.** Rule 4 still limits writes to `~/.claude/` and the working folder, so a Codex version does not write to `~/.codex/` without Alex's exception.
-- **Existing packages** are being ported by the `codex-compat` work, not by this rule.
+- **Existing packages** were ported by the `codex-compat` work (2026-12-18), not by this rule. On the Codex list: `claude-md-audit` (with `agents-md-audit`), `seo-audit`, `done`, `leftovers`, `fresh`, `what`, `ui-ideas`. Claude Code only: `context-diet` (built on `/context` and `claude` commands), `statusline` (Codex has no custom status line), `simple` (Codex has no output styles), `shell-shortcuts` (wraps the `claude` command).
 
 ## 🚦 HARD RULE — every skill is a gated framework, never an all-in-one
 
@@ -146,4 +149,7 @@ A plugin's own `settings.json` supports only `agent` and `subagentStatusLine`, s
 
 - Skills use `model: inherit`. A pinned model silently switches the user's session model for the turn, and a plan that lacks the pinned model falls back anyway. If a skill genuinely needs a stronger model, say so in its `README.md` instead of pinning.
 - Read-only skills declare `disallowed-tools` for `Edit`, `Write`, `MultiEdit`, `NotebookEdit`, and `Bash`. `allowed-tools` only pre-approves tools; it never restricts them, so never describe a skill as read-only on the strength of `allowed-tools` alone.
+- **A skill on the Codex list that runs or reads a bundled file** carries this note right under the attribution line, worded for where its files really are, and keeps every `${CLAUDE_PLUGIN_ROOT}` command as it is: *"**Finding this plugin's files.** The commands below use `${CLAUDE_PLUGIN_ROOT}`, which Claude Code sets to this plugin's folder. If it is empty (Codex, ChatGPT), use [the folder, named relative to this `SKILL.md`] instead."* `leftovers`, `seo-audit` and `agents-md-audit` show the three layouts.
+- **`$ARGUMENTS` is plain text in Codex** (no substitution is documented). Where a skill's logic relies on it, say it in words too: "the text the user typed after the skill name".
+- **A skill that must never start by itself** (`disable-model-invocation: true`, as `fresh` has) also gets `skills/<skill>/agents/openai.yaml` with `policy.allow_implicit_invocation: false`, the Codex equivalent. Check with `codex debug prompt-input "hi"` that the model's skill list no longer offers it.
 - Attribution inside a skill points at this repo on GitHub (`From **Alex Tong's Toolkit** by Alex Tong — updates and new skills at github.com/alextongme/alex-tong-toolkit`), never at `alextong.me/toolkit` or the newsletter. The repo is where a user of an installed skill goes for updates and questions. (It pointed at The AI Kitchen until 2026-12-09.)

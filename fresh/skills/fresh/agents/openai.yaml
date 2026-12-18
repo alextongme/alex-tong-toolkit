@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fresh"
+  short_description: "Commit the work, save a resume prompt, start clean"
+
+policy:
+  allow_implicit_invocation: false

@@ -14,6 +14,8 @@ disallowed-tools: ["Edit", "Write", "MultiEdit", "NotebookEdit"]
 
 > From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
+> **Finding this plugin's files.** The commands below use `${CLAUDE_PLUGIN_ROOT}`, which Claude Code sets to this plugin's folder. If it is empty (Codex, ChatGPT), `leftovers.sh` is in the same folder as this `SKILL.md`: use its full path in place of `${CLAUDE_PLUGIN_ROOT}/skills/leftovers/leftovers.sh`, and run it from the user's folder as usual.
+
 Answer one question: **is there work anywhere on this computer that exists only here, or that was left half done?** It covers every repo, whichever session or person left the work. `/done` answers the same question for the current session only. Assume the user may be new to git.
 
 This skill changes nothing. It never commits, pushes, stashes, fetches, prunes, removes or checks anything out. Fixing an item happens later, in that folder, and only if the user decides to.
@@ -32,7 +34,7 @@ If the user named a folder ("check my projects folder"), pass it: the script the
 bash "${CLAUDE_PLUGIN_ROOT}/skills/leftovers/leftovers.sh" "<folder>"
 ```
 
-It takes up to half a minute on a computer with many repos. Where it looks: the folder each past Claude Code session started in (read from the first lines of the saved sessions, nothing else from them), the repos inside those folders, and the repos next to each repo found. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code manages.
+It takes up to half a minute on a computer with many repos. Where it looks: the folder each past Claude Code or Codex session started in (read from the first lines of the saved sessions, nothing else from them), the repos inside those folders, and the repos next to each repo found. It skips temp folders, the trash, `~/Library`, `~/Pictures` and the plugin copies Claude Code and Codex manage.
 
 ## 2. Sort what it printed
 
@@ -54,6 +56,8 @@ Each line under a `REPO` starts with a kind:
 **By design:** `NO-REMOTE-REPO` is a repo with no remote at all, so everything in it lives only here. Mention it once, as a note, not as a problem.
 
 **Not checked:** `UNCHECKED` is a repo whose own git config names a command for git to run on its files (a filter driver). The sweep does not run `git status` there, because that would run the command. Say so in one line; the user can check that repo themselves if they trust it.
+
+**Not read:** an `UNREAD` line after the summary counts older Codex sessions whose files are compressed while `zstd` is not installed, so the folders they ran in were not checked. Say so in one line, as a note, with the fix: install `zstd` (on a Mac, `brew install zstd`) and run this again.
 
 ## 3. Answer
 
@@ -105,7 +109,7 @@ git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/de
 
 Never open an `UNCHECKED` repo this way: its status and diff run its filter command.
 
-Then recommend one next step in plain words: commit and push it, merge it, finish or abort the rebase, or, for work the user says is dead, delete it after a last look. Say how, and that it happens in that folder: the user runs it, or opens Claude Code there and asks. Never do it from this skill.
+Then recommend one next step in plain words: commit and push it, merge it, finish or abort the rebase, or, for work the user says is dead, delete it after a last look. Say how, and that it happens in that folder: the user runs it, or opens a new session there and asks. Never do it from this skill.
 
 ## Rules
 

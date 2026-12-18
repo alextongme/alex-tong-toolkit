@@ -16,9 +16,15 @@ disallowed-tools: ["Edit", "MultiEdit", "NotebookEdit"]
 
 > From **Alex Tong's Toolkit** by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) — updates and new skills at [github.com/alextongme/alex-tong-toolkit](https://github.com/alextongme/alex-tong-toolkit)
 
+> **Finding this plugin's files.** The commands and file paths below start with `${CLAUDE_PLUGIN_ROOT}`, which Claude Code sets to this plugin's folder. If it is empty (Codex, ChatGPT), the plugin folder is the one that holds `skills/`, `scripts/` and `references/`. This file is `skills/seo-setup/SKILL.md` inside it, so the plugin folder is two folders up from the folder this `SKILL.md` is in. Use that folder's full path wherever `${CLAUDE_PLUGIN_ROOT}` appears: the script is `<plugin folder>/scripts/seo.mjs` and the references are in `<plugin folder>/references/`. Run every command from the user's working folder as usual, never from the plugin folder.
+
 You connect optional data sources and prove they work. Nothing here is required:
 `/seo-audit` produces a real report with zero credentials, and this skill only
 adds what public HTML cannot show.
+
+This file writes commands the way Claude Code takes them. In Codex they start
+with `$` in place of `/` (`$seo-audit`, `$seo-setup`), so whenever you name a
+command to the user, write it the way their tool takes it.
 
 ## This is not step one
 

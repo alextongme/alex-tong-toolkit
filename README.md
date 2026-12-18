@@ -1,6 +1,6 @@
 # Alex Tong's Toolkit
 
-Claude Code skills and tools I built and use. Most come from my YouTube videos. This is where they live.
+Claude Code skills and tools I built and use. Most come from my YouTube videos. This is where they live. Seven of them also run in Codex and the ChatGPT desktop app.
 
 [![Your auto-generated CLAUDE.md is worse than no file at all](https://img.youtube.com/vi/YD4PVx3ygDQ/maxresdefault.jpg)](https://youtu.be/YD4PVx3ygDQ)
 
@@ -8,33 +8,37 @@ Claude Code skills and tools I built and use. Most come from my YouTube videos. 
 
 Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) with what it does, what it touches on your machine, and how to tell it's working. Each folder here holds the code, a short readme and a `VERSION`, so you can read every line before you install anything.
 
+**Works in:** "Codex" means the Codex CLI, the Codex IDE extension and the ChatGPT desktop app. It does not mean ChatGPT on the web or on a phone: those only take plugins from OpenAI's own directory, and these are not in it.
+
 ### Audits
 
-| Tool | Type | What it does |
-|---|---|---|
-| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
-| [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
-| [`context-diet`](https://alextong.me/toolkit/context-diet?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./context-diet)) | skill | Measures what a new Claude Code session loads before you type anything, ranks it by token cost next to how often you used each item, and turns the big unused ones into a cut list you choose from. It hands you each command; you run it. |
+| Tool | Type | Works in | What it does |
+|---|---|---|---|
+| [`claude-md-audit`](https://alextong.me/toolkit/claude-md-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./claude-md-audit)) | skill | Claude Code, Codex | Scores every `CLAUDE.md` in a repo out of 11 and every `.claude/rules` file on a shorter scale, then names the exact lines to cut. Its second skill, `agents-md-audit`, does the same for the `AGENTS.md` files Codex reads. Read-only during the audit. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`seo-audit`](https://alextong.me/toolkit/seo-audit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./seo-audit)) | skill | Claude Code, Codex | Audits what search engines and AI assistants can read on your site, with no account or API key on the first run, and saves a dated baseline you can compare against later. Works on Squarespace, Wix, Shopify, WordPress or your own build. |
+| [`context-diet`](https://alextong.me/toolkit/context-diet?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./context-diet)) | skill | Claude Code | Measures what a new Claude Code session loads before you type anything, ranks it by token cost next to how often you used each item, and turns the big unused ones into a cut list you choose from. It hands you each command; you run it. |
 
 ### Design
 
-| Tool | Type | What it does |
-|---|---|---|
-| [`ui-ideas`](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./ui-ideas)) | skill | Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick one. |
+| Tool | Type | Works in | What it does |
+|---|---|---|---|
+| [`ui-ideas`](https://alextong.me/toolkit/ui-ideas?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./ui-ideas)) | skill | Claude Code, Codex | Scans your web project and seven free UI component sites, then proposes which components to replace, add, edit or leave alone, each with a link, the effort and the risk to how the site works. Builds nothing until you pick one. |
 
 ### Session tools
 
-| Tool | Type | What it does |
-|---|---|---|
-| [`shell-shortcuts`](https://alextong.me/toolkit/shell-shortcuts?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./shell-shortcuts)) | script | Short commands for the terminal you run Claude Code in: `c` starts Claude (`c -w name` in a new git worktree), `cz` picks a project folder and starts Claude there (built on [zoxide](https://github.com/ajeetdsouza/zoxide)), `ports` and `killports` find and free busy ports, `caf` keeps the Mac awake, plus `clr`, `sz`, `cheatsheet` and a double Ctrl+C that clears the screen. Turn off any you don't want. |
-| [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
-| [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
-| [`leftovers`](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./leftovers)) | skill | Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, forgotten stashes, a rebase never finished, and worktrees that are gone or already merged. `done` checks one session; this checks every repo. Reads git state only; changes nothing. |
-| [`simple`](https://alextong.me/toolkit/simple?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./simple)) | style | An output style that keeps Claude's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say "simpler" or "go deeper" to change the depth of one answer. |
-| [`statusline`](https://alextong.me/toolkit/statusline?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./statusline)) | script | A two-line status line: model, effort, folder and branch on top; context left, session cost and elapsed time below. Turns red before Claude starts forgetting. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
-| [`what`](https://alextong.me/toolkit/what?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./what)) | skill | Type `/what` deep into a long session: it says in a sentence what the conversation is for, then where it is in the plan, with what is done, in progress, next, and waiting on you. Reads the conversation only; changes nothing. |
+| Tool | Type | Works in | What it does |
+|---|---|---|---|
+| [`shell-shortcuts`](https://alextong.me/toolkit/shell-shortcuts?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./shell-shortcuts)) | script | Claude Code | Short commands for the terminal you run Claude Code in: `c` starts Claude (`c -w name` in a new git worktree), `cz` picks a project folder and starts Claude there (built on [zoxide](https://github.com/ajeetdsouza/zoxide)), `ports` and `killports` find and free busy ports, `caf` keeps the Mac awake, plus `clr`, `sz`, `cheatsheet` and a double Ctrl+C that clears the screen. Turn off any you don't want. |
+| [`done`](https://alextong.me/toolkit/done?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./done)) | skill | Claude Code, Codex | Answers "can I close this conversation?" Checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Changes nothing until you say yes to the one fix it offers. |
+| [`fresh`](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./fresh)) | skill | Claude Code, Codex | The restart for when context is running low, polluted, or the session went sideways. First it finishes the step it is on and commits the session's work, never pushing. Then it saves a short resume prompt that carries only what the next step needs and prints one line to continue from it. You type `/clear` and paste that line. |
+| [`leftovers`](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./leftovers)) | skill | Claude Code, Codex | Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, forgotten stashes, a rebase never finished, and worktrees that are gone or already merged. `done` checks one session; this checks every repo. Reads git state only; changes nothing. |
+| [`simple`](https://alextong.me/toolkit/simple?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./simple)) | style | Claude Code | An output style that keeps Claude's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say "simpler" or "go deeper" to change the depth of one answer. |
+| [`statusline`](https://alextong.me/toolkit/statusline?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./statusline)) | script | Claude Code | A two-line status line: model, effort, folder and branch on top; context left, session cost and elapsed time below. Turns red before Claude starts forgetting. From [Your auto-generated CLAUDE.md is worse than no file at all](https://youtu.be/YD4PVx3ygDQ). |
+| [`what`](https://alextong.me/toolkit/what?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) ([code](./what)) | skill | Claude Code, Codex | Type `/what` deep into a long session: it says in a sentence what the conversation is for, then where it is in the plan, with what is done, in progress, next, and waiting on you. Reads the conversation only; changes nothing. |
 
 ## Install
+
+### In Claude Code
 
 Inside Claude Code, add the marketplace once, then install each tool you want by name:
 
@@ -51,9 +55,28 @@ The status line installs like the rest, plus one command: a plugin can't set you
 
 `simple` is a style, so installing it changes nothing until you pick it: choose it in `/config` under Output style for the project you're in, or add `"outputStyle": "simple:simple"` to `~/.claude/settings.json` for every project, then restart Claude Code. Or type `/output-style simple:simple` to switch right away (plain `simple` isn't found).
 
+### In Codex or the ChatGPT desktop app
+
+In a terminal, add the marketplace once, then install each tool you want by name:
+
+```
+codex plugin marketplace add alextongme/alex-tong-toolkit
+codex plugin add claude-md-audit@alex-tong-toolkit
+```
+
+Swap in `seo-audit`, `done`, `fresh`, `leftovers`, `what` or `ui-ideas`. Codex is only offered these seven. In the ChatGPT desktop app the marketplace then shows up as a source in the Plugins Directory, where you can install them too.
+
+Start a tool by name: in Codex type `$` and the skill's name (`$claude-md-audit`, `$agents-md-audit`, `$seo-audit`, `$done`), and in the ChatGPT desktop app type `@` and pick it. `fresh` is the exception: it commits your work, so Codex never starts it on its own and leaves it out of the model's list. Type its full name, `$fresh:fresh`. On a machine with many skills installed, Codex shortens or drops skill descriptions, so starting a tool by name is the dependable way.
+
+To update, run `codex plugin marketplace upgrade alex-tong-toolkit`, then the `codex plugin add` line again: an installed plugin stays on its old version until you do.
+
+Codex's sandbox asks before a tool writes outside your project or changes `.git`, so `fresh` asks you to approve its commit and its save to `~/.claude/fresh/`. It also turns network access off by default, which `seo-audit` needs to crawl your site. The audits are read-only in Claude Code because their tool list says so. Codex does not read that list, so there they are read-only because they are told to be.
+
+`context-diet`, `statusline`, `simple` and `shell-shortcuts` are Claude Code only. They are built on parts of Claude Code that Codex does not have: `/context` and the `claude` command, a custom status line, and output styles.
+
 ## How it works
 
-This repo is a Claude Code plugin marketplace. [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists the tools, and each folder is its own plugin with its own version. That is why you install one tool at a time and never get the rest, and why an update reaches you only when that tool's version number changes. It is public, so every push and pull request runs [`scripts/scan-safety.js`](./scripts/scan-safety.js), which blocks API keys, credential files and personal paths before they land.
+This repo is a plugin marketplace for both tools. [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists every tool for Claude Code, [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) lists the seven that work in Codex, and each folder is its own plugin with its own version. That is why you install one tool at a time and never get the rest, and why an update reaches you only when that tool's version number changes. It is public, so every push and pull request runs [`scripts/scan-safety.js`](./scripts/scan-safety.js), which blocks API keys, credential files and personal paths before they land.
 
 ## Updates, changelog, questions
 
@@ -67,7 +90,7 @@ If one of these saved you time, a star tells me which ones to make more of.
 node --test tests/*.test.js
 ```
 
-No dependencies; CI runs them on Node 22. The tests check that every version number agrees, that each page follows the page contract, that the audit rubric's numbers agree with each other, that the safety scanner blocks what it says it blocks, and the pure helpers in `seo-audit`. They run on every push.
+No dependencies; CI runs them on Node 22. The tests check that every version number agrees, that the Codex list names only real plugins, that each page follows the page contract, that the audit rubric's numbers agree with each other, that the safety scanner blocks what it says it blocks, and the pure helpers in `seo-audit`. They run on every push.
 
 What they can't check is the model's judgment. `node scripts/run-audit-fixtures.js` runs the real `claude-md-audit` skill on the files in `tests/fixtures/` and compares each score with the one written down for it. It needs Claude Code and costs one run per fixture, so it runs by hand, not in CI.
 
