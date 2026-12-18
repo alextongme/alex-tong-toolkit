@@ -63,7 +63,7 @@ for (const entry of marketplace.plugins) {
     const pages = [`${dir}/page.md`];
     const meta = frontmatter(read(pages[0]));
     assert.ok(meta && meta.title, "page.md needs a title in its frontmatter");
-    if (meta.kind) assert.ok(["skill", "hook", "script"].includes(meta.kind), `unknown kind: ${meta.kind}`);
+    if (meta.kind) assert.ok(["skill", "hook", "script", "style"].includes(meta.kind), `unknown kind: ${meta.kind}`);
 
     // A plugin that lists skills gets one page per skill, each with a lede.
     for (const skill of Array.isArray(meta.skills) ? meta.skills : []) {

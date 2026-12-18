@@ -1,0 +1,18 @@
+{
+  "name": "simple",
+  "description": "An output style that keeps Claude Code's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say \"simpler\" or \"go deeper\" to change the depth of one answer. Writes nothing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alex Tong",
+    "url": "https://alextong.me"
+  },
+  "homepage": "https://github.com/alextongme/alex-tong-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "output-style",
+    "concise",
+    "explanatory",
+    "learning",
+    "beginner"
+  ]
+}
