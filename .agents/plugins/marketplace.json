@@ -1,0 +1,92 @@
+{
+  "name": "alex-tong-toolkit",
+  "interface": {
+    "displayName": "Alex Tong's Toolkit"
+  },
+  "plugins": [
+    {
+      "name": "claude-md-audit",
+      "source": {
+        "source": "local",
+        "path": "./claude-md-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "seo-audit",
+      "source": {
+        "source": "local",
+        "path": "./seo-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "done",
+      "source": {
+        "source": "local",
+        "path": "./done"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "leftovers",
+      "source": {
+        "source": "local",
+        "path": "./leftovers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "fresh",
+      "source": {
+        "source": "local",
+        "path": "./fresh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "what",
+      "source": {
+        "source": "local",
+        "path": "./what"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "ui-ideas",
+      "source": {
+        "source": "local",
+        "path": "./ui-ideas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

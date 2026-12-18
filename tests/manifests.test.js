@@ -88,6 +88,26 @@ for (const entry of marketplace.plugins) {
   });
 }
 
+// The Codex plugin list. Codex reads it in place of the Claude Code one, so it
+// names only the plugins that work there, and each must be a real plugin here.
+test("the Codex plugin list names only real plugins, each once", () => {
+  const codex = readJson(".agents/plugins/marketplace.json");
+  assert.equal(codex.name, marketplace.name, "both lists must share one marketplace name");
+  const names = codex.plugins.map((p) => p.name);
+  assert.ok(names.length > 0);
+  assert.deepEqual(names, [...new Set(names)]);
+  const claudeNames = new Set(marketplace.plugins.map((p) => p.name));
+  for (const entry of codex.plugins) {
+    assert.ok(claudeNames.has(entry.name), `${entry.name} is in the Codex list but not in .claude-plugin/marketplace.json`);
+    assert.deepEqual(entry.source, { source: "local", path: `./${entry.name}` });
+    assert.ok(exists(`${entry.name}/.claude-plugin/plugin.json`), `${entry.name} has no plugin.json`);
+    // Codex reads the version from plugin.json; a second copy here would drift.
+    assert.equal(entry.version, undefined, `${entry.name}: no version in the Codex list`);
+    assert.ok(entry.policy?.installation && entry.policy?.authentication, `${entry.name} needs policy.installation and policy.authentication`);
+    assert.ok(entry.category, `${entry.name} needs a category`);
+  }
+});
+
 test("every skill uses model: inherit", () => {
   const skills = execFileSync("git", ["ls-files", "-z", "*/SKILL.md"], { cwd: ROOT })
     .toString().split("\0").filter(Boolean);
