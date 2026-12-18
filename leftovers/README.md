@@ -1,12 +1,12 @@
 # Leftovers
 
-**Version 0.2.0** · a Claude Code skill · reads git state, changes nothing · MIT
+**Version 0.2.0** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads git state, changes nothing · MIT
 
 Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase or merge never finished, and worktrees that are gone or already merged. Type `/leftovers`, or ask "did I leave anything behind?". `/done` checks the session you are in; this checks everything.
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/leftovers](https://alextong.me/toolkit/leftovers?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
-**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install leftovers@alex-tong-toolkit`. Update with `claude plugin update leftovers@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
+**Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install leftovers@alex-tong-toolkit`. Update with `claude plugin update leftovers@alex-tong-toolkit` in a terminal, or from `/plugin`. In Codex or the ChatGPT desktop app, run `codex plugin marketplace add alextongme/alex-tong-toolkit` in a terminal, then `codex plugin add leftovers@alex-tong-toolkit`, and start it with `$leftovers` (in the desktop app, type `@` and pick it). Update there with `codex plugin marketplace upgrade alex-tong-toolkit`, then the add command again. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
 Everything it runs is in this folder, so you can read every line before you install it.
 
