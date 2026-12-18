@@ -71,10 +71,28 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 
 ## Adding the next video's package
 
-1. Confirm Alex wants it listed, and that its video is public if it has one.
+1. Confirm Alex wants it listed, and that its video is public if it has one. Decide whether it gets a ChatGPT version (rule below).
 2. Create the folder with `skills/`, `page.md`, `README.md`, `VERSION`, and `.claude-plugin/plugin.json`; add its entry to `.claude-plugin/marketplace.json`. The marketplace entry is what puts its page on alextong.me, so `page.md` has to be ready first.
 3. Add its row to the root README and, if the install differs from the marketplace commands, one sentence pointing at its folder.
 4. Release as above.
+
+## 🔀 RULE — every new skill ships for Claude Code and ChatGPT; Claude Code stays primary
+
+*(Added 2026-12-18 by Alex.)*
+
+> *"from now on, all new skills need both the claude and chatgpt version (if the skill or tool is usable/relevant for chatgpt). but claude remains the primary program"*
+
+- **Claude Code is the primary program.** A new skill is designed, written and tested for Claude Code first. The ChatGPT version is added beside it and never changes what a Claude Code user installs, sees or runs.
+- **"The ChatGPT version" means it installs and runs in OpenAI Codex (CLI and IDE extension) and the ChatGPT desktop app.** Not ChatGPT on the web or a phone: those only take plugins from OpenAI's public directory, which needs its own submission and is Alex's call.
+- **Decide before building, and write the answer down.** A tool is not usable in ChatGPT when it depends on something only Claude Code has: hooks on Claude Code's own tools, output styles, a custom status line script, `/context`, or `claude` CLI commands. Then it ships Claude Code only, and its README and `page.md` say so in one line with the reason.
+- **When it is usable, both versions ship in the same release,** not "ChatGPT later":
+  - One `SKILL.md` serves both tools. A second skill only when the subject itself differs (a `CLAUDE.md` audit vs an `AGENTS.md` audit).
+  - Never depend on `${CLAUDE_PLUGIN_ROOT}` alone: Codex leaves it empty inside a skill (tested 2026-12-18). Say where the files are relative to the `SKILL.md` too.
+  - Wherever the skill names `CLAUDE.md` as a project's rules file, name `AGENTS.md` beside it.
+  - Add it to the Codex plugin list (`.agents/plugins/marketplace.json`, once the `codex-compat` branch creates it), so Codex users are only offered tools that work there.
+  - One real run in Codex before it ships, beside the Claude Code run. README and `page.md` say which tools it works in.
+- **The hard rules bind both versions.** Rule 4 still limits writes to `~/.claude/` and the working folder, so a Codex version does not write to `~/.codex/` without Alex's exception.
+- **Existing packages** are being ported by the `codex-compat` work, not by this rule.
 
 ## 🚦 HARD RULE — every skill is a gated framework, never an all-in-one
 
