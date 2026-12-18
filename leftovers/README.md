@@ -1,6 +1,6 @@
 # Leftovers
 
-**Version 0.2.0** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads git state, changes nothing · MIT
+**Version 0.2.1** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads git state, changes nothing · MIT
 
 Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase or merge never finished, and worktrees that are gone or already merged. Type `/leftovers`, or ask "did I leave anything behind?". `/done` checks the session you are in; this checks everything.
 
@@ -20,6 +20,7 @@ The idea came out of research for /done, not from me. /done checks only the sess
 
 ## Versions
 
+- **0.2.1** (2026-12-18) — Works in Codex's read-only mode. It used to need a temp file there, so it checked nothing and reported 0 repos as if all were well. It now finds past Codex sessions from Codex's own session index (`~/.codex/state_<n>.sqlite`), reading only the folder column, read-only, with the `sqlite3` every Mac has, plus the first line of each recent session file. That covers compressed and archived sessions without `zstd`. Without `sqlite3` it reads the session files as 0.2.0 did.
 - **0.2.0** (2026-12-18) — Also finds the folders past Codex sessions ran in: from each session file in `~/.codex/sessions/` it reads one field, the folder in the first line, and nothing else. Codex compresses older session files, and those are read only when `zstd` is installed; without it, the summary says how many were not read. The plugin copies Codex manages are skipped like Claude Code's, and the skill says where its script is when `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex.
 - **0.1.1** (2026-12-13) — A repo's own git config can no longer make the sweep run a command. `core.fsmonitor` is off for every git call, status never writes the index or enters submodules, and a repo whose own config sets a filter driver is listed as not checked instead of being run through `git status`. 0.1.0 ran both kinds of command.
 - **0.1.0** (2026-12-13) — First draft, unlisted.

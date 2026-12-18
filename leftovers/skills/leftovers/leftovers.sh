@@ -57,29 +57,61 @@ skipped() {
   return 1
 }
 
+codex_home="${CODEX_HOME:-$HOME/.codex}"
+codex_db=""
+
+# Codex keeps an index of its sessions, state_<n>.sqlite in its folder, with
+# the folder each session ran in. This prints a read-only address for the
+# newest one when sqlite3 can read that column, and nothing otherwise.
+# immutable=1 opens it with no lock and no side file; a plain read-only open
+# fails on it.
+codex_index() {
+  local f n best=-1 db=""
+  command -v sqlite3 >/dev/null 2>&1 || return 0
+  for f in "$codex_home"/state_*.sqlite; do
+    [ -f "$f" ] || continue
+    n=${f##*/state_}
+    n=${n%.sqlite}
+    case "$n" in '' | *[!0-9]*) continue ;; esac
+    if [ "$n" -gt "$best" ]; then best=$n db=$f; fi
+  done
+  [ -n "$db" ] || return 0
+  db="file:$(printf '%s' "$db" | sed 's/%/%25/g; s/?/%3f/g; s/#/%23/g')?mode=ro&immutable=1"
+  sqlite3 "$db" "select cwd from threads limit 1" >/dev/null 2>&1 && echo "$db"
+}
+
 # The folder each past session started in, one per line. A Claude Code
 # transcript records its folder on every line; the first one is enough, and
-# reading only the start keeps this to seconds on a large history. A Codex
-# session file records it in its first line, which is all that is read.
-# Codex compresses older session files with zstd; those are read only when
-# zstd is installed, and unread_sessions counts them when it is not.
+# reading only the start keeps this to seconds on a large history. For Codex
+# only the folder column of its session index is read, plus the first line of
+# each session file not yet compressed, which the index may not have yet.
+# Without the index, the first line of every session file is read; Codex
+# compresses older ones with zstd, so those need zstd, and unread_sessions
+# counts them when it is missing.
 history_folders() {
   local projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
-  local sessions="${CODEX_HOME:-$HOME/.codex}/sessions"
+  local pattern='rollout-*.jsonl*'
+  [ -n "$codex_db" ] && pattern='rollout-*.jsonl'
   {
-    [ -d "$projects" ] && find "$projects" -maxdepth 2 -name '*.jsonl' -print0 2>/dev/null |
-      xargs -0 -n 100 sh -c 'for f; do head -n 50 "$f" | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
-    [ -d "$sessions" ] && find "$sessions" -maxdepth 4 -name 'rollout-*.jsonl*' -print0 2>/dev/null |
-      xargs -0 -n 100 sh -c 'for f; do case "$f" in
-          *.jsonl) head -n 1 "$f" ;;
-          *.jsonl.zst) command -v zstd >/dev/null && zstd -dcq "$f" | head -n 1 ;;
-        esac | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
-  } | sed 's/^"cwd":"//; s/"$//' | sort -u
+    {
+      [ -d "$projects" ] && find "$projects" -maxdepth 2 -name '*.jsonl' -print0 2>/dev/null |
+        xargs -0 -n 100 sh -c 'for f; do head -n 50 "$f" | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
+      [ -d "$codex_home" ] && find "$codex_home/sessions" "$codex_home/archived_sessions" -maxdepth 4 -name "$pattern" -print0 2>/dev/null |
+        xargs -0 -n 100 sh -c 'for f; do case "$f" in
+            *.jsonl) head -n 1 "$f" ;;
+            *.jsonl.zst) command -v zstd >/dev/null && zstd -dcq "$f" | head -n 1 ;;
+          esac | grep -m1 -o "\"cwd\":\"[^\"]*\""; done' _ 2>/dev/null
+    } | sed 's/^"cwd":"//; s/"$//'
+    [ -n "$codex_db" ] && sqlite3 "$codex_db" "select cwd from threads" 2>/dev/null
+  } | grep -v '^$' | sort -u
 }
 
 unread_sessions() {
-  command -v zstd >/dev/null 2>&1 && { echo 0; return; }
-  find "${CODEX_HOME:-$HOME/.codex}/sessions" -maxdepth 4 -name 'rollout-*.jsonl.zst' 2>/dev/null | wc -l | tr -d ' '
+  if [ -n "$codex_db" ] || command -v zstd >/dev/null 2>&1; then
+    echo 0
+    return
+  fi
+  find "$codex_home/sessions" "$codex_home/archived_sessions" -maxdepth 4 -name 'rollout-*.jsonl.zst' 2>/dev/null | wc -l | tr -d ' '
 }
 
 # The shared .git folder of the repo a folder is in, which is the same for
@@ -106,6 +138,7 @@ gone=0 unread=0
 if [ $# -gt 0 ]; then
   repos=$({ repo_of "$1"; repos_under "$1"; } | sort -u)
 else
+  codex_db=$(codex_index)
   folders=$({ history_folders; pwd; } | sort -u)
   unread=$(unread_sessions)
   gone=$(printf '%s\n' "$folders" | while IFS= read -r f; do
@@ -201,10 +234,7 @@ while IFS= read -r common; do
         path=""
         ;;
     esac
-  done <<EOF
-$wts
-
-EOF
+  done < <(printf '%s\n\n' "$wts")
 
   # Commits no remote has, per branch.
   if [ -n "$remotes" ]; then
@@ -214,9 +244,7 @@ EOF
     while IFS=' ' read -r b k t; do
       [ -n "$b" ] || continue
       add "  NO-REMOTE branch $b: $(count "$k" commit) no remote has, newest $(ago "$t")"
-    done <<EOF
-$noremote
-EOF
+    done < <(printf '%s\n' "$noremote")
   elif g rev-parse -q --verify HEAD >/dev/null; then
     add "  NO-REMOTE-REPO: this repo has no remote, so all of it is only on this computer"
   fi
@@ -232,9 +260,7 @@ EOF
     echo "REPO $(short "$main") (remotes: ${remotes:-none}; default: ${default:-none})"
     printf '%s' "$out"
   fi
-done <<EOF
-$repos
-EOF
+done < <(printf '%s\n' "$repos")
 
 echo "SUMMARY $(count "$nrepos" repo), $(count "$nworktrees" worktree) checked; $nwith with something left; $(count "$gone" "past session folder") no longer exist"
 if [ "$unread" -gt 0 ]; then
