@@ -1,6 +1,6 @@
 # Fresh
 
-**Version 2.4.0** · a skill for Claude Code, Codex and the ChatGPT desktop app · commits your work, writes a prompt and a plan file · MIT
+**Version 2.4.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
 

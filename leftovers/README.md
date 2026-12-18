@@ -1,6 +1,6 @@
 # Leftovers
 
-**Version 0.2.1** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads git state, changes nothing · MIT
+**Version 0.2.1** · a skill for Claude Code and Codex · reads git state, changes nothing · MIT
 
 Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase or merge never finished, and worktrees that are gone or already merged. Type `/leftovers`, or ask "did I leave anything behind?". `/done` checks the session you are in; this checks everything.
 

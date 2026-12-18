@@ -1,6 +1,6 @@
 # Done
 
-**Version 1.0.5** · a skill for Claude Code, Codex and the ChatGPT desktop app · reads git state, changes nothing until you say yes · MIT
+**Version 1.0.5** · a skill for Claude Code and Codex · reads git state, changes nothing until you say yes · MIT
 
 Answers "can I close this conversation?" It checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running, then gives a one-line verdict. If something is left, it offers one fix and waits for your yes.
 

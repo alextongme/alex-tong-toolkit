@@ -1,6 +1,6 @@
 # UI Ideas
 
-**Version 1.0.3** · a skill for Claude Code, Codex and the ChatGPT desktop app · proposes first, edits only the one change you pick · MIT
+**Version 1.0.3** · a skill for Claude Code and Codex · proposes first, edits only the one change you pick · MIT
 
 Scans your web project and seven free UI component sites, then tells you which components to replace, add, edit or leave alone. Each idea comes with a link, the effort, and the risk to how the site works. It builds nothing until you pick one.
 
