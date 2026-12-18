@@ -58,7 +58,7 @@ If commits show as not on the default branch but the branch has an upstream, a p
 
 - A repo with no remote: commits stay on this computer, by design.
 - A leftover worktree whose work is already merged. It can be removed.
-- Changes in a folder that is not a git repo: saved on disk, not in git. Skip what Claude Code or another tool keeps for itself, outside git on purpose: Claude Code's memory folder (`~/.claude/projects/<project>/memory/`), and files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like). A note about them is noise.
+- Changes in a folder that is not a git repo: saved on disk, not in git. Skip what Claude Code or another tool keeps for itself, outside git on purpose: Claude Code's memory folder (`~/.claude/projects/<project>/memory/`), Codex's own folder (`~/.codex/`), and files a tool wrote on its own, such as browser-test screenshots and logs (`.playwright-mcp/` and the like). A note about them is noise.
 - Changes that were already there before this session started.
 
 **Say nothing** about worktrees and branches this session did not create or work in, even if they hold unmerged work or changed during the session. Another session owns them.
@@ -91,7 +91,7 @@ End a "Not yet" answer with one offer: the fix you recommend, as a yes or no que
 
 On a yes:
 
-- Follow the repo's own rules (its CLAUDE.md, contributing guide, commit hooks) for branch, message and merge.
+- Follow the repo's own rules (its CLAUDE.md or AGENTS.md, contributing guide, commit hooks) for branch, message and merge.
 - Stage files by name. Never `git add -A` or `git add .`.
 - Never force-push, never skip hooks with `--no-verify`, never delete a branch or worktree that holds unmerged work.
 - Run step 2 again and give the new verdict.
