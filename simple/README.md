@@ -1,6 +1,6 @@
 # Simple
 
-**Version 1.0.0** · a Claude Code output style · writes nothing · MIT
+**Version 1.0.1** · a Claude Code output style · writes nothing · MIT
 
 Keeps Claude Code's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say "simpler" or "go deeper" to change the depth of one answer.
 
@@ -8,7 +8,7 @@ Keeps Claude Code's answers short and easy to follow: plain words a newcomer can
 
 **Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install simple@alex-tong-toolkit`. Update with `claude plugin update simple@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).
 
-**Switch it on:** installing changes nothing until you pick it. Run `/config` and choose it under Output style (that saves it for the project you're in), or, for every project, add `"outputStyle": "simple:Simple"` to `~/.claude/settings.json`. Restart Claude Code after either one.
+**Switch it on:** installing changes nothing until you pick it. Run `/config` and choose it under Output style (that saves it for the project you're in), or, for every project, add `"outputStyle": "simple:simple"` to `~/.claude/settings.json`. Restart Claude Code after either one. To switch right away, type `/output-style simple:simple`. The `simple:` part is required: Claude Code puts the plugin's name in front of every plugin style.
 
 The whole style is one file, [`output-styles/simple.md`](./output-styles/simple.md), so you can read every line before you install it.
 
@@ -25,4 +25,5 @@ I wrote the first version in August 2026 by cutting down Claude Code's built-in 
 
 ## Versions
 
+- **1.0.1** (2026-12-18) — The style's name is now lowercase, so you type `/output-style simple:simple`.
 - **1.0.0** (2026-12-18) — First release.

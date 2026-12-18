@@ -25,13 +25,13 @@ An output style changes the instructions Claude Code gives Claude, and Claude Co
 
 ## Switch it on
 
-Installing it doesn't change anything until you pick it. Its name once installed is `simple:Simple`.
+Installing it doesn't change anything until you pick it. Its name once installed is `simple:simple`: Claude Code puts the plugin's name in front of every style a plugin ships, so plain `simple` isn't found. To switch to it right away, type `/output-style simple:simple`.
 
 - **In one project:** run `/config` and choose it under Output style. That saves it to `.claude/settings.local.json` in the project you're in.
 - **In every project:** add this line to `~/.claude/settings.json`:
 
 ```
-"outputStyle": "simple:Simple"
+"outputStyle": "simple:simple"
 ```
 
 Restart Claude Code after either one.

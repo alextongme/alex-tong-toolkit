@@ -50,7 +50,7 @@ The status line installs like the rest, plus one command: a plugin can't set you
 
 `shell-shortcuts` also needs one line you add to your shell config, since a plugin can't edit it, and its `cz` needs [zoxide](https://github.com/ajeetdsouza/zoxide) and [fzf](https://github.com/junegunn/fzf): [`shell-shortcuts/INSTALL.md`](./shell-shortcuts/INSTALL.md). `cz` was its own plugin until shell-shortcuts 2.1.0; that file says how to switch.
 
-`simple` is a style, so installing it changes nothing until you pick it: choose it in `/config` under Output style for the project you're in, or add `"outputStyle": "simple:Simple"` to `~/.claude/settings.json` for every project, then restart Claude Code.
+`simple` is a style, so installing it changes nothing until you pick it: choose it in `/config` under Output style for the project you're in, or add `"outputStyle": "simple:simple"` to `~/.claude/settings.json` for every project, then restart Claude Code. Or type `/output-style simple:simple` to switch right away (plain `simple` isn't found).
 
 ## How it works
 
