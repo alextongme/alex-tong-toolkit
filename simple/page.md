@@ -15,6 +15,8 @@ It changes how Claude Code writes its replies, in every session where you switch
 
 It never cuts meaning to save words. Words like "not", "never" and "only" stay, numbers and commands stay exact, and security warnings, steps that can't be undone and questions to you get full sentences. Code, commit messages and anything written for other people keep normal grammar.
 
+It works in Claude Code only, because Codex has no output styles.
+
 ## When to reach for it
 
 Claude Code ships an Explanatory style that teaches you as it works, but its answers run long. This is that style cut down. Reach for it when you're working in code or a topic you don't know yet and want to learn from each answer without reading a wall of text.

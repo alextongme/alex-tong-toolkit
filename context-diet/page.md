@@ -21,6 +21,8 @@ you run the commands, then say done
 
 It is a skill you start yourself. Claude cannot start it, so its own description adds nothing to your startup load.
 
+It works in Claude Code only. It is built on `/context` and the `claude` command, and Codex has neither.
+
 For the most complete list, open a new session, type `/context` first, then `/context-diet`. It reads the `/context` output that is already in the conversation.
 
 ### Why the percentage is blank in a new session

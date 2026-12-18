@@ -16,6 +16,8 @@ It swaps Claude Code's default status line for two short lines at the bottom of 
 
 The context number changes color as it drops: green above 50%, amber above 20%, red below that. Each piece only shows up once Claude Code reports it, so a fresh session stays quiet.
 
+It works in Claude Code only, because Codex has no custom status line.
+
 ## When to reach for it
 
 The context number is the reason it exists. When you know you're at 12% before Claude starts forgetting what you told it forty messages ago, you get to compact or restart on purpose instead of getting compacted by surprise. When it goes red, that's the moment to run [fresh](https://alextong.me/toolkit/fresh).

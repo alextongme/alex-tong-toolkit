@@ -4,6 +4,8 @@
 
 Keeps Claude Code's answers short and easy to follow: plain words a newcomer can read, an analogy for each hard idea, and a short Insight block about your own code. Say "simpler" or "go deeper" to change the depth of one answer.
 
+Claude Code only: Codex has no output styles.
+
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/simple](https://alextong.me/toolkit/simple?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
 **Install:** inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install simple@alex-tong-toolkit`. Update with `claude plugin update simple@alex-tong-toolkit` in a terminal, or from `/plugin`. Questions or bugs: [open an issue](https://github.com/alextongme/alex-tong-toolkit/issues).

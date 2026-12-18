@@ -1,6 +1,6 @@
 # shell-shortcuts  —  v2.1.0
 
-Short commands for the terminal you run Claude Code in.
+Short commands for the terminal you run Claude Code in. Claude Code only: `c` and `cz` start the `claude` command.
 
 ```
 c                 start claude
