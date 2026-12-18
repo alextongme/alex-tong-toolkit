@@ -118,31 +118,18 @@
       ]
     },
     {
-      "name": "cz",
-      "source": "./cz",
-      "description": "One command to pick a project folder and start Claude Code there: type cz and a few letters of the folder name to choose from the matching folders, or cz alone to choose from all of them. Uses zoxide. Add one line to your shell config after installing.",
-      "version": "1.2.0",
-      "category": "session-tools",
-      "keywords": [
-        "cz",
-        "zoxide",
-        "launch",
-        "shell",
-        "worktree"
-      ]
-    },
-    {
       "name": "shell-shortcuts",
       "source": "./shell-shortcuts",
-      "description": "Short commands for the terminal you run Claude Code in: c starts Claude (c -w name in a new git worktree), ports and killports find and free busy ports, caf keeps the Mac awake, plus clr, sz, cheatsheet and a double Ctrl+C that clears the screen. Turn off any you do not want. Add one line to your shell config after installing.",
-      "version": "2.0.0",
+      "description": "Short commands for the terminal you run Claude Code in: c starts Claude (c -w name in a new git worktree), cz picks a project folder and starts Claude there, ports and killports find and free busy ports, caf keeps the Mac awake, plus clr, sz, cheatsheet and a double Ctrl+C that clears the screen. Turn off any you do not want. Add one line to your shell config after installing.",
+      "version": "2.1.0",
       "category": "session-tools",
       "keywords": [
         "shell",
         "zsh",
         "aliases",
         "worktree",
-        "ports"
+        "ports",
+        "zoxide"
       ]
     },
     {
