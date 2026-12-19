@@ -12,7 +12,7 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> finishes the step it is on, so nothing is left half done
   -> commits the files this session changed, on your current branch
   -> reads pwd, branch, git status, last 8 commits, worktree list
-  -> writes a resume prompt of 400 words at most, never printed
+  -> writes a short resume prompt, never printed
   -> saves it to ~/.claude/fresh/<date-time>.md
   -> more than one task left: saves every task, with its detail, to a plan file
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
@@ -43,7 +43,7 @@ There is no list of what got done. Finished work only comes forward when the nex
 
 ### The plan file
 
-The word limit never squeezes out a task. When more than one is left, `/fresh` writes every task still to do into a plan file, each with the detail it needs: the files, the exact wording you asked for, the decisions that apply only to it. The prompt names only the first task, so the next session starts on one thing and reads the rest when it gets there. Your next `/fresh` updates that same plan, marking what got done and adding anything new, so one plan carries the work across every restart. If your repo already has a plan file for the work, it updates that one instead, before the commit.
+Keeping the prompt short never squeezes out a task. When more than one is left, `/fresh` writes every task still to do into a plan file, each with the detail it needs: the files, the exact wording you asked for, the decisions that apply only to it. The prompt names only the first task, so the next session starts on one thing and reads the rest when it gets there. Your next `/fresh` updates that same plan, marking what got done and adding anything new, so one plan carries the work across every restart. If your repo already has a plan file for the work, it updates that one instead, before the commit.
 
 ## When to reach for it
 
@@ -57,7 +57,7 @@ The word limit never squeezes out a task. When more than one is left, `/fresh` w
 
 What it gives you that a summary inside the session doesn't:
 
-- **Short on purpose.** 400 words at most, each thing said once, and only what the next step needs.
+- **Short on purpose.** Each thing said once, and only what the next step needs.
 - **Facts from `git`, not memory.** Branch, dirty files, recent commits, and a warning if you're in a worktree.
 - **You can read and edit it before it lands.** It's a file, not something that happens to the session.
 - **It outlives the session.** The file stays, so you can paste the line tomorrow, or hand the file to another tool.
@@ -78,7 +78,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 ## It's working if
 
 - The session's work is committed before the prompt is written: `git log` shows the commit, and the prompt names it under Where you are.
-- The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds 400 words at most, in the sections above.
+- The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds the sections above.
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
 - With more than one task left, `## Next` holds one task and a line naming the rest, and the plan file it points to lists every one of them.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
