@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Alex Tong's status line setup. Points Claude Code's status line at this plugin's script, after showing the change and getting one yes. Backs up settings.json first and changes only its statusLine key. Also removes it again when asked.
+description: Alex Tong's status line setup. Points Claude Code's status line at this plugin's script, after showing the change and getting one yes. Saves a dated backup of settings.json first and changes only its statusLine key. Also removes it again when asked.
 argument-hint: "(optional) remove"
 disable-model-invocation: true
 model: inherit
@@ -51,14 +51,15 @@ Ask one question: **Apply this change? (recommended: yes)**. Then stop and wait.
 ```bash
 f=~/.claude/settings.json
 [ -f "$f" ] || echo '{}' > "$f"
-cp "$f" "$f.bak-statusline" && chmod 600 "$f.bak-statusline"
+b="$f.bak-statusline-$(date +%Y%m%d-%H%M%S)"
+cp "$f" "$b" && chmod 600 "$b" && echo "backup: $b"
 tmp=$(mktemp) && jq '.statusLine = {"type": "command", "command": "bash ~/.claude/plugins/data/statusline-alex-tong-toolkit/statusline-command.sh"}' "$f" > "$tmp" && mv "$tmp" "$f" && jq -c '.statusLine' "$f"
 ```
 
 Confirm from the last line that `statusLine` now points at the script. Tell the user:
 
 - The status line should appear within a few seconds. If it doesn't, start a new session.
-- The old settings are saved at `~/.claude/settings.json.bak-statusline`.
+- The old settings are saved in the file the `backup:` line names, `~/.claude/settings.json.bak-statusline-<date-time>`. Every run writes its own dated backup, so an earlier one is never overwritten.
 - Before uninstalling the plugin, run `/statusline:setup remove`, or the status line goes blank.
 
 ## 4. Remove, when the argument is `remove`
@@ -69,8 +70,9 @@ Show that `statusLine` will be removed, ask **Remove it? (recommended: yes)**, a
 
 ```bash
 f=~/.claude/settings.json
-cp "$f" "$f.bak-statusline" && chmod 600 "$f.bak-statusline"
+b="$f.bak-statusline-$(date +%Y%m%d-%H%M%S)"
+cp "$f" "$b" && chmod 600 "$b" && echo "backup: $b"
 tmp=$(mktemp) && jq 'del(.statusLine)' "$f" > "$tmp" && mv "$tmp" "$f" && jq -c '.statusLine // "none"' "$f"
 ```
 
-Tell the user it's removed, and that they can now uninstall the plugin.
+Tell the user it's removed, that the settings as they were are saved in the file the `backup:` line names, and that they can now uninstall the plugin. Removing takes the key out; it does not put back a status line they had before. That one is in the backup the setup run wrote.

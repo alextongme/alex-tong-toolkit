@@ -1,8 +1,8 @@
-# Status Line  —  v1.3.0
+# Status Line  —  v1.3.1
 
-Claude Code only: Codex has no custom status line.
+Claude Code only: this is a shell script for Claude Code's `statusLine` setting. Codex has its own custom status line, built a different way (an MCP provider), so this script does not run there.
 
-Replaces the default Claude Code status line with a compact two-line readout:
+Adds a compact two-line status line to Claude Code, in its own row above Claude Code's built-in footer. If you already set a status line of your own, this one takes its place:
 
 ```
 Opus high  my-project  main
@@ -35,7 +35,7 @@ Recent macOS ships `jq` at `/usr/bin/jq` (it reports as `jq-1.7.1-apple`), so mo
 
 **1. Install the plugin.** Inside Claude Code, run `/plugin marketplace add alextongme/alex-tong-toolkit`, then `/plugin install statusline@alex-tong-toolkit`. From then on, every session start copies the script to `~/.claude/plugins/data/statusline-alex-tong-toolkit/statusline-command.sh`. That folder keeps its path across plugin updates, so a plugin update updates your status line too.
 
-**2. Run `/statusline:setup`.** A plugin can't set your status line itself, so this command does it for you. It shows the change, waits for your yes, backs up `~/.claude/settings.json`, and sets only its `statusLine` key.
+**2. Run `/statusline:setup`.** A plugin can't set your status line itself, so this command does it for you. It shows the change, waits for your yes, saves a dated backup of `~/.claude/settings.json` beside it (`settings.json.bak-statusline-<date-time>`), and sets only its `statusLine` key. Every run, `remove` included, writes its own backup, so an earlier one is never overwritten.
 
 Rather do it by hand? Add this block at the top level of `~/.claude/settings.json`, alongside whatever is already in there:
 
@@ -90,8 +90,12 @@ Your version: see `VERSION` in this folder.
 
 ## Credits
 
-The first idea came from the status line Boris Cherny, who created Claude Code, showed in his own setup. I built mine at The New York Times. After I shared it on an internal Slack channel, other engineers at the Times started using it. I kept making it my own from there, adding the effort level and more. The first link is where I saw his. The rest is what it is built on.
+The first idea came from a tip by Boris Cherny, who created Claude Code: add a status line. I saw it on How Boris Uses Claude Code, a fan-made site that collects his tips and is run by someone else. I built mine at The New York Times. After I shared it on an internal Slack channel, other engineers at the Times started using it. I kept making it my own from there, adding the effort level and more. The first link is where I saw the tip. The rest is what it is built on.
 
-- [How Boris Uses Claude Code](https://howborisusesclaudecode.com): where I saw his status line
+- [How Boris Uses Claude Code](https://howborisusesclaudecode.com): a fan-made collection of Boris Cherny's tips, by carolinacherry on GitHub and not affiliated with Anthropic, where I saw the status line tip
 - [Claude Code's status line docs](https://code.claude.com/docs/en/statusline): the session data Claude Code hands the script on every refresh, where every number on both lines comes from
 - [jq](https://github.com/jqlang/jq): reads that data
+
+## Versions
+
+- **1.3.1** (2026-12-19): every `/statusline:setup` run, `remove` included, now saves its own dated backup, `settings.json.bak-statusline-<date-time>`. Before, `remove` wrote to the same file name as the install step, so it overwrote the backup that held the status line you had before.

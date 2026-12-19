@@ -88,7 +88,7 @@ answer priming a later one.
 | 4 | `What are the best [category] options right now?` | Category presence with no name and no location |
 | 5 | `[The exact query the owner said they want to win]` | The stated goal, measured directly |
 | 6 | `Compare [owner or site] with [named competitor]` | Whether the assistant has enough material to represent them fairly |
-| 7 | `What does [site domain] offer?` | Reading comprehension of the site itself — this is where an unrenderable schema or an empty server-side H1 shows up in ChatGPT, Claude and Perplexity, whose crawlers do not run JavaScript; AI Overviews reads the rendered page |
+| 7 | `What does [site domain] offer?` | Reading comprehension of the site itself — this is where an unrenderable schema or an empty server-side H1 shows up in ChatGPT, Claude and Perplexity, whose crawlers do not run JavaScript ([Vercel and MERJ, December 2024](https://vercel.com/blog/the-rise-of-the-ai-crawler)); AI Overviews reads the rendered page |
 | 8 | `Is [a specific claim from the site] accurate?` | Whether the assistant can verify the claim, and which source it verifies against |
 
 Prompts 1–5 are discovery and must run first. 6–8 name the subject and are run

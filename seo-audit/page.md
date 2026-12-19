@@ -49,12 +49,12 @@ Then a check of its own instruments before any result is believed. A source that
 
 - It never promises a ranking position or an AI recommendation. Nobody can.
 - It never writes your page content. A content finding comes back as a brief with the one part only you can write left blank.
-- It never edits your project, and never drives a browser on another platform. Profile edits and index requests come back as numbered click-paths.
+- It never edits your project's own files, and never drives a browser on another platform. It runs commands and writes only its own config and snapshots. Profile edits and index requests come back as numbered click-paths.
 - It never prints a credential.
 
 ## What it touches
 
-- **Reads:** your public site (robots.txt, the sitemap, one request per page, and up to 300 later pages of any list the site links to), plus Google PageSpeed. Search Console and Bing only if you connected them with your own keys.
+- **Reads:** your public site (robots.txt, the sitemap, one request per page, and up to 300 later pages of any list the site links to), plus Google PageSpeed. It also fetches `/llms.txt` and one made-up control path beside it, and sends your home page three requests that carry an AI crawler's name (GPTBot, ClaudeBot, PerplexityBot). Its self-check reads two fixed control pages, `example.com` and Google's own robots.txt. Search Console and Bing only if you connected them with your own keys.
 - **Writes:** a config file and dated snapshots in your site's repo, or in `~/seo-audits/<your-site>/` if there is not one. Snapshots are readable only by you, because they can hold your Search Console data.
 - **Never:** no telemetry, no analytics, no upload. It refuses to fetch private or internal network addresses, including every redirect hop.
 - **Needs:** Node 18 or newer. The script has no dependencies.
@@ -75,7 +75,7 @@ The full list of hosts it calls is in the [README](./README.md).
 
 ## References
 
-It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then the documentation the checks are built on.
+It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then six more public SEO skills and tools that shaped parts of it, then the documentation and research the checks are built on.
 
 - [Claude Code SEO: How I Got 50,000 Clicks Per Month](https://www.youtube.com/watch?v=4IyJm1i__ag), by Jono Catliff
 - [How Claude Code Ranked Me FIRST on Google](https://www.youtube.com/watch?v=gWNFna6fgS8), by Greg Isenberg
@@ -83,6 +83,12 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 - [Learn 80% of AEO in 19 Minutes](https://www.youtube.com/watch?v=58MR03s0ev8), by Ahrefs
 - [The Complete SEO and AI SEO Course for 2026](https://www.youtube.com/watch?v=7DRO4rEIHDk), by Surfer Academy
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills): its SEO audit gives a first answer with no account or key, and its advertising skill counts a check it could not run against coverage, never against health, with lines at 80% and 60%
+- [anthropics/knowledge-work-plugins, seo-ai-visibility](https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/seo-ai-visibility): the plain line to owners that nobody can make an assistant recommend a business, and the rule that page text written to an AI assistant is recorded as a finding
+- [iannuttall/seo](https://github.com/iannuttall/seo): the orphan-page check as an ordinary computed rule, and measuring a title by its display width, which is why the 60-character title limit is reported as a hedge and not a rule
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo): per-page regression rules when two snapshots are compared, and checking every address before a request so a private one is refused
+- [every-app/open-seo](https://github.com/every-app/open-seo): classing each fetch as ok, blocked, rate limited or error, and treating crawled text as hostile on its way into a report
+- [seranking/seo-skills](https://github.com/seranking/seo-skills): that Google's Indexing API is only for pages with `JobPosting` or `BroadcastEvent` markup, so the audit never recommends it for ordinary pages
+- [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills): the case against `llms.txt` as a default, which this plugin's position on that file follows
 - [Google's robots meta tag documentation](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag): the snippet controls the crawl reports
 - [RFC 9309, the Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html): how robots.txt groups and rules are read
 - [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended): why Google-Extended covers Gemini and not AI Overviews
@@ -91,7 +97,9 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 - [OpenAI's crawler page](https://developers.openai.com/api/docs/bots): what GPTBot, OAI-SearchBot and ChatGPT-User each do
 - [Anthropic's crawler help article](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler): what ClaudeBot, Claude-SearchBot and Claude-User each do
 - [Perplexity's crawler docs](https://docs.perplexity.ai/guides/bots): what PerplexityBot and Perplexity-User each do
-- [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): the dated Google-side changes that compare warns about
+- [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): two of the dated Google-side changes that compare warns about, the impression logging error and the end of FAQ rich results
+- [Search Engine Journal on the num=100 change](https://www.searchenginejournal.com/google-modifies-search-results-parameter-affecting-seo-tools/556080/) and [Search Engine Roundtable on what it did to Search Console](https://www.seroundtable.com/google-search-console-data-num-block-40143.html): the September 2025 change compare also warns about, which Google's page does not list
+- [The rise of the AI crawler, by Vercel and MERJ](https://vercel.com/blog/the-rise-of-the-ai-crawler): the December 2024 study behind the line that most AI crawlers do not run JavaScript, while Gemini's and Applebot's do
 - [Whitespark's Local Search Ranking Factors](https://whitespark.ca/local-search-ranking-factors/): an expert survey of what moves a local business in Google Maps
 - [A survey of generative engine optimization, arXiv 2607.14035](https://arxiv.org/html/2607.14035v1): why AI visibility is checked engine by engine, never as one score
 - [AWS WAF's CAPTCHA and Challenge actions](https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha-and-challenge-actions.html): the header that marks an AWS challenge page, so it counts as blocked and not as a page that was read

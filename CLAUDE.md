@@ -1,6 +1,6 @@
 # alex-tong-toolkit — CLAUDE.md
 
-Public GitHub home for the Claude Code skills featured in Alex Tong's YouTube videos. One folder per video. Read the hard rules first, every time; everything after them is convention.
+Public GitHub home for Alex Tong's Claude Code skills and tools, some of them featured in his YouTube videos. One folder per tool. Read the hard rules first, every time; everything after them is convention.
 
 ---
 
@@ -22,7 +22,7 @@ This repo is **public**. Anything that reaches git history is effectively perman
 ## What this repo is
 
 - **The source of truth, and a plugin marketplace.** (Decided 2026-09-15; it was a mirror of `skool-artifacts` before that.) Every skill, script, and `VERSION` is edited here. `.claude-plugin/marketplace.json` at the root lists each plugin; each plugin folder carries `.claude-plugin/plugin.json`. Users install with `/plugin marketplace add alextongme/alex-tong-toolkit` and get updates with `claude plugin update <plugin>@alex-tong-toolkit` (a terminal command; there is no in-session `/plugin update`). `~/Documents/webdev/alex-tong/skool-artifacts` is retired for skills; do not sync from it.
-- **Two plugin lists, one marketplace name** (2026-12-18, the `codex-compat` work). Claude Code reads `.claude-plugin/marketplace.json`: every plugin. Codex and the ChatGPT desktop app read `.agents/plugins/marketplace.json` in its place when it exists, so it names only the plugins that work there, and a Codex user is never offered a Claude-only tool. Both point at the same folders and share the name `alex-tong-toolkit`. Codex users install with `codex plugin marketplace add alextongme/alex-tong-toolkit`, then `codex plugin add <plugin>@alex-tong-toolkit`, and start a skill with `$<skill>` (`@` in the ChatGPT desktop app). An installed plugin stays on its cached version until `codex plugin add` runs again (tested 2026-12-18). ChatGPT on the web and phones takes plugins only from OpenAI's public directory: not this repo, and Alex's call.
+- **Two plugin lists, one marketplace name** (2026-12-18, the `codex-compat` work). Claude Code reads `.claude-plugin/marketplace.json`: every plugin. Codex and the ChatGPT desktop app read `.agents/plugins/marketplace.json` in its place when it exists, so it names only the plugins that work there, and a Codex user is never offered a Claude-only tool. Both point at the same folders and share the name `alex-tong-toolkit`. Codex users install with `codex plugin marketplace add alextongme/alex-tong-toolkit`, then `codex plugin add <plugin>@alex-tong-toolkit`, and start a skill with `$<skill>` (`@` in the ChatGPT desktop app). An installed plugin stays on its cached version until `codex plugin add` runs again (tested 2026-12-18). ChatGPT on the web and phones is untested: these plugins were run in the Codex CLI and the ChatGPT desktop app only. Whether the web and phone apps take plugins from anywhere but OpenAI's public directory was not confirmed (2026-12-19), and a submission there is Alex's call.
 - **Alex decides when a package is listed** (since 2026-12-10, when no more videos were planned: *"there are no more videos coming for the meantime"*; `seo-audit` was listed that day without one). Listing means a marketplace entry plus a root README row. *(Was: only video-shipped packages are installable, listed the day the video went live.)* Until then it lives on a branch here, unmerged — or, when Alex says so, on `main` unlisted (`what` until 2026-12-12; `session-topics` sat there with its installer locked behind `--preview` until it was removed the same day). Releasing it means deleting any lock and listing it.
 - **This repo owns the install commands, the changelog and Q&A** (since 2026-12-09, when Alex retired The AI Kitchen: *"just route people to my toolkit on github"*, *"no need to gate it anymore"*). The root README and each package's README or INSTALL.md carry the install and update commands; each package's Versions list is its changelog; questions and bugs go in GitHub Issues. Do not add a separate changelog file, discussions, or issue templates. `alextong.me/kitchen` is now a 307 to this repo, so old links in video descriptions land here. *(Superseded: from 2026-09-22 to 2026-12-09 the Kitchen's Classroom held the install commands and no README or `page.md` could carry them.)*
 - **alextong.me renders each listed package's `page.md` as its page** at `alextong.me/toolkit/<package>` (2026-09-22). The site fetches `.claude-plugin/marketplace.json` and each `page.md` from `main` on GitHub and refreshes within an hour, so a merge here updates the site with no site commit. **Listing a package in the marketplace publishes its page.** The site's loader is `src/lib/toolkit.ts` in the `alextong.me` repo.
@@ -32,7 +32,7 @@ This repo is **public**. Anything that reaches git history is effectively perman
 ```
 .claude-plugin/marketplace.json   the marketplace: one entry per plugin, with its version
 .agents/plugins/marketplace.json  the Codex plugin list: only the plugins that work in Codex, no versions (Codex reads plugin.json)
-<package>/                 one folder per published video
+<package>/                 one folder per tool
   .claude-plugin/plugin.json  plugin manifest; version must match VERSION and the marketplace entry
   page.md                  the package's page on alextong.me/toolkit/<package>; the full explanation lives here, see "page.md contract" below
   README.md                the GitHub stub: one-line description, version line, link to the page, the install and update commands, Versions list. (Scripts still use INSTALL.md.)
@@ -86,8 +86,8 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 > *"from now on, all new skills need both the claude and chatgpt version (if the skill or tool is usable/relevant for chatgpt). but claude remains the primary program"*
 
 - **Claude Code is the primary program.** A new skill is designed, written and tested for Claude Code first. The ChatGPT version is added beside it and never changes what a Claude Code user installs, sees or runs.
-- **"The ChatGPT version" means it installs and runs in OpenAI Codex (CLI and IDE extension) and the ChatGPT desktop app.** Not ChatGPT on the web or a phone: those only take plugins from OpenAI's public directory, which needs its own submission and is Alex's call.
-- **Decide before building, and write the answer down.** A tool is not usable in ChatGPT when it depends on something only Claude Code has: hooks on Claude Code's own tools, output styles, a custom status line script, `/context`, or `claude` CLI commands. Then it ships Claude Code only, and its README and `page.md` say so in one line with the reason.
+- **"The ChatGPT version" means it installs and runs in OpenAI Codex (CLI and IDE extension) and the ChatGPT desktop app.** Not ChatGPT on the web or a phone: those are untested, and a submission to OpenAI's public directory is Alex's call.
+- **Decide before building, and write the answer down.** A tool is not usable in ChatGPT when it depends on something only Claude Code has: hooks on Claude Code's own tools, output styles, Claude Code's `statusLine` script setting, `/context`, or `claude` CLI commands. Then it ships Claude Code only, and its README and `page.md` say so in one line with the reason.
 - **When it is usable, both versions ship in the same release,** not "ChatGPT later":
   - One `SKILL.md` serves both tools. A second skill only when the subject itself differs (a `CLAUDE.md` audit vs an `AGENTS.md` audit).
   - Never depend on `${CLAUDE_PLUGIN_ROOT}` alone: Codex leaves it empty inside a skill (tested 2026-12-18). Say where the files are relative to the `SKILL.md` too.
@@ -95,7 +95,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
   - Add it to the Codex plugin list (`.agents/plugins/marketplace.json`), so Codex users are only offered tools that work there.
   - One real run in Codex before it ships, beside the Claude Code run. README and `page.md` say which tools it works in.
 - **The hard rules bind both versions.** Rule 4 still limits writes to `~/.claude/` and the working folder, so a Codex version does not write to `~/.codex/` without Alex's exception.
-- **Existing packages** were ported by the `codex-compat` work (2026-12-18), not by this rule. On the Codex list: `claude-md-audit` (with `agents-md-audit`), `seo-audit`, `done`, `leftovers`, `fresh`, `what`, `ui-ideas`. Claude Code only: `context-diet` (built on `/context` and `claude` commands), `statusline` (Codex has no custom status line), `simple` (Codex has no output styles), `shell-shortcuts` (wraps the `claude` command).
+- **Existing packages** were ported by the `codex-compat` work (2026-12-18), not by this rule. On the Codex list: `claude-md-audit` (with `agents-md-audit`), `seo-audit`, `done`, `leftovers`, `fresh`, `what`, `ui-ideas`. Claude Code only: `context-diet` (built on `/context` and `claude` commands), `statusline` (a shell script for Claude Code's `statusLine` setting; Codex has a custom status line of its own, built as an MCP provider, which this script does not fit), `simple` (Codex has no output styles), `shell-shortcuts` (wraps the `claude` command).
 
 ## 🚦 HARD RULE — every skill is a gated framework, never an all-in-one
 
@@ -114,7 +114,7 @@ tests/                     `node --test tests/*.test.js`, no dependencies, run i
 
 ### Where gates go, and where they must not
 
-The placement rules matter more than the count, because a wall of questions before any value is what loses users. In the SEO-skill market the tool with **zero** credentials and a first-turn answer has ~210,000 installs; a better-engineered competitor that opens with *"stop and ask the user to connect"* has ~7,200. **29:1 on the gate alone.**
+The placement rules matter more than the count, because a wall of questions before any value is what loses users. In the SEO-skill market, as counted on 2026-09-19, the tool with **zero** credentials and a first-turn answer had about 210,000 installs; a better-engineered competitor that opens with *"stop and ask the user to connect"* had about 7,200. **About 30 to 1.**
 
 1. **Never gate before the first deliverable.** The first turn produces something real from what the skill can get by itself. Questions come after the user has seen it work.
 2. **Every question ships with a recommended answer.** This turns an interrogation into an approval, which costs seconds instead of minutes. One question at a time.
@@ -139,7 +139,7 @@ Default is inline questions, multiple choice plus free text. When a skill genuin
 
 ## Tools that need a settings key
 
-A plugin's own `settings.json` supports only `agent` and `subagentStatusLine`, so a plugin cannot set `statusLine` or any other key in the user's settings. `statusline` (2026-09-23) is the pattern for a tool that needs one:
+Claude Code's plugin docs (the manifest reference and the components page, checked 2026-12-19) give a plugin no way to set `statusLine` or any other key in the user's `settings.json`: what a plugin ships is skills, commands, agents, hooks, MCP and LSP servers, output styles, themes, workflows, monitors and executables. `statusline` (2026-09-23) is the pattern for a tool that needs one:
 
 - A `SessionStart` hook copies the script from `${CLAUDE_PLUGIN_ROOT}` into `${CLAUDE_PLUGIN_DATA}` (`~/.claude/plugins/data/<plugin>-alex-tong-toolkit/`). That path survives a plugin update, so an update reaches the user. The hook never touches settings and always exits 0.
 - A setup skill with `disable-model-invocation: true` makes the settings change: it reads only the one key (never prints `settings.json`, which can hold keys), shows the change, waits for a yes, backs the file up, changes that one key with `jq`, and takes a `remove` argument that undoes it. Name it `<plugin>:setup`, never after a built-in command.

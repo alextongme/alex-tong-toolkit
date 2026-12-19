@@ -39,7 +39,7 @@ In Codex, type `$what`. In the ChatGPT desktop app, type `@` and pick it.
 ## What it touches
 
 - **Reads** your conversation. Nothing else.
-- **Calls no tools,** writes no files and sends nothing anywhere.
+- **Changes nothing.** In Claude Code the file-changing tools (Edit, Write, MultiEdit, NotebookEdit) and the shell (Bash) are blocked, and the skill is told to use no other tools. It writes no files and sends nothing anywhere.
 
 ## It's working if
 

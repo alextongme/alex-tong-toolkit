@@ -27,9 +27,10 @@ not the index.
 | `UNKNOWN` | It answered, but not with something only a working source could return | Report as **unavailable**. Never as a zero |
 | `N/A` | Not connected — no credential | Report as a **gap in coverage**. Never as a zero |
 
-**And the rule without which the four values do nothing: an unknown reduces
-evidence coverage, never health.** *"I could not check your index state"* and
-*"nothing is indexed"* are different findings. Keeping the two scores separate
+**And the rule without which the four values do nothing: a check that could
+not run lowers evidence coverage, never health** (a split taken from the audit
+guardrails in `coreyhaines31/marketingskills`). *"I could not check your index
+state"* and *"nothing is indexed"* are two separate results. Keeping the two scores separate
 is what stops the first turning into the second somewhere between the crawl and
 the summary paragraph.
 
@@ -372,7 +373,11 @@ history reaches that far, and put the outcome re-measure at about 90 days.
 
 ## Google changes its own counting, and every site's numbers move at once
 
-Three dated examples ([Search Console data anomalies](https://support.google.com/webmasters/answer/6211453)):
+Three dated examples. The first and the third are on Google's
+[Search Console data anomalies](https://support.google.com/webmasters/answer/6211453) page. The
+second is not; it was recorded by the trade press
+([Search Engine Journal](https://www.searchenginejournal.com/google-modifies-search-results-parameter-affecting-seo-tools/556080/),
+[Search Engine Roundtable](https://www.seroundtable.com/google-search-console-data-num-block-40143.html)):
 
 - **2025-05-13 to 2026-04-27:** an impression logging error misreported
   impressions, and with them CTR and average position. Google says clicks were
