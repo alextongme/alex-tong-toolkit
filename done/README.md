@@ -1,6 +1,6 @@
 # Done
 
-**Version 1.0.5** · a skill for Claude Code and Codex · reads git state, changes nothing until you say yes · MIT
+**Version 1.0.6** · a skill for Claude Code and Codex · reads git state, changes nothing until you say yes · MIT
 
 Answers "can I close this conversation?" It checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running, then gives a one-line verdict. If something is left, it offers one fix and waits for your yes.
 
@@ -19,6 +19,7 @@ The idea is mine. I run six Claude Code sessions at once and lose track of which
 
 ## Versions
 
+- **1.0.6** (2026-12-19) — A repo whose main branch is `master` no longer gets a wrong "yes, close it". When the repo had never recorded its default branch, which is normal for one started on this computer and pushed later, the check only looked for `origin/main`, found nothing, and skipped the "not merged yet" check. It now looks for `origin/master` too.
 - **1.0.5** (2026-12-18) — For Codex: when it commits a fix it now follows the repo's AGENTS.md as well as its CLAUDE.md, and it no longer notes files in Codex's own folder (`~/.codex/`), which sits outside git on purpose, like Claude Code's memory folder.
 - **1.0.4** (2026-12-15) — No more note about Claude Code's memory folder. It sits outside git on purpose, so a line saying its files are "on disk, not in git" told you nothing.
 - **1.0.3** (2026-12-13) — "Not pushed" now means no remote has the commit. It used to compare against the branch's upstream, so a branch merged into main and pushed that way (the usual worktree flow) read as never pushed, and closing was wrongly blocked. It also now catches commits left on a branch the session switched away from.

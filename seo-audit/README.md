@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.3** · two skills for Claude Code and Codex · no account required · MIT
+**Version 1.8.4** · two skills for Claude Code and Codex · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -244,6 +244,11 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 
 ## Versions
 
+- **1.8.4** (2026-12-19): the report `compare` saves
+  (`compare-<a>-vs-<b>.txt`) is now readable only by you, like the snapshots.
+  It lists your Search Console queries, and it was saved readable by every
+  user on the computer. A report saved by an earlier version keeps its old
+  permissions until you run that `compare` again or `chmod 600` it.
 - **1.8.3** (2026-12-19): a fact-check of the plugin's own claims. A
   `robots.txt` that answers 429 gets its own message: RFC 9309 does not cover a
   429, so the message now cites Google's documented handling and keeps the RFC
