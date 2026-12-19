@@ -2878,6 +2878,8 @@ function compare(cfg, labelA, labelB) {
 
   const out = join(root, `compare-${mA?.label}-vs-${mB?.label}.txt`);
   writeFileSync(out, lines.join("\n") + "\n");
+  // The diff lists Search Console queries, so it is private like the snapshots.
+  try { chmodSync(out, 0o600); } catch { /* best effort, as in writeJSON */ }
   console.log(paint(`Report saved → ${out}\n`, C.dim));
 }
 

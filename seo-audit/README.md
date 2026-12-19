@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.2** · two skills for Claude Code and Codex · no account required · MIT
+**Version 1.8.3** · two skills for Claude Code and Codex · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -231,6 +231,11 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 
 ## Versions
 
+- **1.8.3** (2026-12-19): the report `compare` saves
+  (`compare-<a>-vs-<b>.txt`) is now readable only by you, like the snapshots.
+  It lists your Search Console queries, and it was saved readable by every
+  user on the computer. A report saved by an earlier version keeps its old
+  permissions until you run that `compare` again or `chmod 600` it.
 - **1.8.2** (2026-12-18): both skills say where the plugin's files are when
   `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex: the folder that holds
   `skills/`, `scripts/` and `references/`, two folders up from each skill's

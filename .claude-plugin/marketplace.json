@@ -26,7 +26,7 @@
       "name": "seo-audit",
       "source": "./seo-audit",
       "description": "Audits a site's search and AI-assistant visibility with no credentials on the first turn, freezes a dated baseline you can diff later, and reports which AI crawlers can actually read the site.",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "category": "audits",
       "keywords": [
         "seo",
@@ -54,7 +54,7 @@
       "name": "done",
       "source": "./done",
       "description": "Answers \"can I close this conversation?\": checks every folder the session touched for changes not committed, not pushed or not merged, and for anything still running. Reads git state; fixes only after you say yes.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "category": "session-tools",
       "keywords": [
         "session",

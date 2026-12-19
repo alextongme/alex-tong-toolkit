@@ -30,7 +30,7 @@ for d in "<folder>" "<folder>"; do
   echo "=== $d"
   top=$(git -C "$d" rev-parse --show-toplevel 2>/dev/null) || { echo "NOT A GIT REPO"; continue; }
   main=$(git -C "$d" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null \
-    || { git -C "$d" rev-parse -q --verify origin/main >/dev/null && echo origin/main; })
+    || for c in origin/main origin/master; do git -C "$d" rev-parse -q --verify "$c" >/dev/null && { echo "$c"; break; }; done)
   echo "repo: $top | branch: $(git -C "$d" branch --show-current) | default: ${main:-none}"
   echo "upstream: $(git -C "$d" rev-parse --abbrev-ref '@{u}' 2>/dev/null || echo none) | remotes: $(git -C "$d" remote | tr '\n' ' ')"
   echo "--- not committed";  git -C "$d" status --short
