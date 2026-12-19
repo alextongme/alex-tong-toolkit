@@ -76,7 +76,8 @@ is the same failure as an unavailable source reported as a zero.
 > **Two rows in this section survive that, and they are the ones worth having.** Item 11 — is the
 > heading in the *server* HTML — is a real finding, because a heading that only exists after
 > JavaScript runs is invisible to most assistants' fetchers, which do not run JavaScript (Gemini's
-> and Applebot's do). And an `<h1>` that is present but **empty** is an accessibility defect (the axe
+> and Applebot's do; measured by Vercel and MERJ in
+> [The rise of the AI crawler](https://vercel.com/blog/the-rise-of-the-ai-crawler), December 2024). And an `<h1>` that is present but **empty** is an accessibility defect (the axe
 > `empty-heading` rule) at any count, and leaves Google one fewer source for the title link. Item
 > 14's descending order is an **accessibility** rule, which is a
 > good reason to keep it; it is not a search one, and the report should not sell it as one.
@@ -232,14 +233,22 @@ Two things follow, and the second one matters more:
    Consuming another tool's judgment uncritically is how a wrong constant travels.
 
 
-## `llms.txt` — the one check this plugin declines to make
+## `llms.txt` — reported, never graded
+
+**What the script does.** Every `robots` run and every crawl fetches `/llms.txt`, beside a made-up control path
+that tells a real file from a host that answers 200 to anything, and prints whether the file is
+present, absent or unknown. That line is a fact about the site. It is never graded, never counted
+as a finding and never lowers a score. The rest of this section is why.
 
 **The evidence points both ways, so this is an adjudication rather than a rule inherited from
 any one source.**
 
-- **For:** Lighthouse 13.3 (May 2026) added an experimental check, in its Agentic Browsing
-  category, that the file exists, and server logs show OpenAI fetching it on some sites. Neither is
-  a consumer. The Lighthouse check tests that the file is there, not that anything reads it, and
+- **For:** Lighthouse added an `llms.txt` audit in 13.2 (April 2026), and 13.3 (May 2026) put it
+  in a new Agentic Browsing category in the default config. When a site serves the file, the audit
+  checks how it is written: that it is not an HTML page, has an H1 heading, holds at least one
+  link and is not too short. A missing file is marked not applicable, not failed. Server logs also
+  show OpenAI fetching the file on some sites. Neither is a consumer. The Lighthouse audit checks
+  the file's shape, not that anything reads it, and
   **a crawler fetching a file is not an assistant retrieving from it**; closing that gap is exactly
   what the flip condition below asks for.
 - **Against:** the open-source
@@ -256,14 +265,14 @@ any one source.**
   *"it's very easy to draw a parallel between 1990's keywords meta tag and [llms.txt]"*, adding
   *"we all know how... useful the keywords meta tag became."* Re-checked 2026-12-10.
 
-**This plugin takes the position against, and reports it as a decline rather than omitting it.**
+**This plugin takes the position against. It reports the file's presence and declines to grade it, rather than leaving it out.**
 The file costs ten minutes and harms nothing, so the honest verdict is not *"don't"* — it is
 **"there is no consumer of it we can name, so this is not a finding, and here is what would change
 that."** Three reasons, in the order they matter:
 
 1. **No named consumer.** A check earns its place by naming who reads the thing. Google Search
-   has explicitly said it is not one, Lighthouse's experimental check only tests that the file
-   exists, and nobody has produced a documented, verifiable consumer in search or in an
+   has explicitly said it is not one, Lighthouse's audit only checks how the file is written,
+   and nobody has produced a documented, verifiable consumer in search or in an
    assistant's retrieval path. Until someone does, recommending it is recommending
    faith.
 2. **It competes for the one action.** Every audit here ends with *one thing to do this week*. A

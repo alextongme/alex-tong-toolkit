@@ -1,6 +1,6 @@
 # Alex Tong's Toolkit
 
-Claude Code skills and tools I built and use. Most come from my YouTube videos. This is where they live. Seven of them also run in Codex.
+Claude Code skills and tools I built and use. Some started in my YouTube videos. This is where they live. Seven of them also run in Codex.
 
 [![Your auto-generated CLAUDE.md is worse than no file at all](https://img.youtube.com/vi/YD4PVx3ygDQ/maxresdefault.jpg)](https://youtu.be/YD4PVx3ygDQ)
 
@@ -8,7 +8,7 @@ Claude Code skills and tools I built and use. Most come from my YouTube videos. 
 
 Every tool has its own page on [alextong.me/toolkit](https://alextong.me/toolkit?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body) with what it does, what it touches on your machine, and how to tell it's working. Each folder here holds the code, a short readme and a `VERSION`, so you can read every line before you install anything.
 
-**Works in:** "Codex" means the Codex CLI, the Codex IDE extension and the ChatGPT desktop app. It does not mean ChatGPT on the web or on a phone: those only take plugins from OpenAI's own directory, and these are not in it.
+**Works in:** "Codex" means the Codex CLI, the Codex IDE extension and the ChatGPT desktop app. It does not mean ChatGPT on the web or on a phone: these plugins were tested in the Codex CLI and the ChatGPT desktop app only.
 
 ### Audits
 
@@ -70,13 +70,13 @@ Start a tool by name: in Codex type `$` and the skill's name (`$claude-md-audit`
 
 To update, run `codex plugin marketplace upgrade alex-tong-toolkit`, then the `codex plugin add` line again: an installed plugin stays on its old version until you do.
 
-Codex's sandbox asks before a tool writes outside your project or changes `.git`, so `fresh` asks you to approve its commit and its save to `~/.claude/fresh/`. It also turns network access off by default, which `seo-audit` needs to crawl your site. The audits are read-only in Claude Code because their tool list says so. Codex does not read that list, so there they are read-only because they are told to be.
+Codex's sandbox asks before a tool writes outside your project or changes `.git`, so `fresh` asks you to approve its commit and its save to `~/.claude/fresh/`. It also turns network access off by default, which `seo-audit` needs to crawl your site. In Claude Code the audits cannot edit your project's files, because the editing tools are taken off their tool list. `seo-audit` and `context-diet` still run commands, and `seo-audit` saves its snapshots. Codex does not read that list, so there they leave your files alone because they are told to.
 
-`context-diet`, `statusline`, `simple` and `shell-shortcuts` are Claude Code only. They are built on parts of Claude Code that Codex does not have: `/context` and the `claude` command, a custom status line, and output styles.
+`context-diet`, `statusline`, `simple` and `shell-shortcuts` are Claude Code only. They are built on parts of Claude Code: `/context` and the `claude` command, the `statusLine` setting that runs a shell script, and output styles. Codex has its own custom status line, built a different way (an MCP provider), so the `statusline` script does not run there.
 
 ## How it works
 
-This repo is a plugin marketplace for both tools. [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists every tool for Claude Code, [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) lists the seven that work in Codex, and each folder is its own plugin with its own version. That is why you install one tool at a time and never get the rest, and why an update reaches you only when that tool's version number changes. It is public, so every push and pull request runs [`scripts/scan-safety.js`](./scripts/scan-safety.js), which blocks API keys, credential files and personal paths before they land.
+This repo is a plugin marketplace for both tools. [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists every tool for Claude Code, [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) lists the seven that work in Codex, and each folder is its own plugin with its own version. That is why you install one tool at a time and never get the rest, and why an update reaches you only when that tool's version number changes. It is public, so every push to `main` and every pull request runs [`scripts/scan-safety.js`](./scripts/scan-safety.js), which blocks API keys, credential files and personal paths before they land.
 
 ## Updates, changelog, questions
 
@@ -90,16 +90,16 @@ If one of these saved you time, a star tells me which ones to make more of.
 node --test tests/*.test.js
 ```
 
-No dependencies; CI runs them on Node 22. The tests check that every version number agrees, that the Codex list names only real plugins, that each page follows the page contract, that the audit rubric's numbers agree with each other, that the safety scanner blocks what it says it blocks, and the pure helpers in `seo-audit`. They run on every push.
+No dependencies; CI runs them on Node 22. The tests check that every version number agrees, that the Codex list names only real plugins, that each page follows the page contract, that the audit rubric's numbers agree with each other, that the safety scanner blocks what it says it blocks, and the pure helpers in `seo-audit`. They run on every push to `main` and on every pull request.
 
 What they can't check is the model's judgment. `node scripts/run-audit-fixtures.js` runs the real `claude-md-audit` skill on the files in `tests/fixtures/` and compares each score with the one written down for it. It needs Claude Code and costs one run per fixture, so it runs by hand, not in CI.
 
 ## What these don't do
 
-Every tool here is read-only on purpose. `claude-md-audit` scores your file and names the exact
-lines to cut, and it never rewrites the file. `what` only reads the conversation, `leftovers` only reads git state, and `simple` only changes how Claude words its replies. There are four narrow exceptions. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
+None of these tools edits your project unless you say so, on purpose. `claude-md-audit` scores your file and names the exact
+lines to cut, and it never rewrites the file. `what` only reads the conversation, `leftovers` only reads git state, and `simple` only changes how Claude words its replies. Seven of them write or run something, each in one narrow way. `seo-audit` fetches your site and saves its config and dated snapshots in its own folder, and never edits your project. `context-diet` starts one headless `claude -p "/context"` session to measure, and changes nothing itself. `ui-ideas` only proposes until you pick one idea, then edits the files that one change needs, on a branch, and never commits until you say so. `done` reads your git state and changes nothing until you say yes to the one fix it offers, then commits or pushes only what it named. `fresh` commits the files
 the session changed, never pushing, then writes a resume prompt, and a plan file when more than one task is left, under `~/.claude/fresh/`. `statusline` keeps a copy of its script in its own plugin folder, and
-`/statusline:setup` sets one key in your `settings.json` after you say yes. `shell-shortcuts` keeps a copy of its script the same way, runs only when you type a shortcut, and its `killports` stops processes: only the ones on the port you name, or, with no port, the ones it lists after you say yes. Otherwise the rule holds: these tools tell
+`/statusline:setup` sets one key in your `settings.json` after you say yes, saving a dated backup of the file first. `shell-shortcuts` keeps a copy of its script the same way, runs only when you type a shortcut, and its `killports` stops processes: only the ones on the port you name, or, with no port, the ones it lists after you say yes. Otherwise the rule holds: these tools tell
 you what is wrong. They do not decide which of those findings actually matter for your situation,
 they do not do the work, and they cannot come back in thirty days to tell you what moved.
 

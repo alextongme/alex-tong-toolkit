@@ -1,6 +1,6 @@
 # SEO Audit
 
-**Version 1.8.3** · two skills for Claude Code and Codex · no account required · MIT
+**Version 1.8.4** · two skills for Claude Code and Codex · no account required · MIT
 
 Audits what search engines and AI assistants can actually see on your site, then
 freezes a dated snapshot so the same command in 30 or 90 days produces a real
@@ -124,9 +124,13 @@ check; what could not be checked and why; and **one action for this week**.
 - **It never writes your page content.** A content finding comes back as a brief
   with the research filled in and one field deliberately blank: the angle only
   you have. And "the demand is real, don't write this" is a legitimate result.
-- **It never edits your project.** The audit skill has `Edit` removed from its
-  tool pool. The only files it creates are `seo.config.json` and the snapshots
-  (or, for a quick look with no baseline, one crawl file).
+- **It never edits your project's own files.** In Claude Code the audit skill
+  has the editing tools (`Edit`, `MultiEdit`, `NotebookEdit`) taken off its
+  tool list. It can still run commands and write new files, which is how it
+  runs its script and saves what it found. The only files it is told to create
+  are `seo.config.json` and the snapshots (or, for a quick look with no
+  baseline, one crawl file). Codex does not read that list, so there the skill
+  leaves your files alone because it is told to.
 - **It never drives a browser on a third-party platform.** Profile edits,
   backlink outreach and index requests come back as numbered click-paths.
 - **It never prints a credential.** Keys live in your keychain, are read by the
@@ -143,17 +147,18 @@ check; what could not be checked and why; and **one action for this week**.
 ## Every outbound request this plugin makes
 
 Nothing here phones home. There is no telemetry, no analytics and no upload.
-Every request goes to your own site or to an API you configured with your own
-credentials:
+Requests go to four kinds of place: your own site, Google's PageSpeed Insights
+(with no key until you add one), the APIs you connected with your own
+credentials, and two fixed public pages used as known-answer controls:
 
 | Host | When | Why |
 |---|---|---|
-| **Your site** (from `seo.config.json`) | `robots`, `canary`, `onpage`, `capture` | `robots.txt`, the sitemap it declares (or `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), any child sitemaps, one GET per page URL, and one GET per later page of any list those pages link to (`/blog/page/2`, `?page=3`), up to 300 |
+| **Your site** (from `seo.config.json`) | `robots`, `canary`, `onpage`, `capture` | `robots.txt`, the sitemap it declares (or `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), any child sitemaps, one GET per page URL, and one GET per later page of any list those pages link to (`/blog/page/2`, `?page=3`), up to 300. A `robots` run and every crawl (`onpage`, `capture`) also fetch `/llms.txt` and one made-up control path beside it, and send your home page three requests that carry an AI crawler's name in the user agent (GPTBot, ClaudeBot, PerplexityBot), to see what your host does with them |
 | `www.googleapis.com` | `capture`, `canary`, `doctor` | PageSpeed Insights, which works unauthenticated; your own API key moves the calls onto your own Cloud project's quota instead of the shared one. If you configured Search Console, also its site list and Search Analytics, read-only |
 | `oauth2.googleapis.com` | `capture`, `canary`, `doctor` | Exchanges your Search Console service-account key for an access token |
 | `searchconsole.googleapis.com` | `capture` | URL Inspection, read-only |
 | `ssl.bing.com` | `capture`, `canary` | Bing Webmaster API, only if you configured a key |
-| `www.example.com` / `example.com` | `canary` | Known-answer control for the HTML parser and PageSpeed |
+| `example.com` | `canary` | Known-answer control for the HTML parser: one GET of the page. PageSpeed is also asked to test it, which is a request to `www.googleapis.com` |
 | `www.google.com/robots.txt` | `canary` | Known-answer control for the robots parser |
 
 Search Console and Bing are skipped entirely when you have not configured them.
@@ -207,7 +212,7 @@ Three things that catch people:
 
 ## Credits
 
-It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then the documentation the checks are built on.
+It started when I needed better SEO for my own site. I watched a lot of YouTube videos on it, had Claude go through the best ones, and built the skill from there, adding what I found useful. Later I read other SEO skills to make it better. The checks, the report and what it refuses to claim are my own design, changed in every version since September 2026. The five videos it started from come first below, then the skill that changed it most, then six more public SEO skills and tools that shaped parts of it, then the documentation and research the checks are built on.
 
 - [Claude Code SEO: How I Got 50,000 Clicks Per Month](https://www.youtube.com/watch?v=4IyJm1i__ag), by Jono Catliff
 - [How Claude Code Ranked Me FIRST on Google](https://www.youtube.com/watch?v=gWNFna6fgS8), by Greg Isenberg
@@ -215,6 +220,12 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 - [Learn 80% of AEO in 19 Minutes](https://www.youtube.com/watch?v=58MR03s0ev8), by Ahrefs
 - [The Complete SEO and AI SEO Course for 2026](https://www.youtube.com/watch?v=7DRO4rEIHDk), by Surfer Academy
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills): its SEO audit gives a first answer with no account or key, and its advertising skill counts a check it could not run against coverage, never against health, with lines at 80% and 60%
+- [anthropics/knowledge-work-plugins, seo-ai-visibility](https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/seo-ai-visibility): the plain line to owners that nobody can make an assistant recommend a business, and the rule that page text written to an AI assistant is recorded as a finding
+- [iannuttall/seo](https://github.com/iannuttall/seo): the orphan-page check as an ordinary computed rule, and measuring a title by its display width, which is why the 60-character title limit is reported as a hedge and not a rule
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo): per-page regression rules when two snapshots are compared, and checking every address before a request so a private one is refused
+- [every-app/open-seo](https://github.com/every-app/open-seo): classing each fetch as ok, blocked, rate limited or error, and treating crawled text as hostile on its way into a report
+- [seranking/seo-skills](https://github.com/seranking/seo-skills): that Google's Indexing API is only for pages with `JobPosting` or `BroadcastEvent` markup, so the audit never recommends it for ordinary pages
+- [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills): the case against `llms.txt` as a default, which this plugin's position on that file follows
 - [Google's robots meta tag documentation](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag): the snippet controls the crawl reports
 - [RFC 9309, the Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html): how robots.txt groups and rules are read
 - [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended): why Google-Extended covers Gemini and not AI Overviews
@@ -223,7 +234,9 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 - [OpenAI's crawler page](https://developers.openai.com/api/docs/bots): what GPTBot, OAI-SearchBot and ChatGPT-User each do
 - [Anthropic's crawler help article](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler): what ClaudeBot, Claude-SearchBot and Claude-User each do
 - [Perplexity's crawler docs](https://docs.perplexity.ai/guides/bots): what PerplexityBot and Perplexity-User each do
-- [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): the dated Google-side changes that compare warns about
+- [Google's Search Console data anomalies page](https://support.google.com/webmasters/answer/6211453): two of the dated Google-side changes that compare warns about, the impression logging error and the end of FAQ rich results
+- [Search Engine Journal on the num=100 change](https://www.searchenginejournal.com/google-modifies-search-results-parameter-affecting-seo-tools/556080/) and [Search Engine Roundtable on what it did to Search Console](https://www.seroundtable.com/google-search-console-data-num-block-40143.html): the September 2025 change compare also warns about, which Google's page does not list
+- [The rise of the AI crawler, by Vercel and MERJ](https://vercel.com/blog/the-rise-of-the-ai-crawler): the December 2024 study behind the line that most AI crawlers do not run JavaScript, while Gemini's and Applebot's do
 - [Whitespark's Local Search Ranking Factors](https://whitespark.ca/local-search-ranking-factors/): an expert survey of what moves a local business in Google Maps
 - [A survey of generative engine optimization, arXiv 2607.14035](https://arxiv.org/html/2607.14035v1): why AI visibility is checked engine by engine, never as one score
 - [AWS WAF's CAPTCHA and Challenge actions](https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha-and-challenge-actions.html): the header that marks an AWS challenge page, so it counts as blocked and not as a page that was read
@@ -231,11 +244,24 @@ It started when I needed better SEO for my own site. I watched a lot of YouTube 
 
 ## Versions
 
-- **1.8.3** (2026-12-19): the report `compare` saves
+- **1.8.4** (2026-12-19): the report `compare` saves
   (`compare-<a>-vs-<b>.txt`) is now readable only by you, like the snapshots.
   It lists your Search Console queries, and it was saved readable by every
   user on the computer. A report saved by an earlier version keeps its old
   permissions until you run that `compare` again or `chmod 600` it.
+- **1.8.3** (2026-12-19): a fact-check of the plugin's own claims. A
+  `robots.txt` that answers 429 gets its own message: RFC 9309 does not cover a
+  429, so the message now cites Google's documented handling and keeps the RFC
+  for 5xx and no answer. The `llms.txt` line no longer says Lighthouse only
+  looks for the file: its audit, added in 13.2, checks how a served file is
+  written. Docs: `checks.md` says what the script does with `llms.txt` (fetched
+  on every `robots` run and crawl, reported, never graded); the list of outbound requests
+  names the `llms.txt` fetch, its control path, the three AI-crawler probes and
+  keyless PageSpeed; the num=100 change is cited to the trade press, since
+  Google's anomalies page does not list it; the line that most AI crawlers do
+  not run JavaScript names its source; one sentence in the skill that sat too
+  close to its source is reworded and credited; and the credits name six more
+  public SEO skills and tools that shaped parts of the plugin.
 - **1.8.2** (2026-12-18): both skills say where the plugin's files are when
   `${CLAUDE_PLUGIN_ROOT}` is empty, as it is in Codex: the folder that holds
   `skills/`, `scripts/` and `references/`, two folders up from each skill's

@@ -29,12 +29,14 @@ count() { if [ "$1" -eq 1 ]; then echo "1 $2"; else echo "$1 ${3:-$2s}"; fi; }
 # git to run, and this script checks repos nobody opened in a while, or ever:
 # a folder unpacked from an archive can carry its own .git/config.
 # core.fsmonitor would run on every status, so it is switched off here;
+# log.showSignature would run the repo's gpg.program on every log, so it is
+# switched off too;
 # --no-optional-locks keeps status from writing the index; submodules are
 # never entered. Filter drivers are the other way status runs a command, and
 # a repo whose own config sets one is not run through status at all
 # (runs_commands below).
 gt() {
-  git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null "$@"
+  git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null -c log.showSignature=false "$@"
 }
 
 runs_commands() {

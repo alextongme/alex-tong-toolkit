@@ -19,7 +19,7 @@ It works in Claude Code only, because Codex has no output styles.
 
 ## When to reach for it
 
-Claude Code ships an Explanatory style that teaches you as it works, but its answers run long. This is that style cut down. Reach for it when you're working in code or a topic you don't know yet and want to learn from each answer without reading a wall of text.
+Claude Code ships an Explanatory style that teaches you as it works, but its answers run long. This is that style cut down. Claude Code also ships a Concise style, which leads with the result and leaves out preamble, narration and recaps. This style is short too, but it keeps teaching, with plain words, an analogy and a short Insight block. Reach for it when you're working in code or a topic you don't know yet and want to learn from each answer without reading a wall of text.
 
 ## Why an output style and not a CLAUDE.md line
 
@@ -36,7 +36,7 @@ Installing it doesn't change anything until you pick it. Its name once installed
 "outputStyle": "simple:simple"
 ```
 
-Restart Claude Code after either one.
+Picked in `/config`, the style applies from your next message, with no restart. Claude Code older than 2.1.251 needs `/clear` or a new session first. Claude Code also reloads `settings.json` when you save it. If a hand edit does not show, start a new session.
 
 ## What it touches
 
@@ -49,13 +49,13 @@ Restart Claude Code after either one.
 - You ask "what is a cache?" and get a short answer in plain words, with any acronym spelled out. It won't always fit in one or two sentences. Asked three beginner questions, it wrote about half the words Explanatory did.
 - You ask for a code change and see a `★ Insight` block with no more than two points.
 - You say "simpler" and that one answer has no technical terms and three sentences at most. The answer after it is back to normal.
-- Nothing changed means the style isn't on yet. Check that `/config` shows it under Output style, then restart Claude Code.
+- Nothing changed means the style isn't on yet. Check that `/config` shows it under Output style. If it is not in the list, restart Claude Code: it reads style files when it starts.
 
 ## References
 
-I wrote the first version in August 2026 by cutting down Claude Code's built-in Explanatory style. The curious-teenager reading level, the analogies and the list of things to cut are mine. The rules that keep meaning intact and the depth dial came from these sources:
+It began as an output style of my own called simplified-explanatory, Claude Code's built-in Explanatory style cut down. I wrote it in its current form in December 2026. The curious-teenager reading level, the analogies and the list of things to cut are mine. The rules that keep meaning intact and the depth dial came from these sources:
 
-- [Claude Code's output styles docs](https://code.claude.com/docs/en/output-styles): the built-in Explanatory style and its Insight block format
+- [Claude Code's output styles docs](https://code.claude.com/docs/en/output-styles): the built-in Explanatory style and its Insight block format, and the built-in Concise style this one is compared with
 - [Matt Pocock's CLAUDE.md](https://gist.github.com/mattpocock/3fa37286736669878523596f1206ff4a): "sacrifice grammar for the sake of concision"
 - [caveman by Julius Brussee](https://github.com/JuliusBrussee/caveman): never drop "not", full sentences for risky moments, one name for each thing
 - [ASD-STE100 Simplified Technical English](https://en.wikipedia.org/wiki/Simplified_Technical_English): sentences of 20 words or fewer, active voice

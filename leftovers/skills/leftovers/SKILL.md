@@ -99,7 +99,7 @@ Then stop and wait. The user knows which of these matter; the sweep does not.
 On a yes, look without changing anything. Start every git command with the same safety flags the script uses, so a repo's own config cannot run a command, and git writes nothing:
 
 ```bash
-git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null -C <folder> ...
+git --no-pager --no-optional-locks -c core.fsmonitor=false -c core.hooksPath=/dev/null -c log.showSignature=false -C <folder> ...
 ```
 
 - Changed files: `status --short --ignore-submodules=all` and `diff --stat --no-ext-diff --no-textconv`. Names and line counts only. Show the content of a file only if the user asks for it.
