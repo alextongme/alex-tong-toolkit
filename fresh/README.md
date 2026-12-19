@@ -12,8 +12,9 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Credits
 
-The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The links below are requests to let a skill run /clear for you, which is why you still type it yourself.
+The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The first link is a similar skill I looked at while building this one, to see what to improve. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
 
+- [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): a similar skill, which writes a handoff document to your temp folder for another agent to pick up. Fresh also commits the session's files, saves its resume prompt in `~/.claude/fresh/`, and you type /clear yourself
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
 - [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
 - [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned

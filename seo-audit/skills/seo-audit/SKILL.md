@@ -34,11 +34,13 @@ Node and every command it runs is listed in the plugin README.
    finding.
 2. **An empty result is never a zero, and an unknown never lowers health.**
    Read `${CLAUDE_PLUGIN_ROOT}/references/traps.md` before writing any report.
-   `canary` returns four values — `PASS`, `FAIL`, `UNKNOWN`, `N/A` — and the
-   rule that makes them work is that **an unknown reduces evidence coverage and
-   never reduces the site's health score.** *"I could not check this"* and
-   *"this is broken"* are different findings; never let the first masquerade as
-   the second.
+   `canary` returns four values — `PASS`, `FAIL`, `UNKNOWN`, `N/A` — and they
+   only work under one rule: **a check that could not run lowers evidence
+   coverage, and it never lowers the site's health score.** Report *"not
+   checked"* and *"broken"* as two separate results, and never present a check
+   that did not run as a failure. (Keeping health and evidence coverage apart
+   comes from the audit guardrails in `coreyhaines31/marketingskills`, credited
+   in the README.)
 3. **Never promise rank, and never promise an AI recommendation either.** No
    "#1", no "rank first", no "this will get you into ChatGPT's answers" — not
    in the report, not in conversation. What this plugin improves is how

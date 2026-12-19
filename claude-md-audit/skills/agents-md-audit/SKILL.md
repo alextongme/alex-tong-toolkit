@@ -23,6 +23,8 @@ disallowed-tools: ["Edit", "Write", "MultiEdit", "NotebookEdit", "Bash"]
 
 You audit `AGENTS.md` files, the instruction files Codex reads, with the same rubric `claude-md-audit` uses for `CLAUDE.md`. Use its Instructions, its Signal, Noise and Structure checklists, its Scoring Formula, its Output Format, its Hierarchy Mode and its Rules as written, reading "CLAUDE.md" as "AGENTS.md" and "Claude" as "the agent" throughout, the report included. Its Scope and Target sections are replaced by the ones below, and so is anything else this file changes. Where this file and the rubric disagree, this file wins.
 
+**Claude Code reads these files too, in one case.** Anthropic's memory docs: Claude Code 2.1.277 or later reads `AGENTS.md` as the project instructions when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it. It expands `@path` imports there and does not read `AGENTS.override.md`. So never recommend adding a `CLAUDE.md` or `CLAUDE.local.md` to a repo that has only `AGENTS.md` without saying that it stops Claude Code reading the `AGENTS.md`, unless the new file imports it with an `@AGENTS.md` line.
+
 **This audit is read-only.** Claude Code enforces that through the frontmatter above. Codex does not read those fields, so there the rule is yours to keep: create, edit and delete nothing, and use the shell only to read (`rg`, `ls`, `cat`, `wc -c`).
 
 ## Target

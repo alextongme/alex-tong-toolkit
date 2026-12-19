@@ -73,7 +73,7 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
 
-You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. Apart from the clipboard copy, which uses whichever clipboard tool your system has, it behaves the same in every terminal, on every OS, and in every permission mode.
+You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. Apart from the clipboard copy, which uses whichever clipboard tool your system has, it behaves the same in every terminal and on every OS. Your permission mode still applies. In a mode that asks, you approve the commit and the save. In plan mode, or in `dontAsk` mode without rules that allow them, Claude Code can block the commit or the save. If the prompt did not save, the skill prints the error and does not tell you to clear.
 
 ## It's working if
 
@@ -92,8 +92,9 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 
 ## References
 
-The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The links below are requests to let a skill run /clear for you, which is why you still type it yourself.
+The idea is mine, from my own work at The New York Times. Before every /clear I asked Claude for a prompt to carry on from, so I made that step a skill. The first link is a similar skill I looked at while building this one, to see what to improve. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
 
+- [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): a similar skill, which writes a handoff document to your temp folder for another agent to pick up. Fresh also commits the session's files, saves its resume prompt in `~/.claude/fresh/`, and you type /clear yourself
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
 - [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
 - [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned

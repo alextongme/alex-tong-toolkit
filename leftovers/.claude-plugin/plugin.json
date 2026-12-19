@@ -1,7 +1,7 @@
 {
   "name": "leftovers",
   "description": "Finds work left behind in any git repo on this computer, whichever session left it: files not committed, commits no remote has, stashes, a rebase never finished, and worktrees that are gone or already merged. Reads git state only; changes nothing.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"

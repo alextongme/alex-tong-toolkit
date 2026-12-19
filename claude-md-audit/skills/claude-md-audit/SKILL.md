@@ -42,7 +42,9 @@ $ARGUMENTS
 
 - If `$ARGUMENTS` is a file path, audit only that file and skip step 1 discovery.
 - If `$ARGUMENTS` is empty, discover and audit all in-scope files automatically.
-- If no in-scope files are found, report that and recommend creating a starter CLAUDE.md with the five key signals (S1–S5).
+- If no in-scope files are found, report that, then Glob for `**/AGENTS.md` before recommending anything.
+  - **An `AGENTS.md` exists:** do not recommend a starter CLAUDE.md. Claude Code 2.1.277 or later reads `AGENTS.md` as the project instructions when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it, and adding one of those makes it stop reading the `AGENTS.md`. Say so, point to `agents-md-audit` to score that file, and say that a CLAUDE.md added later should import it with an `@AGENTS.md` line.
+  - **No `AGENTS.md` either:** recommend creating a starter CLAUDE.md with the five key signals (S1–S5).
 
 ## Instructions
 
@@ -179,7 +181,7 @@ Triggered by `/claude-md-audit hierarchy`, or by asking for a hierarchy audit in
 <repo>/<subdir>/CLAUDE.md           ← on demand, when Claude reads files there
 ```
 
-Everything is concatenated into context in this order. **Nothing overrides anything.** Anthropic's docs: *"All discovered files are concatenated into context rather than overriding each other"* and *"if two rules contradict each other, Claude may pick one arbitrarily."* A later file is read last, not obeyed first. That is why H2 flags every contradiction, not just the surprising ones.
+Everything is concatenated into context in this order. **Nothing overrides anything.** Anthropic's docs: *"All discovered files are concatenated into context rather than overriding each other"* and *"if two instructions contradict each other, Claude may pick one arbitrarily."* A later file is read last, not obeyed first. That is why H2 flags every contradiction, not just the surprising ones.
 
 ### Checks
 

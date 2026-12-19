@@ -74,7 +74,7 @@ It uses `jq` for the real number and `rg` for the usage counts. Without `jq` it 
 
 ## References
 
-The idea and the method are Alex's own: read the real startup number from the transcript, run `/context` headless, and put size next to use. One rule came from elsewhere.
+The idea is mine, and it started in my work at The New York Times: put what a session loads at startup next to how often you use it. The method is not mine alone. The first link also reads the startup number from the first assistant response in the session transcript, and one rule came from it.
 
-- [claude-context-optimizer](https://github.com/egorfedorov/claude-context-optimizer) by Egor Fedorov: refuses to call an MCP server unused without enough history, which is where the evidence floor came from.
+- [claude-context-optimizer](https://github.com/egorfedorov/claude-context-optimizer) by Egor Fedorov: its overhead audit reads a session's startup size from the first assistant response in the transcript, as this skill does. It also refuses to call an MCP server unused without enough history, which is where the evidence floor came from.
 - [Claude Code docs, plugin usage](https://code.claude.com/docs/en/plugins/measure.md): the 14 days and 10 sessions bar.

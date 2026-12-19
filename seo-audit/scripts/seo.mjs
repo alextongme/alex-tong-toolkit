@@ -1302,17 +1302,23 @@ async function probeAiCrawler(base, botName) {
 
 async function checkAiCrawlers(base, robotsText, robotsStatus) {
   // RFC 9309 settles what a missing file means. A 404 or 410 is "no
-  // robots.txt": compliant crawlers may fetch everything. A 5xx, a 429 or no
-  // answer at all means compliant crawlers treat the site as fully disallowed
-  // until it comes back. Any other 4xx (401, 403) may be this machine being
-  // refused rather than the file being absent, so it stays unknown, never open.
+  // robots.txt": compliant crawlers may fetch everything (section 2.3.1.3). A
+  // 5xx or no answer at all means compliant crawlers must treat the site as
+  // fully disallowed until it comes back (section 2.3.1.4). The RFC does not
+  // name 429, and by its ranges a 429 is a 4xx; it is Google's own robots.txt
+  // documentation that treats a 429 like a 5xx and stops crawling, so the
+  // message for a 429 cites Google, not the RFC. Any other 4xx (401, 403) may
+  // be this machine being refused rather than the file being absent, so it
+  // stays unknown, never open.
   const noFile = robotsText == null && (robotsStatus === 404 || robotsStatus === 410);
   if (robotsText == null && !noFile) {
     const serverSide = !robotsStatus || robotsStatus === 429 || robotsStatus >= 500;
     return {
       robotsTxt: robotsStatus ? `unreadable (HTTP ${robotsStatus})` : "unreachable",
       verdict: "unknown",
-      note: serverSide
+      note: robotsStatus === 429
+        ? "robots.txt answered 429 (rate limited). RFC 9309 does not cover a 429, but Google documents that it treats one like a server error and stops crawling the site while it lasts; re-run before reporting"
+        : serverSide
         ? "robots.txt could not be read. If crawlers get the same answer, RFC 9309 tells them to treat the whole site as disallowed until it is back; re-run before reporting"
         : "robots.txt refused this request; crawler access is undetermined, not open",
       bots: {},
@@ -1441,7 +1447,7 @@ function reportAiCrawlers(ai) {
     console.log(`\n  ${"llms.txt".padEnd(20)} ${line}`);
     console.log(paint(
       "  Reported, not graded. Google Search does not use llms.txt and no major assistant\n" +
-      "  documents reading it (Lighthouse's experimental check only looks for the file),\n" +
+      "  documents reading it (Lighthouse's audit only checks how the file is written),\n" +
       "  so its absence is not a finding and nobody should be sold a fix for it.", C.dim));
   }
   if (ai.verdict === "blocked") {
