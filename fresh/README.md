@@ -1,6 +1,6 @@
 # Fresh
 
-**Version 2.5.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
+**Version 2.6.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
 
@@ -15,12 +15,15 @@ Everything it runs is in this folder, so you can read every line before you inst
 I had the idea and built a version of it while I was at The New York Times: a skill that had Claude write a prompt to carry on from before every /clear. After I left and started this toolkit, I found Matt Pocock's /handoff and adopted its conventions: date the prompt and warn it may be stale, point to files instead of copying them, name the skills to use next, redact secrets, and take an optional focus. Fresh was called handoff until version 2.0.0. The commit step, the plan file that carries across restarts, the word cap and the paste line are Fresh's own. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
 
 - [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): Fresh does everything his skill asks for, except where it saves the file.
+- [junwang-swe/claude-handoff-skill](https://github.com/junwang-swe/claude-handoff-skill): lists `git stash` work, which Fresh added in 2.6.0
+- [dongshuyan/compass-skills](https://github.com/dongshuyan/compass-skills/tree/master/skills/session-handoff-prompt): labels each claim verified or unverified, the idea behind marking unchecked claims in 2.6.0
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
 - [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
 - [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned
 
 ## Versions
 
+- **2.6.0** (2026-12-20) — Three changes to the resume prompt and where it is saved. It lists your `git stash` entries under Where you are, so stashed work is no longer forgotten. A claim the session never checked, such as "tests pass", is marked `(not checked)` or left out, so the next session doesn't start from a guess. And the `~/.claude/fresh/` folder is now private: earlier versions created it before switching to private permissions, so other users on the same computer could list the file names (never read the files). The fix also makes a folder an earlier version created private.
 - **2.5.0** (2026-12-19) — The resume prompt now tells the next session to check before it acts: it compares the folder, the branch, `git status` and the last commit with what the prompt says, and if they differ it says in one line what changed and asks you before acting. It never switches branches to match an old prompt. The prompt can be pasted hours or days later, or in another folder, and what it says about git is only true as of the date it was written. The idea comes from Matt Pocock's /handoff, which added a warning like it on 2026-12-05.
 - **2.4.0** (2026-12-18) — For Codex: it never starts on its own there either. A new `skills/fresh/agents/openai.yaml` keeps it out of the list Codex's model picks from, the way `disable-model-invocation` does in Claude Code, so it runs only when you type its full name, `$fresh:fresh` (a bare `$fresh` is not found once the model's list leaves it out). It saves to the same folder in Codex, `~/.claude/fresh/`, never `~/.codex/`; Codex asks you to approve that save and the commit, and its sandbox blocks the clipboard copy, so the line is only printed there. The prompt's Skills section names each skill the way the next session starts it, `/name` in Claude Code or `$name` in Codex. Nothing changes in Claude Code.
 - **2.3.0** (2026-12-17) — No task gets squeezed out by the word limit. When more than one task is left, every one goes in a plan file with the detail it needs, and the prompt's `## Next` holds only the first task plus one line naming the rest and pointing at the plan. The next `/fresh` updates that same plan, marking finished tasks done and adding new ones, so one plan carries the work across any number of restarts. A plan file already in the repo is updated in place, before the commit.

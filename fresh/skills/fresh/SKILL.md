@@ -38,6 +38,7 @@ git rev-parse --abbrev-ref HEAD 2>/dev/null
 git status --short 2>/dev/null
 git log --oneline -8 2>/dev/null
 git worktree list 2>/dev/null
+git stash list 2>/dev/null
 ```
 
 The second line is the **stamp**: step 4 names this run's files with it.
@@ -54,6 +55,7 @@ The point is a lean restart. Every line must pass one test: **would the next ses
 - **Dead ends, abandoned approaches, and the back-and-forth that got you here stay out.** If one matters, it goes in as one line under *Decided* or *Corrected*.
 - **Decisions** that only governed finished work stay out too.
 - **Say each thing once.** Never copy what a file the prompt points to already says, and never repeat one section in another. If `## Read first` names a spec, `## Next` says which part of it to act on, not what it says.
+- **Only what this session checked is written as fact.** A claim it never confirmed with a command, a test run or a file it read (tests pass, the deploy is live, the bug is fixed) is marked `(not checked)` or left out. The next session trusts this prompt, so a guess written as fact becomes its starting point.
 
 Over the limit, cut in this order: repeats first, then finished work, then detail the next session can read from a file or from `git`. Short warnings that stop a wrong move (a stale build, a port that is not yours, a command not to run) are cut last.
 
@@ -68,7 +70,7 @@ The second line is there because the prompt can be pasted hours or days later, o
 
 Then these sections, headings verbatim, in this order. Leave out a section with nothing in it; never fill one with "none".
 
-1. `## Where you are` — cwd, worktree path if any, branch, ahead/behind, last commit, dirty files, open PR, a dev server if you know one is running. The worktree warning goes here.
+1. `## Where you are` — cwd, worktree path if any, branch, ahead/behind, last commit, dirty files, stashes, open PR, a dev server if you know one is running. The worktree warning goes here.
 2. `## What we're doing` — the goal and why. Three sentences at most.
 3. `## Decided — do not reopen` — each decision the remaining work depends on, with its one-line reason.
 4. `## Corrected` — every time the user corrected you this session, rewritten as a rule the next session follows. The rule, not the story of the mistake.
@@ -96,7 +98,7 @@ One Bash call. Each run's files are named by the stamp from step 2, so two sessi
 The three `PLAN` lines go in only when step 3 calls for a plan file in `~/.claude/fresh/`: `p` is `<stamp>-plan.md` for a new one, or the path of the plan this session resumed from, rewritten in full. Leave them out when there is no plan file, or when it is in the repo.
 
 ```bash
-dir="$HOME/.claude/fresh"; mkdir -p "$dir"; umask 077
+umask 077; dir="$HOME/.claude/fresh"; mkdir -p "$dir"; chmod 700 "$dir"
 f="$dir/<stamp>.md"
 p="$dir/<stamp>-plan.md"
 cat > "$p" <<'PLAN'
