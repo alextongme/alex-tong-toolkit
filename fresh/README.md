@@ -12,7 +12,7 @@ Everything it runs is in this folder, so you can read every line before you inst
 
 ## Credits
 
-I had the idea and built a version of it while I was at The New York Times: a skill that had Claude write a prompt to carry on from before every /clear. After I left and started this toolkit, I looked for similar tools to find ideas for improvement and found Matt Pocock's /handoff. I borrowed nearly all of its conventions, and Fresh was called handoff until version 2.0.0. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
+I had the idea and built a version of it while I was at The New York Times: a skill that had Claude write a prompt to carry on from before every /clear. After I left and started this toolkit, I found Matt Pocock's /handoff and adopted its conventions: date the prompt and warn it may be stale, point to files instead of copying them, name the skills to use next, redact secrets, and take an optional focus. Fresh was called handoff until version 2.0.0. The commit step, the plan file that carries across restarts, the word cap and the paste line are Fresh's own. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
 
 - [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): Fresh does everything his skill asks for, except where it saves the file.
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
