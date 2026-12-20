@@ -1,6 +1,6 @@
 # Fresh
 
-**Version 2.4.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
+**Version 2.5.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
 
@@ -21,6 +21,7 @@ I had the idea and built a version of it while I was at The New York Times: a sk
 
 ## Versions
 
+- **2.5.0** (2026-12-19) — The resume prompt now tells the next session to check before it acts: it compares the folder, the branch, `git status` and the last commit with what the prompt says, and if they differ it says in one line what changed and asks you before acting. It never switches branches to match an old prompt. The prompt can be pasted hours or days later, or in another folder, and what it says about git is only true as of the date it was written. Matt Pocock's /handoff added the same kind of warning on 2026-12-05.
 - **2.4.0** (2026-12-18) — For Codex: it never starts on its own there either. A new `skills/fresh/agents/openai.yaml` keeps it out of the list Codex's model picks from, the way `disable-model-invocation` does in Claude Code, so it runs only when you type its full name, `$fresh:fresh` (a bare `$fresh` is not found once the model's list leaves it out). It saves to the same folder in Codex, `~/.claude/fresh/`, never `~/.codex/`; Codex asks you to approve that save and the commit, and its sandbox blocks the clipboard copy, so the line is only printed there. The prompt's Skills section names each skill the way the next session starts it, `/name` in Claude Code or `$name` in Codex. Nothing changes in Claude Code.
 - **2.3.0** (2026-12-17) — No task gets squeezed out by the word limit. When more than one task is left, every one goes in a plan file with the detail it needs, and the prompt's `## Next` holds only the first task plus one line naming the rest and pointing at the plan. The next `/fresh` updates that same plan, marking finished tasks done and adding new ones, so one plan carries the work across any number of restarts. A plan file already in the repo is updated in place, before the commit.
 - **2.2.0** (2026-12-16) — Shorter prompts: 400 words at most, down from 600. Each thing is said once: the prompt never copies what a file it points to already says, and never repeats one section in another, which was most of the extra length in real prompts. Over the limit, it cuts repeats first and keeps short warnings (a stale build, a port that is not yours) until last. A section with nothing in it is left out instead of saying "none". `## Next` names the plan file when one holds the rest of the work; when the plan lives only in the conversation, it lists every step left, so a long plan survives several restarts.

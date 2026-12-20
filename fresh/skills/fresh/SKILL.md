@@ -57,11 +57,14 @@ The point is a lean restart. Every line must pass one test: **would the next ses
 
 Over the limit, cut in this order: repeats first, then finished work, then detail the next session can read from a file or from `git`. Short warnings that stop a wrong move (a stale build, a port that is not yours, a command not to run) are cut last.
 
-The first line, before any heading, is exactly:
+The first lines, before any heading, are exactly:
 
 ```
 Resume from this prompt, written <the date from step 2>. Act on it directly; do not summarise it back to me.
+First compare the folder, the branch, `git status --short` and the last commit with Where you are. If any differ, the work moved on after this was written: say in one line what changed, and ask before acting on this prompt. Never switch branches to match it.
 ```
+
+The second line is there because the prompt can be pasted hours or days later, or in another folder, and what it says about git is only true as of the date in the first line.
 
 Then these sections, headings verbatim, in this order. Leave out a section with nothing in it; never fill one with "none".
 

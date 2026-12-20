@@ -60,7 +60,7 @@ What it gives you that a summary inside the session doesn't:
 - **Short on purpose.** Each thing said once, and only what the next step needs.
 - **Facts from `git`, not memory.** Branch, dirty files, recent commits, and a warning if you're in a worktree.
 - **You can read and edit it before it lands.** It's a file, not something that happens to the session.
-- **It outlives the session.** The file stays, so you can paste the line tomorrow, or hand the file to another tool.
+- **It outlives the session.** The file stays, so you can paste the line tomorrow, or hand the file to another tool. The next session checks git against it first, and if the work has moved since, it tells you what changed and asks before acting.
 
 One honest limit: the same session writes the prompt, so it carries the same assumptions `/compact` would. What changes is how much of the old conversation comes with it, not who wrote the summary. If the session got something wrong, correct it before you run `/fresh`, and the correction lands in the prompt as a rule.
 
@@ -82,6 +82,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 - The prompt names your real branch and your real dirty files, because it read them from `git`.
 - With more than one task left, `## Next` holds one task and a line naming the rest, and the plan file it points to lists every one of them.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
+- If the work moved on before you pasted (a new commit, another branch), the new session says what changed in one line and asks before it acts. It does not switch branches to match the prompt.
 
 ## If something goes wrong
 
