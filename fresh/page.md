@@ -18,7 +18,9 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
   -> copies that line to your clipboard
 /clear, then paste, then Enter
-  -> the new session reads the file and starts on the next step, without the history
+  -> the new session reads the file and checks git against it
+  -> nothing moved: it starts on the next step, without the history
+  -> the work moved on: it says what changed and asks first
 ```
 
 Pass an argument to steer the next session: `/fresh finish the tests then merge`.
@@ -29,7 +31,7 @@ In Codex, type its full name, `$fresh:fresh`, with the same optional text after 
 
 ### What the prompt contains
 
-The same sections, in the same order, every time. A section with nothing in it is left out.
+It opens by telling the next session to compare the folder, branch, `git status` and last commit with Where you are, and to ask before acting if any of them changed. Then the same sections, in the same order, every time. A section with nothing in it is left out.
 
 1. Where you are: worktree, branch, last commit and dirty files, read from `git`, not from memory
 2. What we're doing
@@ -95,7 +97,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 
 I had the idea and built a version of it while I was at The New York Times: a skill that had Claude write a prompt to carry on from before every /clear. After I left and started this toolkit, I looked for similar tools to find ideas for improvement and found Matt Pocock's /handoff. I borrowed several of its conventions, and Fresh was called handoff until version 2.0.0. The three GitHub issues are requests to let a skill run /clear for you, which is why you still type it yourself.
 
-- [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): the source of five conventions in Fresh. Only you can start it, text after the command sets the next session's focus, it names skills for the next session, it points at files instead of copying them, and it redacts secrets. The two do different jobs. His passes work on to another session, agent or tool, as a document in your temp folder. Fresh restarts the same work in place: it finishes and commits the step it is on, reads the facts from git, keeps every task left in a plan file, and you type /clear and paste
+- [Matt Pocock's /handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): the source of six conventions in Fresh. Only you can start it, text after the command sets the next session's focus, it names skills for the next session, it points at files instead of copying them, it redacts secrets, and (since 2.5.0, after his update of 2026-12-05) the next session checks the state before trusting the prompt. The two do different jobs. His passes work on to another session, agent or tool, as a document in your temp folder. Fresh restarts the same work in place: it finishes and commits the step it is on, reads the facts from git, keeps every task left in a plan file, and you type /clear and paste
 - [anthropics/claude-code#20267](https://github.com/anthropics/claude-code/issues/20267): request to let a skill trigger /clear, since closed as a duplicate, so you still type it
 - [anthropics/claude-code#35150](https://github.com/anthropics/claude-code/issues/35150): request to let a skill trigger /clear, since closed as not planned
 - [anthropics/claude-code#37307](https://github.com/anthropics/claude-code/issues/37307): request to let a skill trigger /clear, since closed as not planned
