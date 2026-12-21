@@ -49,7 +49,7 @@ There is no list of what got done. Finished work only comes forward when the nex
 
 Keeping the prompt short never squeezes out a task. When more than one is left, `/fresh` writes every task still to do into a plan file, each with the detail it needs: the files, the exact wording you asked for, the decisions that apply only to it. The prompt names only the first task, so the next session starts on one thing and reads the rest when it gets there. Your next `/fresh` updates that same plan, marking what got done and adding anything new, so one plan carries the work across every restart. If your repo already has a plan file for the work, it updates that one instead, before the commit.
 
-### If you lose the line
+## If you lose the line
 
 Every prompt `/fresh` saves stays in `~/.claude/fresh/`, and `/clear` does not touch it. If you cleared before copying the line, or copied something else over it, run `/fresh-recall`, or say "I lost my fresh prompt".
 
