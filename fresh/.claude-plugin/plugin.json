@@ -1,7 +1,7 @@
 {
   "name": "fresh",
   "description": "The restart for when context is running low, polluted, or the session went sideways: finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it and copies it to your clipboard; you type /clear and paste that line. Never pushes. Lost the line? /fresh-recall lists the saved prompts and picks the work back up.",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "author": {
     "name": "Alex Tong",
     "url": "https://alextong.me"

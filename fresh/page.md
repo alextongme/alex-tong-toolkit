@@ -17,7 +17,8 @@ It's the restart for when context is running low, has gone polluted, or the sess
   -> more than one task left: saves every task, with its detail, to a plan file
   -> prints one line: "Read ~/.claude/fresh/<date-time>.md and continue from it."
   -> copies that line to your clipboard
-/clear, then paste, then Enter
+/clear <name>, then paste, then Enter
+  -> the old conversation keeps that name in /resume
   -> the new session reads the file and checks git against it
   -> nothing moved: it starts on the next step, without the history
   -> the work moved on: it says what changed and asks first
@@ -27,7 +28,7 @@ Pass an argument to steer the next session: `/fresh finish the tests then merge`
 
 If another command or skill is also named `fresh`, type the full name, `/fresh:fresh`.
 
-In Codex, type its full name, `$fresh:fresh`, with the same optional text after it. In the ChatGPT desktop app, type `@` and pick it. Codex never starts it on its own, because it commits your work. It saves to the same folder, `~/.claude/fresh/`, and `/clear` starts the new chat there too. Codex keeps `.git` and every folder outside your project read-only unless you approve, so it asks before the commit and before the save. Turn down the commit and your files stay uncommitted, and the prompt names them. The clipboard copy does not work inside Codex's sandbox, so copy the line from the receipt.
+In Codex, type its full name, `$fresh:fresh`, with the same optional text after it. In the ChatGPT desktop app, type `@` and pick it. Codex never starts it on its own, because it commits your work. It saves to the same folder, `~/.claude/fresh/`, and `/clear` starts the new chat there too, with no name after it. Codex keeps `.git` and every folder outside your project read-only unless you approve, so it asks before the commit and before the save. Turn down the commit and your files stay uncommitted, and the prompt names them. The clipboard copy does not work inside Codex's sandbox, so copy the line from the receipt.
 
 ### What the prompt contains
 
@@ -65,6 +66,8 @@ Reply with a number, a word to search for, or "more".
 ```
 
 It lists the ten newest and always asks, because two sessions often save within a minute of each other and the newest prompt is not always the one you lost. Reply "more" for the ten before those, or a word from the one you want, such as `checkout`. You can also pass the word at the start: `/fresh-recall checkout`. Once you pick, it compares the prompt with git. If nothing moved, it starts on the next step. If the work moved on, it says what changed and asks first.
+
+Claude Code gives you a second way back. The receipt has you type `/clear` with a short name for the work, such as `/clear login-form`, and that name stays on the conversation you left. `/resume` lists it under that name for as long as Claude Code keeps old conversations, 30 days by default.
 
 In Codex, type `$fresh:fresh-recall`.
 
@@ -105,6 +108,7 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 - The receipt prints one line naming a file in `~/.claude/fresh/`, the same line is on your clipboard, and that file holds the sections above.
 - The prompt names your real branch, your real dirty files and any stashes, because it read them from `git`.
 - With more than one task left, `## Next` holds one task and a line naming the rest, and the plan file it points to lists every one of them.
+- In Claude Code, the receipt says `/clear` with a short name for the work. After you run it, `/resume` lists the old conversation under that name.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 - If the work moved on before you pasted (a new commit, another branch), the new session says what changed in one line and asks before it acts. It does not switch branches to match the prompt.
 - `/fresh-recall` lists your ten newest saved prompts and does nothing else until you pick one.

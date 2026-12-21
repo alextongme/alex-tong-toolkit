@@ -125,6 +125,8 @@ echo "$line"
 
 Copy the last line step 4 printed into the receipt exactly, full path included. Print the receipt as markdown, never inside a code block, so `/clear` renders bold and in code color and stands apart from the line to copy.
 
+**Name the session you are leaving.** In Claude Code, `/clear` takes a name and puts it on the conversation being left, so `/resume` lists it under that name. If the line is ever lost, that is a second way back. Write `<name>` as two or three lowercase words from `## What we're doing`, joined by hyphens, such as `login-form`. In Codex, write `/clear` with no name.
+
 If step 4 printed `copied=yes`:
 
 ```markdown
@@ -132,7 +134,7 @@ Resume prompt saved. This line is on your clipboard:
 
 Read <the full path step 4 printed> and continue from it.
 
-Type **`/clear`**, paste, and press Enter.
+Type **`/clear <name>`**, paste, and press Enter.
 ```
 
 If it printed `copied=no`:
@@ -142,7 +144,7 @@ Resume prompt saved. Copy this line:
 
 Read <the full path step 4 printed> and continue from it.
 
-Then type **`/clear`**, paste the line, and press Enter.
+Then type **`/clear <name>`**, paste the line, and press Enter.
 ```
 
 ## 6. Stop
