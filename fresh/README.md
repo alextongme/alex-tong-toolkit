@@ -1,8 +1,10 @@
 # Fresh
 
-**Version 2.6.0** · a skill for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
+**Version 2.7.0** · two skills for Claude Code and Codex · commits your work, writes a prompt and a plan file · MIT
 
 The restart for when context is running low, has gone polluted, or the session went sideways. It finishes the step it is on and commits the session's work, then saves a short resume prompt that carries only what the next step needs, prints one line to continue from it, and copies that line to your clipboard. You type `/clear` and paste.
+
+Lost the line, or cleared before copying it? `/fresh-recall` lists the prompts `/fresh` saved, you pick one, and it checks git and carries on from there. In Codex it is `$fresh:fresh-recall`.
 
 **How it works, what it touches, and how to tell it's working:** [alextong.me/toolkit/fresh](https://alextong.me/toolkit/fresh?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=post-body)
 
@@ -23,6 +25,7 @@ I had the idea and built a version of it while I was at The New York Times: a sk
 
 ## Versions
 
+- **2.7.0** (2026-12-21) — A second skill, `/fresh-recall`, for when you lose the line to paste. It lists the ten newest saved prompts, each with its time, folder and next step, and continues from the one you pick, after checking git to see whether the work has moved since. It also starts when you say something like "I lost my fresh prompt". Listing only reads `~/.claude/fresh/`. Nothing about `/fresh` changes, and every prompt it saved before can be recalled.
 - **2.6.0** (2026-12-20) — Three changes to the resume prompt and where it is saved. It lists your `git stash` entries under Where you are, so stashed work is no longer forgotten. A claim the session never checked, such as "tests pass", is marked `(not checked)` or left out, so the next session doesn't start from a guess. And the `~/.claude/fresh/` folder is now private: earlier versions created it before switching to private permissions, so other users on the same computer could list the file names (never read the files). The fix also makes a folder an earlier version created private.
 - **2.5.0** (2026-12-19) — The resume prompt now tells the next session to check before it acts: it compares the folder, the branch, `git status` and the last commit with what the prompt says, and if they differ it says in one line what changed and asks you before acting. It never switches branches to match an old prompt. The prompt can be pasted hours or days later, or in another folder, and what it says about git is only true as of the date it was written. The idea comes from Matt Pocock's /handoff, which added a warning like it on 2026-12-05.
 - **2.4.0** (2026-12-18) — For Codex: it never starts on its own there either. A new `skills/fresh/agents/openai.yaml` keeps it out of the list Codex's model picks from, the way `disable-model-invocation` does in Claude Code, so it runs only when you type its full name, `$fresh:fresh` (a bare `$fresh` is not found once the model's list leaves it out). It saves to the same folder in Codex, `~/.claude/fresh/`, never `~/.codex/`; Codex asks you to approve that save and the commit, and its sandbox blocks the clipboard copy, so the line is only printed there. The prompt's Skills section names each skill the way the next session starts it, `/name` in Claude Code or `$name` in Codex. Nothing changes in Claude Code.

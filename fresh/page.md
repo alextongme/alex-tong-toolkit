@@ -49,6 +49,25 @@ There is no list of what got done. Finished work only comes forward when the nex
 
 Keeping the prompt short never squeezes out a task. When more than one is left, `/fresh` writes every task still to do into a plan file, each with the detail it needs: the files, the exact wording you asked for, the decisions that apply only to it. The prompt names only the first task, so the next session starts on one thing and reads the rest when it gets there. Your next `/fresh` updates that same plan, marking what got done and adding anything new, so one plan carries the work across every restart. If your repo already has a plan file for the work, it updates that one instead, before the commit.
 
+## If you lose the line
+
+Every prompt `/fresh` saves stays in `~/.claude/fresh/`, and `/clear` does not touch it. If you cleared before copying the line, or copied something else over it, run `/fresh-recall`, or say "I lost my fresh prompt".
+
+```
+1. Login form · Today 2:50 PM · my-app
+   Next: finish the error messages
+2. Pricing page copy · Today 2:49 PM · my-site
+   Next: rewrite the second section
+3. Flaky checkout test · Yesterday 6:12 PM · my-app
+   Next: run it 20 times
+...
+Reply with a number, a word to search for, or "more".
+```
+
+It lists the ten newest and always asks, because two sessions often save within a minute of each other and the newest prompt is not always the one you lost. Reply "more" for the ten before those, or a word from the one you want, such as `checkout`. You can also pass the word at the start: `/fresh-recall checkout`. Once you pick, it compares the prompt with git. If nothing moved, it starts on the next step. If the work moved on, it says what changed and asks first.
+
+In Codex, type `$fresh:fresh-recall`.
+
 ## When to reach for it
 
 `/compact` is good. It summarizes the session into nine sections, including errors and fixes, what you told Claude to do differently, and every message you typed, and you can steer it: `/compact keep the decisions about the schema`. **If the session is going well and you just ran out of room, use `/compact`.** It keeps more, in one command.
@@ -75,6 +94,7 @@ One honest limit: the same session writes the prompt, so it carries the same ass
 - **Copies** the one continue line to your clipboard, replacing what was there, with whichever of `pbcopy`, `wl-copy`, `xclip` or `clip.exe` you have. If none is there, the line is only printed.
 - **Reads** your conversation and the git state of the folder you're in.
 - **Commits** the files this session changed, staged by name, on your current branch, with a message that says if the work is partial. It never pushes, merges or switches branches, never stages a file that looks like a secret, and never skips a hook. If your repo's instructions say not to commit, it leaves the files and lists them in the prompt.
+- **`/fresh-recall` only reads** until you pick a prompt: the saved prompts in `~/.claude/fresh/`, then the git state of the folder the picked one names. After that it is a normal session doing the work the prompt describes.
 - **Nothing else.** No hook, no network calls. Nothing leaves your machine.
 
 You type `/clear` and paste the line yourself. The new session may ask your permission to read the file, because it sits outside your project. The skill never sends keystrokes to your terminal and installs no hook, so nothing on disk can land in a conversation you didn't paste it into. Apart from the clipboard copy, which uses whichever clipboard tool your system has, it behaves the same in every terminal and on every OS. Your permission mode still applies. In a mode that asks, you approve the commit and the save. In plan mode, or in `dontAsk` mode without rules that allow them, Claude Code can block the commit or the save. If the prompt did not save, the skill prints the error and does not tell you to clear.
@@ -87,12 +107,13 @@ You type `/clear` and paste the line yourself. The new session may ask your perm
 - With more than one task left, `## Next` holds one task and a line naming the rest, and the plan file it points to lists every one of them.
 - After `/clear` and the paste, the new session reads the file and then starts on the next step on the list, not a question about where you left off.
 - If the work moved on before you pasted (a new commit, another branch), the new session says what changed in one line and asks before it acts. It does not switch branches to match the prompt.
+- `/fresh-recall` lists your ten newest saved prompts and does nothing else until you pick one.
 
 ## If something goes wrong
 
 - **Pasted, and the context looks wrong.** Tell Claude what to fix. The prompt is the file the line names, if you want to read it.
 - **Changed your mind before `/clear`.** Do nothing. Nothing reads the file but you.
-- **You lost the line.** The newest file in `~/.claude/fresh/` without `-plan` in its name is the prompt. Tell Claude to read it.
+- **You lost the line.** Run `/fresh-recall` and pick the prompt.
 - **A secret ended up in the prompt.** Rotate it. The file is `chmod 600` and never left your machine, but treat it as exposed.
 
 ## References
