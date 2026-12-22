@@ -5,6 +5,9 @@ kind: skill
 
 ## What it does
 
+- **`/fresh`** saves your progress and gives you one line to paste after `/clear`.
+- **`/fresh-recall`** is for when you lost that line. It lists your saved prompts, so you can pick one and keep going.
+
 It's the restart for when context is running low, has gone polluted, or the session went completely sideways. `/fresh` first finds a good pausing point: if Claude is in the middle of a change, it finishes that change and commits the work, so nothing is lost. Then it saves a short resume prompt, built from the conversation *and* the live git state, and prints one line that points at it. You start over clean: `/clear`, paste the line, keep going.
 
 ```
