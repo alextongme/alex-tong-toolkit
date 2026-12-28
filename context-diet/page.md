@@ -67,7 +67,7 @@ It uses `jq` for the real number and `rg` for the usage counts. Without `jq` it 
 ## If something goes wrong
 
 - **The two numbers disagree.** The headless list can come to half of the real number, because an interactive session loads more. Type `/context` first in a new session, then `/context-diet`, for the complete list.
-- **No real number.** There is no earlier session in this folder yet, or `jq` is not installed. Send one message in a new session and run it again.
+- **No real number.** Either there is no earlier session in this folder yet, or `jq` is not installed. For the first, send one message in a new session and run it again. For the second, install `jq`, then run it again.
 - **A cut broke something.** Every command it hands you comes with its undo. Run that.
 - **It says the run was bare.** Claude Code's headless mode skipped your skills and CLAUDE.md. Type `/context` yourself in a new session, then `/context-diet`.
 - **You turned a server off and it is still on elsewhere.** `/mcp disable` is saved per project. Run it in each folder, or remove the server.
