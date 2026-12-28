@@ -20,7 +20,7 @@ It works in Claude Code only: this is a shell script for Claude Code's `statusLi
 
 ## When to reach for it
 
-The context number is the reason it exists. When you know you're at 12% before Claude starts forgetting what you told it forty messages ago, you get to compact or restart on purpose instead of getting compacted by surprise. When it goes red, that's the moment to run [fresh](https://alextong.me/toolkit/fresh).
+The context number is the reason it exists. When you know you're at 12% before Claude starts forgetting what you told it forty messages ago, you get to compact or restart on purpose instead of getting compacted by surprise. When it goes red, that's the moment to run [/fresh](https://alextong.me/toolkit/fresh).
 
 The branch is the other reason. If you run more than one session, or work in worktrees, one glance tells you which tree this session is changing.
 
